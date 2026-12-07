@@ -12,7 +12,7 @@
 - `scripts/build.py` — `dist/` 정적 사이트 생성 (`--deploy-root`면 저장소 루트로도 복사)
 - `scripts/check_site.py` — 링크·메타태그·JSON-LD·본문 길이 검증
 - `scripts/fetch_all.py` — 수집 → 빌드 → 검증 순서 실행
-- `.github/workflows/update.yml` — 매일 09·15·21시(KST) 자동 갱신
+- `.github/workflows/update.yml` — 매일 09·15·21시(KST) 자동 갱신 (워크플로우 권한 때문에 저장소에는 아직 추가되지 않음)
 
 ## 로컬 실행
 
