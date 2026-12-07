@@ -22,7 +22,7 @@
 <meta name="author" content="데일리 레이더">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css?v=20261207154134">
+<link rel="stylesheet" href="/assets/style.css?v=20261207154555">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "연봉 실수령액 계산기", "item": "https://jae-ik.github.io/calculators/salary.html"}]}, {"@type": "WebApplication", "name": "연봉 실수령액 계산기", "url": "https://jae-ik.github.io/calculators/salary.html", "description": "2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 고용보험 1.8%)과 근로소득세를 반영해 연봉별 월 실수령액을 계산합니다. 부양가족과 비과세액도 입력할 수 있습니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 4대보험 요율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직장가입자 본인 부담 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금은 2026년부터 총 9.5%로 인상되어 근로자와 사업주가 절반씩 부담합니다."}}, {"@type": "Question", "name": "연봉 4,000만 원이면 월 실수령액은 얼마 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "부양가족 1명(본인), 월 비과세 20만 원을 가정하면 월 실수령액은 약 290만 원 안팎으로 계산됩니다. 실제 금액은 상여금 구성과 공제 항목에 따라 달라집니다."}}, {"@type": "Question", "name": "식대 비과세 20만 원은 어떻게 반영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "비과세액 입력란에 20을 넣으면 됩니다. 비과세액은 과세 대상 급여에서 빠져 소득세와 4대보험료 산정 기준을 낮춥니다. 다만 회사가 실제로 비과세 처리를 해야 적용됩니다."}}, {"@type": "Question", "name": "부양가족이 늘면 실수령액이 얼마나 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본공제 1인당 150만 원이 과세표준에서 빠지므로, 소득 구간에 따라 연간 10만~50만 원 정도 세금이 줄어듭니다. 소득이 높을수록 절감 효과가 커집니다."}}, {"@type": "Question", "name": "계산 결과와 급여명세서가 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요."}}]}]}</script>
 </head>
@@ -58,10 +58,26 @@
     <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
   </header>
 
+  <nav class="page-jump" aria-label="이 페이지 바로가기">
+    <a href="#tool">💸 계산기 열기</a>
+    <a href="#formula">공식과 기준</a>
+    <a href="#cautions">주의할 점</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#related">관련 도구</a>
+  </nav>
+
   <div class="detail-layout">
     <div>
-
+<div id="tool">
 <div class="tool-box" data-tool="salary">
+  <div class="preset-bar" role="group" aria-label="연봉 빠른 입력">
+    <span class="preset-label">빠른 입력</span>
+    <button type="button" class="preset" data-target="salary-annual" data-value="3000">3,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="4000">4,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="5000">5,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="6000">6,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="8000">8,000만</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>연봉 (만원)</span><input id="salary-annual" type="number" inputmode="numeric" min="0" step="100" value="4000"><small>세전 연봉, 상여 포함 총액</small></label>
     <label class="field"><span>부양가족 수 (본인 포함)</span>
@@ -77,11 +93,18 @@
     </label>
     <label class="field"><span>월 비과세액 (만원)</span><input id="salary-nontax" type="number" inputmode="numeric" min="0" step="1" value="20"><small>식대 등 비과세 수당</small></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="salary">실수령액 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="salary">실수령액 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="salary">초기화</button>
+  </div>
   <div class="tool-result" id="salary-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="salary-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="salary" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">2026년 4대보험 요율 기준 · 간이 세액 계산 · 참고용</p>
 </div>
-
+</div>
 
       <section class="panel">
         <h2>이 계산기는 이렇게 씁니다</h2>
@@ -130,8 +153,9 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2>함께 쓰면 좋은 도구</h2>
+      <section class="panel" id="related">
+        <h2>함께 보면 좋은 도구와 가이드</h2>
+        <p>이 계산기를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
         <div class="card-grid card-grid-2">
       <a class="tool-card" href="/calculators/savings.html" data-category="calculator" data-search="예금·적금 이자 계산기 단리·복리와 일반과세 15.4%·비과세를 비교해 만기 수령액을 계산합니다. 금융·생활 계산기 예금 이자 계산기 적금 이자 계산기 단리 복리 이자소득세 15.4% 비과세 적금">
         <span class="tool-icon" aria-hidden="true">🏦</span>
@@ -150,6 +174,12 @@
         <h3>시급·주휴수당 계산기</h3>
         <p>2026년 최저임금 10,320원 기준으로 주급·월급과 주휴수당을 계산합니다.</p>
         <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/support/youth-finance.html" data-search="청년 금융 혜택 총정리 — 청년미래적금·도약계좌·내일저축계좌 2026년 새로 시작한 청년미래적금과 기존 청년도약계좌, 청년내일저축계좌의 차이와 가입 조건을 정리했습니다. 청년미래적금 청년도약계좌 청년내일저축계좌 정부기여금 청년 금융지원">
+        <span class="tool-icon" aria-hidden="true">💳</span>
+        <h3>청년 금융 혜택 총정리 — 청년미래적금·도약계좌·내일저축계좌</h3>
+        <p>2026년 새로 시작한 청년미래적금과 기존 청년도약계좌, 청년내일저축계좌의 차이와 가입 조건을 정리했습니다.</p>
+        <span class="card-foot"><span>2026년 기준</span><span>가이드 보기 →</span></span>
       </a>
         </div>
       </section>
@@ -225,7 +255,10 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20261207154134" defer></script>
-<script src="/assets/tools.js?v=20261207154134" defer></script>
+<script src="/assets/app.js?v=20261207154555" defer></script>
+<script src="/assets/tools.js?v=20261207154555" defer></script>
+<button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
+  <span aria-hidden="true">↑</span>
+</button>
 </body>
 </html>

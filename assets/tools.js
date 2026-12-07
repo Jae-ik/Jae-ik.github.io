@@ -95,6 +95,219 @@
     return '<div class="table-scroll"><table class="result-table">' + head + body + "</table></div>";
   }
 
+  /* ================================================================ 공통 UI */
+  var INPUT_KEY = "daily-radar-tool-inputs";
+  var RECENT_KEY = "daily-radar-recent-tools";
+  var RECENT_MAX = 6;
+  var BAR_COLORS = ["var(--brand)", "#38bdf8", "#f59e0b", "#f472b6"];
+  var saveTimer = null;
+  var pendingSave = null;
+  var toastTimer = null;
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed || fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  function writeJSON(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (err) {
+      /* 저장 공간이 막혀도 계산은 그대로 동작한다 */
+    }
+  }
+
+  /* 구성 비율 막대: [{ label, value, color }] */
+  function bar(segments) {
+    var total = segments.reduce(function (sum, seg) {
+      return sum + Math.max(0, seg.value);
+    }, 0);
+    if (!(total > 0)) return "";
+    var parts = [];
+    var legend = [];
+    segments.forEach(function (seg, index) {
+      var color = seg.color || BAR_COLORS[index % BAR_COLORS.length];
+      var share = Math.max(0, seg.value) / total;
+      if (share > 0) {
+        parts.push('<span style="width:' + (share * 100).toFixed(2) + "%;background:" + color + '"></span>');
+      }
+      legend.push(
+        '<span><i style="background:' + color + '"></i>' + esc(seg.label) + " " + pct(share * 100) + "</span>"
+      );
+    });
+    var label = segments
+      .map(function (seg) {
+        return seg.label + " " + Math.round((Math.max(0, seg.value) / total) * 100) + "%";
+      })
+      .join(", ");
+    return (
+      '<div class="split-bar" role="img" aria-label="' +
+      esc(label) +
+      '">' +
+      parts.join("") +
+      "</div>" +
+      '<div class="split-legend">' +
+      legend.join("") +
+      "</div>"
+    );
+  }
+
+  function toast(message) {
+    var el = document.getElementById("dr-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "dr-toast";
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("is-visible");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      el.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  function plainText(node) {
+    if (!node) return "";
+    var text = node.innerText || node.textContent || "";
+    return text
+      .replace(/\u00a0/g, " ")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "readonly");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      document.body.appendChild(area);
+      var ok = false;
+      try {
+        area.select();
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          done(true);
+        },
+        fallback
+      );
+    } else {
+      fallback();
+    }
+  }
+
+  function copyResult(targetId) {
+    var text = plainText($(targetId));
+    if (!text) {
+      toast("복사할 결과가 없습니다");
+      return;
+    }
+    var title = document.querySelector("h1");
+    var body = [
+      "[데일리 레이더] " + (title ? title.textContent.trim() : "계산 결과"),
+      "",
+      text,
+      "",
+      "출처: " + location.href
+    ].join("\n");
+    copyText(body, function (ok) {
+      toast(ok ? "복사되었습니다" : "복사하지 못했습니다. 결과를 선택해 직접 복사해 주세요");
+    });
+  }
+
+  function syncResultActions(box) {
+    var buttons = box.querySelectorAll("[data-copy]");
+    Array.prototype.forEach.call(buttons, function (button) {
+      var node = $(button.getAttribute("data-copy"));
+      button.hidden = !node || !plainText(node);
+    });
+  }
+
+  function syncPresetStates() {
+    var buttons = document.querySelectorAll("[data-target][data-value]");
+    Array.prototype.forEach.call(buttons, function (button) {
+      var el = $(button.getAttribute("data-target"));
+      var active = el && String(el.value) === button.getAttribute("data-value");
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function fire(el) {
+    try {
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (err) {
+      /* 이벤트를 못 보내도 값은 반영되어 있다 */
+    }
+  }
+
+  function fieldValue(el) {
+    return el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
+  }
+
+  function saveInputs(tool, ids) {
+    var all = readJSON(INPUT_KEY, {});
+    var record = {};
+    ids.forEach(function (id) {
+      var el = $(id);
+      if (el) record[id] = fieldValue(el);
+    });
+    all[tool] = record;
+    writeJSON(INPUT_KEY, all);
+  }
+
+  function scheduleSave(tool, ids) {
+    pendingSave = { tool: tool, ids: ids };
+    if (saveTimer) window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(function () {
+      saveTimer = null;
+      if (pendingSave) saveInputs(pendingSave.tool, pendingSave.ids);
+    }, 400);
+  }
+
+  function restoreInputs(tool, ids) {
+    var record = readJSON(INPUT_KEY, {})[tool];
+    if (!record) return false;
+    var restored = false;
+    ids.forEach(function (id) {
+      var el = $(id);
+      if (!el || !Object.prototype.hasOwnProperty.call(record, id)) return;
+      if (el.type === "checkbox") el.checked = record[id] === "1";
+      else el.value = record[id];
+      restored = true;
+    });
+    return restored;
+  }
+
+  function recordRecent(slug) {
+    var list = readJSON(RECENT_KEY, []);
+    list = list.filter(function (item) {
+      return item && item.slug !== slug;
+    });
+    list.unshift({ slug: slug, visited: new Date().toISOString() });
+    writeJSON(RECENT_KEY, list.slice(0, RECENT_MAX));
+  }
+
   /* ================================================================ 연봉 */
   function calcSalary() {
     var out = $("salary-result");
@@ -159,18 +372,11 @@
         stat("소득세 + 지방소득세", won(monthlyIncomeTax), true),
         stat("월 공제 합계", won(totalDeduction), true)
       ]) +
-      '<div class="split-bar" aria-hidden="true">' +
-      '<span style="width:' + ((net / monthlyGross) * 100).toFixed(1) + '%;background:var(--brand)"></span>' +
-      '<span style="width:' + ((insurance / monthlyGross) * 100).toFixed(1) + '%;background:#38bdf8"></span>' +
-      '<span style="width:' + ((monthlyIncomeTax / monthlyGross) * 100).toFixed(1) + '%;background:#f59e0b"></span>' +
-      "</div>" +
-      '<div class="split-legend"><span><i style="background:var(--brand)"></i>실수령 ' +
-      pct((net / monthlyGross) * 100) +
-      '</span><span><i style="background:#38bdf8"></i>4대보험 ' +
-      pct((insurance / monthlyGross) * 100) +
-      '</span><span><i style="background:#f59e0b"></i>세금 ' +
-      pct((monthlyIncomeTax / monthlyGross) * 100) +
-      "</span></div>" +
+      bar([
+        { label: "실수령", value: net, color: "var(--brand)" },
+        { label: "4대보험", value: insurance, color: "#38bdf8" },
+        { label: "세금", value: monthlyIncomeTax, color: "#f59e0b" }
+      ]) +
       table(
         ["항목", "월 금액", "연 금액"],
         [
@@ -243,6 +449,11 @@
         stat("세전 이자", won(interest)),
         stat("이자소득세", won(tax), true),
         stat("세후 이자", won(afterTax))
+      ]) +
+      bar([
+        { label: "납입 " + (mode === "deposit" ? "원금" : "총액"), value: principal, color: "var(--brand)" },
+        { label: "세후 이자", value: afterTax, color: "#38bdf8" },
+        { label: "이자소득세", value: tax, color: "#f59e0b" }
       ]) +
       table(
         ["구분", "금액"],
@@ -334,6 +545,10 @@
         stat("원금", won(principal)),
         stat("총 이자 비율", pct((totalInterest / principal) * 100))
       ]) +
+      bar([
+        { label: "원금", value: principal, color: "var(--brand)" },
+        { label: "총 이자", value: totalInterest, color: "#f59e0b" }
+      ]) +
       table(["연차", "원금 상환", "이자", "남은 원금"], yearly, 1) +
       '<p class="result-note-line">' +
       (method === "equal-principal"
@@ -393,6 +608,10 @@
         stat("환산보증금", won(hwanSan)),
         stat("기준금리", "연 3.25%")
       ]) +
+      bar([
+        { label: "보증금", value: deposit, color: "var(--brand)" },
+        { label: "연간 월세 (월세×12)", value: monthly * 12, color: "#38bdf8" }
+      ]) +
       table(
         ["계산 항목", "값"],
         [
@@ -436,6 +655,10 @@
         stat("주휴수당", won(includeHoliday ? holidayPay : 0)),
         stat("연봉 환산", won(annual)),
         stat("주 소정근로", hours + "시간")
+      ]) +
+      bar([
+        { label: "기본급 (주)", value: base, color: "var(--brand)" },
+        { label: "주휴수당", value: includeHoliday ? holidayPay : 0, color: "#38bdf8" }
       ]) +
       table(
         ["항목", "계산", "금액"],
@@ -694,47 +917,104 @@
     el.addEventListener(eventName, handler);
   }
 
-  function setup(tool, handler, fields) {
-    if (!document.querySelector('[data-tool="' + tool + '"]')) return;
-    fields.forEach(function (id) {
-      bind(id, handler);
+  function syncSavingsLabel() {
+    var mode = $("savings-mode");
+    var label = $("savings-amount-label");
+    if (mode && label) label.textContent = mode.value === "deposit" ? "원금 (만원)" : "월 납입액 (만원)";
+  }
+
+  function setup(tool, handler, ids, before) {
+    var box = document.querySelector('[data-tool="' + tool + '"]');
+    if (!box) return;
+
+    var defaults = {};
+    ids.forEach(function (id) {
+      var el = $(id);
+      if (el) defaults[id] = fieldValue(el);
     });
-    var button = document.querySelector('[data-run="' + tool + '"]');
-    if (button) button.addEventListener("click", handler);
+
+    var restored = restoreInputs(tool, ids);
+
+    function run() {
+      if (before) before();
+      handler();
+      scheduleSave(tool, ids);
+      syncResultActions(box);
+      syncPresetStates();
+    }
+
+    ids.forEach(function (id) {
+      bind(id, run);
+    });
+
+    var button = box.querySelector('[data-run="' + tool + '"]');
+    if (button) button.addEventListener("click", run);
+
+    var reset = box.querySelector('[data-reset="' + tool + '"]');
+    if (reset) {
+      reset.addEventListener("click", function () {
+        ids.forEach(function (id) {
+          var el = $(id);
+          if (!el) return;
+          if (el.type === "checkbox") el.checked = defaults[id] === "1";
+          else el.value = defaults[id];
+        });
+        var all = readJSON(INPUT_KEY, {});
+        delete all[tool];
+        writeJSON(INPUT_KEY, all);
+        if (before) before();
+        handler();
+        syncResultActions(box);
+        syncPresetStates();
+        var hint = box.querySelector('[data-hint="' + tool + '"]');
+        if (hint) hint.hidden = true;
+        toast(tool === "charcount" ? "입력한 글을 지웠습니다" : "입력값을 처음 상태로 되돌렸습니다");
+      });
+    }
+
+    var hint = box.querySelector('[data-hint="' + tool + '"]');
+    if (hint) hint.hidden = !restored;
+
+    if (before) before();
     handler();
+    syncResultActions(box);
+    syncPresetStates();
   }
 
   setup("salary", calcSalary, ["salary-annual", "salary-dependents", "salary-nontax"]);
-  setup("savings", calcSavings, ["savings-mode", "savings-amount", "savings-rate", "savings-months", "savings-interest", "savings-tax"]);
+  setup(
+    "savings",
+    calcSavings,
+    ["savings-mode", "savings-amount", "savings-rate", "savings-months", "savings-interest", "savings-tax"],
+    syncSavingsLabel
+  );
   setup("loan", calcLoan, ["loan-amount", "loan-rate", "loan-years", "loan-method"]);
   setup("rent", calcRent, ["rent-direction", "rent-deposit", "rent-monthly", "rent-rate"]);
   setup("hourly", calcHourly, ["hourly-wage", "hourly-hours", "hourly-holiday"]);
+  setup("charcount", calcChar, ["char-text"]);
   setup("gpa", calcGpa, ["gpa-score", "gpa-scale"]);
   setup("dday", calcDday, ["dday-date", "dday-name"]);
+  setup("english", calcEnglish, ["eng-test", "eng-score", "eng-level"], syncEnglishFields);
 
-  var charText = $("char-text");
-  if (charText) {
-    charText.addEventListener("input", calcChar);
-    calcChar();
-  }
-
-  if ($("eng-test")) {
-    $("eng-test").addEventListener("change", function () {
-      syncEnglishFields();
-      calcEnglish();
+  /* 빠른 입력 버튼 */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-target][data-value]"), function (button) {
+    button.addEventListener("click", function () {
+      var el = $(button.getAttribute("data-target"));
+      if (!el) return;
+      el.value = button.getAttribute("data-value");
+      fire(el);
+      syncPresetStates();
     });
-    bind("eng-score", calcEnglish);
-    bind("eng-level", calcEnglish);
-    syncEnglishFields();
-    calcEnglish();
-  }
+  });
 
-  /* 예금 상품 유형에 따라 라벨 변경 */
-  var savingsMode = $("savings-mode");
-  if (savingsMode) {
-    savingsMode.addEventListener("change", function () {
-      var label = $("savings-amount-label");
-      if (label) label.textContent = savingsMode.value === "deposit" ? "원금 (만원)" : "월 납입액 (만원)";
+  /* 결과 복사 */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
+    button.addEventListener("click", function () {
+      copyResult(button.getAttribute("data-copy"));
     });
-  }
+  });
+
+  /* 이 브라우저에서 최근에 쓴 도구 기록 */
+  var pageMatch = location.pathname.match(/^\/(?:calculators|tools)\/([a-z0-9-]+)\.html$/);
+  if (pageMatch) recordRecent(pageMatch[1]);
 })();

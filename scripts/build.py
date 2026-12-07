@@ -448,6 +448,20 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
             "STAT_GAMES": len(active),
             "STAT_BENEFITS": len(week_events),
             "TOOL_CARDS": "\n".join(tool_card(t) for t in content_tools.TOOLS),
+            "TOOL_REGISTRY": json.dumps(
+                [
+                    {
+                        "slug": tool["slug"],
+                        "nav": tool["nav"],
+                        "title": tool["title"],
+                        "emoji": tool["emoji"],
+                        "category": tool["category"],
+                        "url": f"/{tool['category'] == 'calculator' and 'calculators' or 'tools'}/{tool['slug']}.html",
+                    }
+                    for tool in content_tools.TOOLS
+                ],
+                ensure_ascii=False,
+            ).replace("</", "<\\/"),
             "GAME_CARDS": game_cards,
             "BENEFIT_LIST": benefit_list,
             "SUPPORT_CARDS": "\n".join(support_card(g) for g in content_support.SUPPORT),
@@ -803,6 +817,11 @@ def build_tools(dist: Path, cfg: dict, ctx: dict) -> None:
         url = f"/{'calculators' if cat_key == 'calculator' else 'tools'}/{tool['slug']}.html"
         related = [content_tools.by_slug(s) for s in tool["related"] if s != tool["slug"]]
         related_cards = "\n".join(tool_card(t) for t in related[:3])
+        if tool.get("guide"):
+            try:
+                related_cards += "\n" + support_card(content_support.by_slug(tool["guide"]))
+            except KeyError:
+                pass
         cat_links = "\n".join(
             f'<li><a href="/{cat_key == "calculator" and "calculators" or "tools"}/{t["slug"]}.html">{esc(t["nav"])}</a></li>'
             for t in content_tools.of_category(cat_key)

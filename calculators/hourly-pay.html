@@ -22,7 +22,7 @@
 <meta name="author" content="데일리 레이더">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css?v=20261207154134">
+<link rel="stylesheet" href="/assets/style.css?v=20261207154555">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "시급·주휴수당 계산기", "item": "https://jae-ik.github.io/calculators/hourly-pay.html"}]}, {"@type": "WebApplication", "name": "시급·주휴수당 계산기", "url": "https://jae-ik.github.io/calculators/hourly-pay.html", "description": "2026년 최저임금 시급 10,320원을 기준으로 주휴수당과 주급·월급을 계산합니다. 주 근로시간과 근무일을 입력해 아르바이트 급여를 확인하세요.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 최저임금은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 1월 1일부터 12월 31일까지 적용되는 최저임금은 시간급 10,320원입니다. 월 209시간 기준 2,156,880원이며, 업종 구분 없이 모든 사업장에 적용됩니다."}}, {"@type": "Question", "name": "주휴수당은 누가 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "주 15시간 이상 근무하고, 근로계약서에 정한 소정근로일을 개근한 근로자입니다. 5인 이상 사업장에 적용되며, 주 15시간 미만이면 대상이 아닙니다."}}, {"@type": "Question", "name": "주 20시간 일하면 주휴수당은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "주휴시간이 20÷5=4시간이므로 시급 10,320원 기준 주휴수당은 41,280원입니다. 주급은 (10,320×20)+41,280=247,680원이 됩니다."}}, {"@type": "Question", "name": "월급은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "주급에 4.345를 곱해 월평균을 구합니다. 주 40시간·시급 10,320원이면 기본급 412,800원에 주휴수당 82,560원을 더해 주급 495,360원입니다. 여기에 4.345를 곱하면 약 2,152,339원으로, 월 209시간 기준 2,156,880원과 거의 같습니다."}}, {"@type": "Question", "name": "5인 미만 사업장도 주휴수당을 줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로기준법상 주휴수당은 5인 이상 사업장에 적용됩니다. 다만 근로계약서나 취업규칙에 주휴수당을 지급하기로 했다면 약속에 따라 지급해야 합니다."}}]}]}</script>
 </head>
@@ -58,20 +58,42 @@
     <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
   </header>
 
+  <nav class="page-jump" aria-label="이 페이지 바로가기">
+    <a href="#tool">⏱️ 계산기 열기</a>
+    <a href="#formula">공식과 기준</a>
+    <a href="#cautions">주의할 점</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#related">관련 도구</a>
+  </nav>
+
   <div class="detail-layout">
     <div>
-
+<div id="tool">
 <div class="tool-box" data-tool="hourly">
+  <div class="preset-bar" role="group" aria-label="시급 빠른 입력">
+    <span class="preset-label">시급</span>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="10320">10,320원 (최저)</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="11000">11,000원</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="12000">12,000원</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="15000">15,000원</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>시급 (원)</span><input id="hourly-wage" type="number" inputmode="numeric" min="0" step="10" value="10320"><small>2026년 최저임금 10,320원</small></label>
     <label class="field"><span>주 근로시간</span><input id="hourly-hours" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="40"></label>
     <label class="field field-check"><input id="hourly-holiday" type="checkbox" checked><span>주휴수당 포함</span></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="hourly">급여 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="hourly">급여 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="hourly">초기화</button>
+  </div>
   <div class="tool-result" id="hourly-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="hourly-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="hourly" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">주 15시간 이상·개근 시 주휴수당 발생 · 5인 이상 사업장 기준</p>
 </div>
-
+</div>
 
       <section class="panel">
         <h2>이 계산기는 이렇게 씁니다</h2>
@@ -119,8 +141,9 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2>함께 쓰면 좋은 도구</h2>
+      <section class="panel" id="related">
+        <h2>함께 보면 좋은 도구와 가이드</h2>
+        <p>이 계산기를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
         <div class="card-grid card-grid-2">
       <a class="tool-card" href="/calculators/salary.html" data-category="calculator" data-search="연봉 실수령액 계산기 2026년 4대보험 요율과 근로소득세를 반영해 월 실수령액을 계산합니다. 금융·생활 계산기 연봉 실수령액 실수령액 계산기 2026 4대보험 월급 계산 세후 월급">
         <span class="tool-icon" aria-hidden="true">💸</span>
@@ -139,6 +162,12 @@
         <h3>글자수 세기 — 자소서·블로그 글자수·바이트</h3>
         <p>공백 포함·제외 글자수, UTF-8 바이트, 단어 수와 예상 읽기 시간을 실시간으로 셉니다.</p>
         <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/support/job-support.html" data-search="청년 취업 지원 총정리 — 국민취업지원제도·구직촉진수당 국민취업지원제도 Ⅰ·Ⅱ유형의 자격과 구직촉진수당 60만 원×6개월, 청년 특례를 정리했습니다. 국민취업지원제도 구직촉진수당 청년 취업지원 취업지원 신청 고용24">
+        <span class="tool-icon" aria-hidden="true">💼</span>
+        <h3>청년 취업 지원 총정리 — 국민취업지원제도·구직촉진수당</h3>
+        <p>국민취업지원제도 Ⅰ·Ⅱ유형의 자격과 구직촉진수당 60만 원×6개월, 청년 특례를 정리했습니다.</p>
+        <span class="card-foot"><span>2026년 기준</span><span>가이드 보기 →</span></span>
       </a>
         </div>
       </section>
@@ -214,7 +243,10 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20261207154134" defer></script>
-<script src="/assets/tools.js?v=20261207154134" defer></script>
+<script src="/assets/app.js?v=20261207154555" defer></script>
+<script src="/assets/tools.js?v=20261207154555" defer></script>
+<button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
+  <span aria-hidden="true">↑</span>
+</button>
 </body>
 </html>

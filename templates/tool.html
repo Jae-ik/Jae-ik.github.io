@@ -9,9 +9,17 @@
     <p class="page-meta">마지막 확인 {{UPDATED}} · {{SOURCE_NOTE}}</p>
   </header>
 
+  <nav class="page-jump" aria-label="이 페이지 바로가기">
+    <a href="#tool">{{EMOJI}} {{TOOL_WORD}} 열기</a>
+    <a href="#formula">공식과 기준</a>
+    <a href="#cautions">주의할 점</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#related">관련 도구</a>
+  </nav>
+
   <div class="detail-layout">
     <div>
-{{TOOL_UI}}
+<div id="tool">{{TOOL_UI}}</div>
 
       <section class="panel">
         <h2>이 {{TOOL_WORD}}는 이렇게 씁니다</h2>
@@ -43,8 +51,9 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2>함께 쓰면 좋은 도구</h2>
+      <section class="panel" id="related">
+        <h2>함께 보면 좋은 도구와 가이드</h2>
+        <p>이 {{TOOL_WORD}}를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
         <div class="card-grid card-grid-2">
 {{RELATED_CARDS}}
         </div>

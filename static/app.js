@@ -148,4 +148,85 @@
 
   tickCountdowns();
   window.setInterval(tickCountdowns, 60000);
+
+  /* ------------------------------------------------------------ 최근 사용한 도구 */
+  function readJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed || fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  var recentBox = document.querySelector("[data-recent-tools]");
+  var recentSection = document.querySelector("[data-recent-section]");
+  if (recentBox && recentSection) {
+    var registry = [];
+    var registryNode = document.getElementById("tool-registry");
+    if (registryNode) {
+      try {
+        registry = JSON.parse(registryNode.textContent) || [];
+      } catch (err) {
+        registry = [];
+      }
+    }
+    var recent = readJSON("daily-radar-recent-tools", []);
+    if (!Array.isArray(recent)) recent = [];
+
+    recent.forEach(function (item) {
+      if (!item || !item.slug) return;
+      var entry = null;
+      for (var i = 0; i < registry.length; i += 1) {
+        if (registry[i].slug === item.slug) {
+          entry = registry[i];
+          break;
+        }
+      }
+      if (!entry) return;
+
+      var link = document.createElement("a");
+      link.className = "recent-chip";
+      link.href = entry.url;
+      link.setAttribute("aria-label", entry.title + " 다시 열기");
+
+      var emoji = document.createElement("span");
+      emoji.className = "recent-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = entry.emoji;
+
+      var name = document.createElement("span");
+      name.className = "recent-name";
+      name.textContent = entry.nav;
+
+      var go = document.createElement("span");
+      go.className = "recent-go";
+      go.setAttribute("aria-hidden", "true");
+      go.textContent = "→";
+
+      link.appendChild(emoji);
+      link.appendChild(name);
+      link.appendChild(go);
+      recentBox.appendChild(link);
+    });
+
+    recentSection.hidden = recentBox.children.length === 0;
+  }
+
+  /* ------------------------------------------------------------ 맨 위로 */
+  var toTop = document.querySelector("[data-to-top]");
+  if (toTop) {
+    var reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var syncToTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > 640);
+    };
+    window.addEventListener("scroll", syncToTop, { passive: true });
+    syncToTop();
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 })();

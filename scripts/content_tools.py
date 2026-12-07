@@ -54,8 +54,17 @@ TOOLS = [
             ("계산 결과와 급여명세서가 다른 이유는 무엇인가요?", "상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요.")
         ],
         "related": ["savings", "loan", "hourly-pay"],
+        "guide": "youth-finance",
         "ui": """
 <div class="tool-box" data-tool="salary">
+  <div class="preset-bar" role="group" aria-label="연봉 빠른 입력">
+    <span class="preset-label">빠른 입력</span>
+    <button type="button" class="preset" data-target="salary-annual" data-value="3000">3,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="4000">4,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="5000">5,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="6000">6,000만</button>
+    <button type="button" class="preset" data-target="salary-annual" data-value="8000">8,000만</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>연봉 (만원)</span><input id="salary-annual" type="number" inputmode="numeric" min="0" step="100" value="4000"><small>세전 연봉, 상여 포함 총액</small></label>
     <label class="field"><span>부양가족 수 (본인 포함)</span>
@@ -71,8 +80,15 @@ TOOLS = [
     </label>
     <label class="field"><span>월 비과세액 (만원)</span><input id="salary-nontax" type="number" inputmode="numeric" min="0" step="1" value="20"><small>식대 등 비과세 수당</small></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="salary">실수령액 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="salary">실수령액 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="salary">초기화</button>
+  </div>
   <div class="tool-result" id="salary-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="salary-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="salary" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">2026년 4대보험 요율 기준 · 간이 세액 계산 · 참고용</p>
 </div>
 """,
@@ -126,8 +142,21 @@ TOOLS = [
             ("만기 전에 해지하면 이자는 어떻게 되나요?", "가입한 지 얼마 되지 않아 해지하면 중도해지금리가 적용되어 약정 이자의 일부만 받거나 거의 받지 못할 수 있습니다. 상품별 중도해지 조건을 확인하세요.")
         ],
         "related": ["salary", "loan", "rent-conversion"],
+        "guide": "youth-finance",
         "ui": """
 <div class="tool-box" data-tool="savings">
+  <div class="preset-bar" role="group" aria-label="납입액 빠른 입력">
+    <span class="preset-label">납입액</span>
+    <button type="button" class="preset" data-target="savings-amount" data-value="30">30만</button>
+    <button type="button" class="preset" data-target="savings-amount" data-value="50">50만</button>
+    <button type="button" class="preset" data-target="savings-amount" data-value="100">100만</button>
+  </div>
+  <div class="preset-bar" role="group" aria-label="기간 빠른 입력">
+    <span class="preset-label">기간</span>
+    <button type="button" class="preset" data-target="savings-months" data-value="12">12개월</button>
+    <button type="button" class="preset" data-target="savings-months" data-value="24">24개월</button>
+    <button type="button" class="preset" data-target="savings-months" data-value="36">36개월</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>상품 유형</span>
       <select id="savings-mode"><option value="deposit" selected>예금 (목돈 예치)</option><option value="installment">적금 (매달 납입)</option></select>
@@ -142,8 +171,15 @@ TOOLS = [
       <select id="savings-tax"><option value="15.4" selected>일반과세 15.4%</option><option value="9.5">세금우대 9.5%</option><option value="0">비과세 0%</option></select>
     </label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="savings">이자 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="savings">이자 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="savings">초기화</button>
+  </div>
   <div class="tool-result" id="savings-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="savings-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="savings" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">예금자보호 한도 1억 원(2025.9.1~) · 실제 상품은 우대금리 조건에 따라 달라집니다.</p>
 </div>
 """,
@@ -196,8 +232,21 @@ TOOLS = [
             ("전세자금대출도 이 계산기로 계산할 수 있나요?", "네. 원금과 금리, 기간을 넣으면 됩니다. 다만 전세자금대출은 보증료와 보증기관 심사가 별도로 붙으므로 월 납입액은 참고용으로만 보세요.")
         ],
         "related": ["savings", "rent-conversion", "salary"],
+        "guide": "youth-housing",
         "ui": """
 <div class="tool-box" data-tool="loan">
+  <div class="preset-bar" role="group" aria-label="대출금액 빠른 입력">
+    <span class="preset-label">대출금액</span>
+    <button type="button" class="preset" data-target="loan-amount" data-value="10000">1억</button>
+    <button type="button" class="preset" data-target="loan-amount" data-value="30000">3억</button>
+    <button type="button" class="preset" data-target="loan-amount" data-value="50000">5억</button>
+  </div>
+  <div class="preset-bar" role="group" aria-label="기간 빠른 입력">
+    <span class="preset-label">기간</span>
+    <button type="button" class="preset" data-target="loan-years" data-value="10">10년</button>
+    <button type="button" class="preset" data-target="loan-years" data-value="20">20년</button>
+    <button type="button" class="preset" data-target="loan-years" data-value="30">30년</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>대출금액 (만원)</span><input id="loan-amount" type="number" inputmode="numeric" min="0" step="100" value="30000"></label>
     <label class="field"><span>연 이자율 (%)</span><input id="loan-rate" type="number" inputmode="decimal" min="0" step="0.01" value="4.5"></label>
@@ -210,8 +259,15 @@ TOOLS = [
       </select>
     </label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="loan">상환액 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="loan">상환액 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="loan">초기화</button>
+  </div>
   <div class="tool-result" id="loan-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="loan-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="loan" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">단순 계산 · 중도상환수수료·보증료·인지세 제외</p>
 </div>
 """,
@@ -264,8 +320,16 @@ TOOLS = [
             ("환산보증금은 어디에 쓰나요?", "임대료 증액 청구의 기준이 되는 금액으로, 보증금에 월세를 전환율로 환산한 금액을 더해 구합니다. 지역별 우선변제 기준을 판단할 때도 활용됩니다.")
         ],
         "related": ["loan", "salary", "savings"],
+        "guide": "youth-housing",
         "ui": """
 <div class="tool-box" data-tool="rent">
+  <div class="preset-bar" role="group" aria-label="보증금 빠른 입력">
+    <span class="preset-label">보증금</span>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="10000">1억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="20000">2억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="30000">3억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="50000">5억</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>전환 방향</span>
       <select id="rent-direction"><option value="deposit-to-rent" selected>보증금 → 월세</option><option value="rent-to-deposit">월세 → 보증금</option></select>
@@ -274,8 +338,15 @@ TOOLS = [
     <label class="field"><span>월세 (만원)</span><input id="rent-monthly" type="number" inputmode="numeric" min="0" step="1" value="50"></label>
     <label class="field"><span>적용 전환율 (%)</span><input id="rent-rate" type="number" inputmode="decimal" min="0" step="0.01" value="5.25"><small>법정 상한 = 기준금리 + 2%p</small></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="rent">환산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="rent">환산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="rent">초기화</button>
+  </div>
   <div class="tool-result" id="rent-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="rent-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="rent" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">2026-12-07 기준금리 3.25% · 법정 상한 5.25% · 주택 기준</p>
 </div>
 """,
@@ -327,15 +398,30 @@ TOOLS = [
             ("5인 미만 사업장도 주휴수당을 줘야 하나요?", "근로기준법상 주휴수당은 5인 이상 사업장에 적용됩니다. 다만 근로계약서나 취업규칙에 주휴수당을 지급하기로 했다면 약속에 따라 지급해야 합니다.")
         ],
         "related": ["salary", "dday", "char-count"],
+        "guide": "job-support",
         "ui": """
 <div class="tool-box" data-tool="hourly">
+  <div class="preset-bar" role="group" aria-label="시급 빠른 입력">
+    <span class="preset-label">시급</span>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="10320">10,320원 (최저)</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="11000">11,000원</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="12000">12,000원</button>
+    <button type="button" class="preset" data-target="hourly-wage" data-value="15000">15,000원</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>시급 (원)</span><input id="hourly-wage" type="number" inputmode="numeric" min="0" step="10" value="10320"><small>2026년 최저임금 10,320원</small></label>
     <label class="field"><span>주 근로시간</span><input id="hourly-hours" type="number" inputmode="decimal" min="0" max="80" step="0.5" value="40"></label>
     <label class="field field-check"><input id="hourly-holiday" type="checkbox" checked><span>주휴수당 포함</span></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="hourly">급여 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="hourly">급여 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="hourly">초기화</button>
+  </div>
   <div class="tool-result" id="hourly-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="hourly-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="hourly" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">주 15시간 이상·개근 시 주휴수당 발생 · 5인 이상 사업장 기준</p>
 </div>
 """,
@@ -388,6 +474,7 @@ TOOLS = [
             ("입력한 내용이 저장되나요?", "아니요. 이 도구는 브라우저에서만 동작하며 입력한 글을 서버로 보내지 않습니다. 새로고침하면 입력 내용이 사라집니다.")
         ],
         "related": ["gpa", "english-score", "dday"],
+        "guide": "job-support",
         "ui": """
 <div class="tool-box" data-tool="charcount">
   <label class="field field-wide"><span>글 입력</span><textarea id="char-text" rows="10" placeholder="자기소개서, 블로그 글, 과제 등을 붙여넣으세요."></textarea></label>
@@ -395,6 +482,11 @@ TOOLS = [
   <div class="progress-wrap">
     <div class="progress-head"><span>자소서 1,000자 기준</span><span id="char-progress-label">0 / 1,000자</span></div>
     <div class="progress"><span id="char-progress-bar" style="width:0%"></span></div>
+  </div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="char-stats">글자수 통계 복사</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-reset="charcount">입력 지우기</button>
+    <span class="tool-hint" data-hint="charcount" hidden>지난번 글을 불러왔습니다</span>
   </div>
   <p class="tool-note">입력한 글은 서버로 전송되지 않습니다. UTF-8 기준 바이트입니다.</p>
 </div>
@@ -447,6 +539,7 @@ TOOLS = [
             ("석사·박사 지원에도 쓸 수 있나요?", "네, 참고용으로 사용할 수 있습니다. 다만 대학원은 전공 학점, 연구 실적, 마지막 학기 성적을 별도로 보는 경우가 많으니 입학처 안내를 확인하세요.")
         ],
         "related": ["english-score", "char-count", "dday"],
+        "guide": "student-scholarship",
         "ui": """
 <div class="tool-box" data-tool="gpa">
   <div class="tool-fields">
@@ -455,8 +548,15 @@ TOOLS = [
       <select id="gpa-scale"><option value="4.5" selected>4.5 만점</option><option value="4.3">4.3 만점</option><option value="4.0">4.0 만점</option><option value="100">100점 만점</option></select>
     </label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="gpa">학점 변환하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="gpa">학점 변환하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="gpa">초기화</button>
+  </div>
   <div class="tool-result" id="gpa-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="gpa-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="gpa" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">단순 비례 환산 · 대학·기업별 공식 환산표와 다를 수 있습니다.</p>
 </div>
 """,
@@ -509,6 +609,7 @@ TOOLS = [
             ("어학 성적 유효기간은 얼마인가요?", "토익·토익스피킹·오픽 모두 응시일로부터 2년입니다. 기관에 따라 유효기간을 따로 정할 수 있으니 지원 전에 확인하세요.")
         ],
         "related": ["gpa", "char-count", "dday"],
+        "guide": "job-support",
         "ui": """
 <div class="tool-box" data-tool="english">
   <div class="tool-fields">
@@ -520,8 +621,15 @@ TOOLS = [
       <select id="eng-level"><option value="AL">AL</option><option value="IH" selected>IH</option><option value="IM3">IM3</option><option value="IM2">IM2</option><option value="IM1">IM1</option><option value="IL">IL</option><option value="NH">NH</option><option value="NM">NM</option><option value="NL">NL</option></select>
     </label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="english">점수 비교하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="english">점수 비교하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="english">초기화</button>
+  </div>
   <div class="tool-result" id="eng-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="eng-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="english" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">공식 환산표 아님 · 채용 공고의 시험별 기준을 우선하세요.</p>
 </div>
 """,
@@ -579,8 +687,15 @@ TOOLS = [
     <label class="field"><span>목표일</span><input id="dday-date" type="date" value="2026-12-25"></label>
     <label class="field"><span>이름 (선택)</span><input id="dday-name" type="text" maxlength="30" placeholder="예: 전역일, 수능, 기념일"></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="dday">D-day 계산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="dday">D-day 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="dday">초기화</button>
+  </div>
   <div class="tool-result" id="dday-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="dday-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="dday" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">한국 시간 자정 기준 · 양력만 지원</p>
 </div>
 """,

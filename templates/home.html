@@ -10,12 +10,32 @@
       <button type="button" class="search-clear" data-search-clear aria-label="검색어 지우기" hidden>×</button>
     </div>
     <p class="result-note" data-search-note aria-live="polite"></p>
+    <nav class="quick-links" aria-label="인기 검색어 바로가기">
+      <span class="quick-label">인기 바로가기</span>
+      <a class="quick-chip" href="/calculators/salary.html">#연봉 실수령액</a>
+      <a class="quick-chip" href="/tools/char-count.html">#자소서 글자수</a>
+      <a class="quick-chip" href="/support/youth-housing.html">#청년월세지원</a>
+      <a class="quick-chip" href="/games/">#이번주 무료게임</a>
+      <a class="quick-chip" href="/calculators/rent-conversion.html">#전월세 환산</a>
+    </nav>
     <dl class="stat-row">
       <div class="stat"><dt>진행 중 무료 게임</dt><dd>{{STAT_GAMES}}<span>개</span></dd></div>
       <div class="stat"><dt>이번 주 마감 혜택</dt><dd>{{STAT_BENEFITS}}<span>건</span></dd></div>
       <div class="stat"><dt>계산기·실용 툴</dt><dd>9<span>개</span></dd></div>
       <div class="stat"><dt>지원금 가이드</dt><dd>5<span>편</span></dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="section section-recent" data-recent-section hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>최근 사용한 도구</h2>
+        <p>이 브라우저에서 마지막으로 쓴 계산기·툴입니다. 누르면 입력칸에 지난번 값이 그대로 들어 있습니다.</p>
+      </div>
+    </div>
+    <div class="recent-chips" data-recent-tools></div>
   </div>
 </section>
 
@@ -122,3 +142,5 @@
     </div>
   </div>
 </section>
+
+<script type="application/json" id="tool-registry">{{TOOL_REGISTRY}}</script>

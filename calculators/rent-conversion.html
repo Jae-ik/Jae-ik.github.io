@@ -22,7 +22,7 @@
 <meta name="author" content="데일리 레이더">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css?v=20261207154134">
+<link rel="stylesheet" href="/assets/style.css?v=20261207154555">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "전월세 전환율·월세 환산 계산기", "item": "https://jae-ik.github.io/calculators/rent-conversion.html"}]}, {"@type": "WebApplication", "name": "전월세 전환율·월세 환산 계산기", "url": "https://jae-ik.github.io/calculators/rent-conversion.html", "description": "보증금을 월세로 또는 월세를 보증금으로 환산합니다. 2026년 12월 기준 법정 전환율 상한(기준금리 3.25%+2%p=5.25%)으로 계산하고 환산보증금도 확인하세요.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "법정 전환율 상한은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 7일 기준 연 5.25%입니다. 한국은행 기준금리 3.25%에 주택임대차보호법 시행령이 정한 연 2%를 더한 값입니다. 기준금리가 오르면 상한도 올라갑니다."}}, {"@type": "Question", "name": "보증금 1억 원을 월세로 바꾸면 월세는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "법정 상한 5.25%를 적용하면 월 43만 7,500원입니다. 보증금 1억 원 × 5.25% ÷ 12로 계산합니다. 실제 계약에서는 이보다 낮은 비율로 합의할 수 있습니다."}}, {"@type": "Question", "name": "월세 50만 원을 보증금으로 바꾸면 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "연 5.25% 기준으로 약 1억 1,429만 원입니다. 월세 50만 원 × 12 ÷ 0.0525로 계산합니다."}}, {"@type": "Question", "name": "전환율을 초과하면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "초과 지급한 차임은 임차인이 반환을 청구할 수 있습니다. 계약서와 입금 내역을 보관하고, 분쟁이 있으면 주택임대차분쟁조정위원회에 조정을 신청할 수 있습니다."}}, {"@type": "Question", "name": "환산보증금은 어디에 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "임대료 증액 청구의 기준이 되는 금액으로, 보증금에 월세를 전환율로 환산한 금액을 더해 구합니다. 지역별 우선변제 기준을 판단할 때도 활용됩니다."}}]}]}</script>
 </head>
@@ -58,10 +58,25 @@
     <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
   </header>
 
+  <nav class="page-jump" aria-label="이 페이지 바로가기">
+    <a href="#tool">🏠 계산기 열기</a>
+    <a href="#formula">공식과 기준</a>
+    <a href="#cautions">주의할 점</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#related">관련 도구</a>
+  </nav>
+
   <div class="detail-layout">
     <div>
-
+<div id="tool">
 <div class="tool-box" data-tool="rent">
+  <div class="preset-bar" role="group" aria-label="보증금 빠른 입력">
+    <span class="preset-label">보증금</span>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="10000">1억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="20000">2억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="30000">3억</button>
+    <button type="button" class="preset" data-target="rent-deposit" data-value="50000">5억</button>
+  </div>
   <div class="tool-fields">
     <label class="field"><span>전환 방향</span>
       <select id="rent-direction"><option value="deposit-to-rent" selected>보증금 → 월세</option><option value="rent-to-deposit">월세 → 보증금</option></select>
@@ -70,11 +85,18 @@
     <label class="field"><span>월세 (만원)</span><input id="rent-monthly" type="number" inputmode="numeric" min="0" step="1" value="50"></label>
     <label class="field"><span>적용 전환율 (%)</span><input id="rent-rate" type="number" inputmode="decimal" min="0" step="0.01" value="5.25"><small>법정 상한 = 기준금리 + 2%p</small></label>
   </div>
-  <button type="button" class="btn btn-primary tool-run" data-run="rent">환산하기</button>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="rent">환산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="rent">초기화</button>
+  </div>
   <div class="tool-result" id="rent-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="rent-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="rent" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
   <p class="tool-note">2026-12-07 기준금리 3.25% · 법정 상한 5.25% · 주택 기준</p>
 </div>
-
+</div>
 
       <section class="panel">
         <h2>이 계산기는 이렇게 씁니다</h2>
@@ -123,8 +145,9 @@
         </div>
       </section>
 
-      <section class="panel">
-        <h2>함께 쓰면 좋은 도구</h2>
+      <section class="panel" id="related">
+        <h2>함께 보면 좋은 도구와 가이드</h2>
+        <p>이 계산기를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
         <div class="card-grid card-grid-2">
       <a class="tool-card" href="/calculators/loan.html" data-category="calculator" data-search="대출 이자 상환 계산기 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다. 금융·생활 계산기 대출 이자 계산기 원리금균등 원금균등 만기일시 대출 상환 계산">
         <span class="tool-icon" aria-hidden="true">📉</span>
@@ -143,6 +166,12 @@
         <h3>예금·적금 이자 계산기</h3>
         <p>단리·복리와 일반과세 15.4%·비과세를 비교해 만기 수령액을 계산합니다.</p>
         <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/support/youth-housing.html" data-search="청년 주거 지원 총정리 — 월세지원·전세자금·공공임대 청년월세지원 20만 원, 버팀목 전세자금대출, 청년 매입·전세임대를 조건과 신청 순서로 정리했습니다. 청년월세지원 청년 주거지원 버팀목 전세자금대출 청년 매입임대 전세임대">
+        <span class="tool-icon" aria-hidden="true">🏡</span>
+        <h3>청년 주거 지원 총정리 — 월세지원·전세자금·공공임대</h3>
+        <p>청년월세지원 20만 원, 버팀목 전세자금대출, 청년 매입·전세임대를 조건과 신청 순서로 정리했습니다.</p>
+        <span class="card-foot"><span>2026년 기준</span><span>가이드 보기 →</span></span>
       </a>
         </div>
       </section>
@@ -218,7 +247,10 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20261207154134" defer></script>
-<script src="/assets/tools.js?v=20261207154134" defer></script>
+<script src="/assets/app.js?v=20261207154555" defer></script>
+<script src="/assets/tools.js?v=20261207154555" defer></script>
+<button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
+  <span aria-hidden="true">↑</span>
+</button>
 </body>
 </html>
