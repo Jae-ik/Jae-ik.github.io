@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>졸업 필요학점·목표평점 계산기 — 남은 학점 필요 평균 학점</title>
+<meta name="description" content="졸업 기준 학점과 현재 이수 학점, 현재 평점과 목표 평점을 넣으면 남은 학점과 앞으로 받아야 할 필요 평균 평점을 4.5·4.3 만점 기준으로 계산합니다.">
+<link rel="canonical" href="https://jae-ik.github.io/tools/graduation-credit.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 레이더">
+<meta property="og:title" content="졸업 필요학점·목표평점 계산기 — 남은 학점 필요 평균 학점">
+<meta property="og:description" content="졸업 기준 학점과 현재 이수 학점, 현재 평점과 목표 평점을 넣으면 남은 학점과 앞으로 받아야 할 필요 평균 평점을 4.5·4.3 만점 기준으로 계산합니다.">
+<meta property="og:url" content="https://jae-ik.github.io/tools/graduation-credit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jae-ik.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jae-ik.github.io/assets/og.png">
+<meta name="theme-color" content="#0d9488">
+<meta name="author" content="데일리 레이더">
+<meta name="google-site-verification" content="X1gwCTF0TgnDDnQj1u7EXN8dOGTLFvJS7SaFJPbRnx8">
+<meta name="naver-site-verification" content="cdb54186e3429fbbe4b8caa0bb8af61c7d4a88ad">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css?v=20261207163130">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "졸업 필요학점·목표평점 계산기", "item": "https://jae-ik.github.io/tools/graduation-credit.html"}]}, {"@type": "WebApplication", "name": "졸업 필요학점·목표평점 계산기", "url": "https://jae-ik.github.io/tools/graduation-credit.html", "description": "졸업 기준 학점과 현재 이수 학점, 현재 평점과 목표 평점을 넣으면 남은 학점과 앞으로 받아야 할 필요 평균 평점을 4.5·4.3 만점 기준으로 계산합니다.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "평점 4.0을 목표로 하려면 남은 학점에서 몇 점을 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "현재 평점과 남은 학점에 따라 다릅니다. 130학점 중 96학점을 3.8로 이수했다면 남은 34학점에서 평균 4.56점이 필요해 4.5 만점으로는 달성이 어렵습니다."}}, {"@type": "Question", "name": "4.3 만점과 4.5 만점은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "학교별 환산 기준이 다릅니다. 이 계산기에서 만점 기준을 바꾸면 같은 성적도 필요 평점이 달라지므로, 소속 학교의 기준을 선택하세요."}}, {"@type": "Question", "name": "재수강하면 계산이 어떻게 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "재수강으로 기존 성적이 대체되면 현재 평점이 올라가 필요 평점이 낮아집니다. 다만 학교별로 재수강 횟수 제한과 성적 상한이 있습니다."}}, {"@type": "Question", "name": "필요 평점이 만점보다 높게 나오면요?", "acceptedAnswer": {"@type": "Answer", "text": "현재 남은 학점만으로는 목표를 달성할 수 없다는 뜻입니다. 재수강, 계절학기 추가 이수, 목표 조정 중에서 선택해야 합니다."}}, {"@type": "Question", "name": "졸업 학점은 어디서 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "소속 학교 학사 안내의 졸업 요건과 학점이수 현황에서 확인할 수 있습니다. 전공·교양 필수 학점이 따로 있으니 함께 확인하세요."}}]}]}</script>
+</head>
+<body class="page-tool">
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="데일리 레이더 홈">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
+      <span>데일리 레이더<small>Daily Radar</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/calculators/">계산기</a>
+      <a href="/tools/" class="is-active">실용 툴</a>
+      <a href="/games/">무료 게임</a>
+      <a href="/benefits/">혜택</a>
+      <a href="/support/">지원금</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/tools/">취업·실용 툴</a><span class="sep">/</span><span aria-current="page">졸업 필요학점·목표평점 계산기</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <span class="eyebrow">🎓 취업·실용 툴</span>
+    <h1>졸업 필요학점·목표평점 계산기</h1>
+    <p class="page-lead">졸업까지 남은 학점과, 목표 평점을 채우기 위해 앞으로 받아야 할 평균 평점을 계산합니다.</p>
+    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+  </header>
+
+  <nav class="page-jump" aria-label="이 페이지 바로가기">
+    <a href="#tool">🎓 도구 열기</a>
+    <a href="#formula">공식과 기준</a>
+    <a href="#cautions">주의할 점</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#related">관련 도구</a>
+  </nav>
+
+  <div class="detail-layout">
+    <div>
+<div id="tool">
+<div class="tool-box" data-tool="graduation-credit">
+  <div class="preset-bar" role="group" aria-label="목표 평점 빠른 입력">
+    <span class="preset-label">목표 평점</span>
+    <button type="button" class="preset" data-target="grad-target" data-value="3.5">3.5</button>
+    <button type="button" class="preset" data-target="grad-target" data-value="4.0">4.0</button>
+    <button type="button" class="preset" data-target="grad-target" data-value="4.3">4.3</button>
+    <button type="button" class="preset" data-target="grad-target" data-value="4.5">4.5</button>
+  </div>
+  <div class="tool-fields">
+    <label class="field"><span>졸업 기준 학점</span><input id="grad-need" type="number" inputmode="numeric" min="1" step="1" value="130"><small>총 이수 학점</small></label>
+    <label class="field"><span>현재 이수 학점</span><input id="grad-earned" type="number" inputmode="numeric" min="0" step="1" value="96"><small>취득 학점</small></label>
+    <label class="field"><span>현재 평점</span><input id="grad-current" type="number" inputmode="decimal" min="0" step="0.01" value="3.8"><small>예: 3.80</small></label>
+    <label class="field"><span>평점 만점</span>
+      <select id="grad-scale">
+        <option value="4.5" selected>4.5 만점</option>
+        <option value="4.3">4.3 만점</option>
+      </select>
+    </label>
+    <label class="field"><span>목표 평점</span><input id="grad-target" type="number" inputmode="decimal" min="0" step="0.05" value="4.0"><small>졸업 시 목표</small></label>
+  </div>
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary tool-run" data-run="graduation-credit">필요 평점 계산하기</button>
+    <button type="button" class="btn btn-ghost" data-reset="graduation-credit">초기화</button>
+  </div>
+  <div class="tool-result" id="graduation-credit-result" aria-live="polite"></div>
+  <div class="tool-result-actions">
+    <button type="button" class="btn btn-ghost btn-sm" data-copy="graduation-credit-result" hidden>결과 복사</button>
+    <span class="tool-hint" data-hint="graduation-credit" hidden>지난번 입력값을 불러왔습니다</span>
+  </div>
+  <p class="tool-note">학점 수가 같은 과목을 가정한 단순 계산 · 참고용</p>
+</div>
+</div>
+
+      <section class="panel">
+        <h2>이 도구는 이렇게 씁니다</h2>
+        <p>졸업을 앞두고 가장 자주 하는 계산이 &#x27;남은 학점을 몇 점으로 채워야 목표 평점에 닿는가&#x27;입니다. 평점은 이수한 과목의 학점과 성적을 곱해 더한 값을 총 이수학점으로 나눈 값이라, 이미 받은 성적은 바꿀 수 없고 앞으로 받을 성적만으로 전체 평균을 끌어올려야 합니다.</p>
+        <p>이 계산기는 졸업 기준 학점, 현재 이수 학점, 현재 평점, 목표 평점을 입력하면 남은 학점과 필요 평균 평점을 보여줍니다. 예를 들어 130학점 중 96학점을 평점 3.8로 이수한 학생이 4.0을 목표로 하면, 남은 34학점에서 평균 4.56점을 받아야 합니다.</p>
+        <p>필요 평점이 만점보다 높게 나오면 현재 목표는 달성할 수 없습니다. 재수강으로 기존 성적을 올리거나 목표를 조정해야 합니다. 계산기는 목표 평점별로 필요한 평균을 함께 보여주므로 현실적인 목표를 잡는 데 활용하세요.</p>
+        <ol class="steps">
+          <li><strong>졸업 기준 학점 입력</strong>학교·전공별 졸업 요건 학점을 넣습니다. 교양·전공·일반선택을 합한 총학점입니다.</li>
+          <li><strong>현재 이수 학점 입력</strong>지금까지 취득한 학점을 넣습니다. F 교과목은 이수 학점에 포함하지 않습니다.</li>
+          <li><strong>평점 입력</strong>현재 평점과 만점 기준(4.5 또는 4.3)을 고르고, 목표 평점을 입력합니다.</li>
+          <li><strong>필요 평점 확인</strong>남은 학점과 앞으로 받아야 할 평균 평점, 목표별 필요 평점 표를 확인합니다.</li>
+        </ol>
+      </section>
+
+
+
+      <section class="panel" id="formula">
+        <h2>계산 공식과 기준</h2>
+        <p>필요 평점은 가중평균의 역산으로 구합니다. 모든 과목의 학점 수가 같다고 가정한 단순 계산입니다.</p>
+        <ul class="bullets">
+          <li>① 남은 학점 = 졸업 기준 학점 − 현재 이수 학점.</li>
+          <li>② 필요 평점 = (목표 평점 × 졸업 기준 학점 − 현재 평점 × 현재 이수 학점) ÷ 남은 학점.</li>
+          <li>③ 결과가 만점을 넘으면 그 목표는 현재 남은 학점으로 달성할 수 없습니다.</li>
+          <li>④ 결과가 0보다 작거나 같으면 이미 목표를 넘은 상태입니다.</li>
+          <li>⑤ 학점 수가 다른 과목이 많으면 과목별 가중치를 반영해야 정확합니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="cautions">
+        <h2>주의할 점</h2>
+        <ul class="bullets">
+          <li>모든 과목의 학점 수가 같다고 가정한 계산입니다. 3학점·2학점 과목이 섞여 있으면 실제 필요 평점과 차이가 날 수 있습니다.</li>
+          <li>재수강으로 기존 성적을 대체하면 이미 이수한 학점의 평점이 바뀌므로 계산 결과가 달라집니다.</li>
+          <li>P/NP 과목, 이수 학점에는 포함되지만 평점에는 들어가지 않는 과목은 별도로 빼고 계산하세요.</li>
+          <li>학교마다 평점 만점과 반올림 기준이 다릅니다. 4.5 만점과 4.3 만점을 혼동하지 마세요.</li>
+          <li>졸업 요건은 총학점 외에 전공·교양 최소 학점, 필수 과목이 따로 있습니다. 학사 안내를 함께 확인하세요.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details><summary>평점 4.0을 목표로 하려면 남은 학점에서 몇 점을 받아야 하나요?</summary><p>현재 평점과 남은 학점에 따라 다릅니다. 130학점 중 96학점을 3.8로 이수했다면 남은 34학점에서 평균 4.56점이 필요해 4.5 만점으로는 달성이 어렵습니다.</p></details>
+          <details><summary>4.3 만점과 4.5 만점은 어떻게 다른가요?</summary><p>학교별 환산 기준이 다릅니다. 이 계산기에서 만점 기준을 바꾸면 같은 성적도 필요 평점이 달라지므로, 소속 학교의 기준을 선택하세요.</p></details>
+          <details><summary>재수강하면 계산이 어떻게 바뀌나요?</summary><p>재수강으로 기존 성적이 대체되면 현재 평점이 올라가 필요 평점이 낮아집니다. 다만 학교별로 재수강 횟수 제한과 성적 상한이 있습니다.</p></details>
+          <details><summary>필요 평점이 만점보다 높게 나오면요?</summary><p>현재 남은 학점만으로는 목표를 달성할 수 없다는 뜻입니다. 재수강, 계절학기 추가 이수, 목표 조정 중에서 선택해야 합니다.</p></details>
+          <details><summary>졸업 학점은 어디서 확인하나요?</summary><p>소속 학교 학사 안내의 졸업 요건과 학점이수 현황에서 확인할 수 있습니다. 전공·교양 필수 학점이 따로 있으니 함께 확인하세요.</p></details>
+        </div>
+      </section>
+
+      <section class="panel" id="related">
+        <h2>함께 보면 좋은 도구와 가이드</h2>
+        <p>이 도구를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
+        <div class="card-grid card-grid-2">
+      <a class="tool-card" href="/tools/gpa.html" data-category="tool" data-search="대학교 학점 변환기 — 4.5·4.3·4.0·백분위 4.5·4.3·4.0 만점 학점을 서로 바꾸고 백분위 점수로 환산합니다. 취업·실용 툴 학점 변환 4.5 4.3 4.0 학점 백분위 GPA 계산 학점 환산기">
+        <span class="tool-icon" aria-hidden="true">🎓</span>
+        <h3>대학교 학점 변환기 — 4.5·4.3·4.0·백분위</h3>
+        <p>4.5·4.3·4.0 만점 학점을 서로 바꾸고 백분위 점수로 환산합니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/tools/english-score.html" data-category="tool" data-search="어학 점수 환산기 — 토익·오픽·토익스피킹 토익·오픽·토익스피킹 점수를 서로 비교할 수 있는 참고 범위로 환산합니다. 취업·실용 툴 토익 오픽 환산 토익스피킹 환산 어학 점수 비교 오픽 등급 토익 850 오픽">
+        <span class="tool-icon" aria-hidden="true">🗣️</span>
+        <h3>어학 점수 환산기 — 토익·오픽·토익스피킹</h3>
+        <p>토익·오픽·토익스피킹 점수를 서로 비교할 수 있는 참고 범위로 환산합니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/tools/char-count.html" data-category="tool" data-search="글자수 세기 — 자소서·블로그 글자수·바이트 공백 포함·제외 글자수, UTF-8 바이트, 단어 수와 예상 읽기 시간을 실시간으로 셉니다. 취업·실용 툴 글자수 세기 자소서 글자수 공백 제외 글자수 바이트 계산 블로그 글자수">
+        <span class="tool-icon" aria-hidden="true">✍️</span>
+        <h3>글자수 세기 — 자소서·블로그 글자수·바이트</h3>
+        <p>공백 포함·제외 글자수, UTF-8 바이트, 단어 수와 예상 읽기 시간을 실시간으로 셉니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+        </dl>
+        <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
+      </div>
+      <div class="aside-card">
+        <h2>이 카테고리</h2>
+        <ul class="aside-links">
+<li><a href="/tools/char-count.html">글자수 세기</a></li>
+<li><a href="/tools/gpa.html">학점 변환</a></li>
+<li><a href="/tools/english-score.html">어학 점수 환산</a></li>
+<li><a href="/tools/dday.html">D-day 계산</a></li>
+<li><a href="/tools/holiday-leave.html">공휴일·연차</a></li>
+<li><a href="/tools/military-discharge.html">전역일·복무율</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+          <span>데일리 레이더<small>Daily Radar</small></span>
+        </a>
+        <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
+        <p class="disclaimer">이 사이트는 각 기관·기업과 제휴하지 않은 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h2>카테고리</h2>
+        <ul>
+          <li><a href="/calculators/">금융·생활 계산기</a></li>
+          <li><a href="/tools/">취업·실용 툴</a></li>
+          <li><a href="/games/">무료 게임·할인</a></li>
+          <li><a href="/benefits/">경품·생활 혜택</a></li>
+          <li><a href="/support/">정부지원금 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>인기 도구</h2>
+        <ul>
+          <li><a href="/calculators/salary.html">연봉 실수령액</a></li>
+          <li><a href="/calculators/loan.html">대출 상환 계산</a></li>
+          <li><a href="/tools/char-count.html">글자수 세기</a></li>
+          <li><a href="/tools/dday.html">D-day 계산</a></li>
+          <li><a href="/support/youth-finance.html">청년 금융 혜택</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="/guide.html">사이트 이용 안내</a></li>
+          <li><a href="/archive.html">지난 기록</a></li>
+          <li><a href="/about.html">소개·편집 원칙</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/contact.html">문의·정보 수정</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
+      <span>마지막 데이터 확인: 2026년 12월 7일 15:41 (KST)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=20261207163130" defer></script>
+<script src="/assets/tools.js?v=20261207163130" defer></script>
+<button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
+  <span aria-hidden="true">↑</span>
+</button>
+</body>
+</html>

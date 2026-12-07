@@ -909,6 +909,495 @@
       '<p class="result-note-line">한국 시간 자정 기준, 양력 계산입니다. 100일은 목표일을 1일로 세는 방식입니다. 음력 기념일과 법정 기한은 별도로 확인하세요.</p>';
   }
 
+  /* ================================================================ 중개보수 */
+  var FEE_SALE = [
+    [0, 50000000, 0.006, 250000],
+    [50000000, 200000000, 0.005, 800000],
+    [200000000, 900000000, 0.004, 0],
+    [900000000, 1200000000, 0.005, 0],
+    [1200000000, 1500000000, 0.006, 0],
+    [1500000000, Infinity, 0.007, 0]
+  ];
+  var FEE_RENT = [
+    [0, 50000000, 0.005, 200000],
+    [50000000, 100000000, 0.004, 300000],
+    [100000000, 600000000, 0.003, 0],
+    [600000000, 1200000000, 0.004, 0],
+    [1200000000, 1500000000, 0.005, 0],
+    [1500000000, Infinity, 0.006, 0]
+  ];
+
+  function feeBracket(type, amount) {
+    var table = type === "sale" ? FEE_SALE : FEE_RENT;
+    for (var i = 0; i < table.length; i += 1) {
+      if (amount >= table[i][0] && amount < table[i][1]) {
+        return { rate: table[i][2], cap: table[i][3] };
+      }
+    }
+    return { rate: 0.007, cap: 0 };
+  }
+
+  function syncBrokerFields() {
+    var type = $("broker-type");
+    if (!type) return;
+    var monthly = type.value === "monthly";
+    var priceField = $("broker-price-field");
+    var depositField = $("broker-deposit-field");
+    var monthlyField = $("broker-monthly-field");
+    if (priceField) priceField.hidden = monthly;
+    if (depositField) depositField.hidden = !monthly;
+    if (monthlyField) monthlyField.hidden = !monthly;
+  }
+
+  function calcBrokerage() {
+    var out = $("brokerage-fee-result");
+    if (!out) return;
+    var type = $("broker-type").value;
+    var amount = 0;
+    var conversion = "";
+    var typeLabel = "매매·교환";
+    if (type === "monthly") {
+      var deposit = num("broker-deposit") * 10000;
+      var monthly = num("broker-monthly") * 10000;
+      amount = deposit + monthly * 100;
+      conversion = "보증금 + (월세 × 100)";
+      if (amount < 50000000) {
+        amount = deposit + monthly * 70;
+        conversion = "환산액 5천만 원 미만 → 보증금 + (월세 × 70)";
+      }
+      typeLabel = "월세";
+    } else {
+      amount = num("broker-price") * 10000;
+      typeLabel = type === "jeonse" ? "전세" : "매매·교환";
+    }
+
+    if (amount <= 0) {
+      out.innerHTML =
+        '<div class="empty-state"><strong>거래금액을 입력해 주세요.</strong>만원 단위로 입력하면 법정 상한요율로 계산합니다.</div>';
+      return;
+    }
+
+    var bracket = feeBracket(type === "sale" ? "sale" : "rent", amount);
+    var byRate = amount * bracket.rate;
+    var fee = bracket.cap > 0 ? Math.min(byRate, bracket.cap) : byRate;
+    var limited = bracket.cap > 0 && byRate > bracket.cap;
+    var vat = $("broker-vat").value === "1" ? fee * 0.1 : 0;
+    var total = fee + vat;
+
+    out.innerHTML =
+      hero("중개보수 상한", won(fee), typeLabel + " · 상한요율 " + pct(bracket.rate * 100)) +
+      grid([
+        stat("환산 거래금액", won(amount)),
+        stat("상한요율", pct(bracket.rate * 100)),
+        stat("한도액", bracket.cap > 0 ? won(bracket.cap) : "없음"),
+        stat("부가세 10%", won(vat))
+      ]) +
+      bar([
+        { label: "중개보수", value: fee, color: "var(--brand)" },
+        { label: "부가세", value: vat, color: "#f59e0b" }
+      ]) +
+      table(
+        ["항목", "금액"],
+        [
+          ["거래금액" + (conversion ? " (" + conversion + ")" : ""), won(amount)],
+          ["상한요율", pct(bracket.rate * 100)],
+          ["요율 적용액", won(byRate)],
+          ["한도액", bracket.cap > 0 ? won(bracket.cap) : "없음"],
+          ["<strong>중개보수 상한</strong>", "<strong>" + won(fee) + "</strong>"],
+          ["부가세 10%", won(vat)],
+          ["<strong>부가세 포함 합계</strong>", "<strong>" + won(total) + "</strong>"]
+        ],
+        1
+      ) +
+      '<p class="result-note-line">' +
+      (limited ? "한도액이 적용되어 요율을 곱한 금액보다 낮습니다. " : "") +
+      "상한요율은 법정 최대치이며 실제 중개보수는 이 범위 안에서 협의해 정합니다. 매도인·매수인(임대인·임차인)이 각각 부담하는 금액입니다.</p>";
+  }
+
+  /* ================================================================ 취득세 */
+  function baseAcquireRate(price) {
+    if (price <= 600000000) return 0.01;
+    if (price <= 900000000) {
+      var point = Math.round((price / 100000000) * 2 / 3 * 10000 - 30000) / 10000;
+      return point / 100;
+    }
+    return 0.03;
+  }
+
+  function calcAcquisition() {
+    var out = $("acquisition-tax-result");
+    if (!out) return;
+    var price = num("acquire-price") * 10000;
+    var count = intVal("acquire-count");
+    var regulated = $("acquire-regulated").value === "1";
+    var over85 = $("acquire-area").value === "1";
+    var first = $("acquire-first").value === "1";
+
+    if (price <= 0) {
+      out.innerHTML =
+        '<div class="empty-state"><strong>취득가액을 입력해 주세요.</strong>매매 계약 금액을 만원 단위로 입력합니다.</div>';
+      return;
+    }
+
+    var rate = baseAcquireRate(price);
+    var rateLabel = "1주택 기본세율";
+    if (count === 2 && regulated) {
+      rate = 0.08;
+      rateLabel = "조정대상지역 2주택 중과";
+    } else if (count === 3) {
+      rate = regulated ? 0.12 : 0.08;
+      rateLabel = regulated ? "조정대상지역 3주택 중과" : "비조정지역 3주택 중과";
+    } else if (count >= 4) {
+      rate = 0.12;
+      rateLabel = "4주택 이상 중과";
+    } else if (count === 2) {
+      rateLabel = "비조정지역 2주택 (1주택과 동일)";
+    }
+
+    var heavy = rate >= 0.08;
+    var tax = Math.round(price * rate);
+    var edu = heavy ? Math.round(price * 0.004) : Math.round(tax * 0.1);
+    var farmRate = rate >= 0.12 ? 0.01 : heavy ? 0.006 : 0.002;
+    var farm = over85 ? Math.round(price * farmRate) : 0;
+
+    var eligible = first && count === 1 && price <= 1200000000;
+    var discount = eligible ? Math.min(2000000, tax) : 0;
+    if (eligible && over85 && discount > 0) {
+      farm = Math.round(discount * 0.2);
+    }
+    var total = tax - discount + edu + farm;
+    var notes = [];
+    if (first && !eligible) {
+      notes.push("생애최초 감면 요건(1주택·취득가액 12억 원 이하)을 충족하지 않아 감면을 적용하지 않았습니다.");
+    }
+    if (eligible && over85) {
+      notes.push("85㎡ 초과 주택에 생애최초 감면을 받으면 감면액의 20%가 농어촌특별세로 부과됩니다.");
+    }
+    notes.push("감면은 취득세 본세에만 적용했습니다. 실제 고지액은 위택스 모의계산으로 확인하세요.");
+
+    out.innerHTML =
+      hero("총 납부 예상액", won(total), rateLabel + " · 취득세율 " + pct(rate * 100)) +
+      grid([
+        stat("취득세", won(tax)),
+        stat("지방교육세", won(edu)),
+        stat("농어촌특별세", over85 ? won(farm) : "비과세"),
+        stat("생애최초 감면", discount > 0 ? won(discount) : "해당 없음", discount > 0)
+      ]) +
+      bar([
+        { label: "취득세", value: Math.max(0, tax - discount), color: "var(--brand)" },
+        { label: "지방교육세", value: edu, color: "#38bdf8" },
+        { label: "농특세", value: farm, color: "#f59e0b" },
+        { label: "감면", value: discount, color: "#34d399" }
+      ]) +
+      table(
+        ["항목", "금액", "비고"],
+        [
+          ["취득가액", won(price), "유상취득(매매)"],
+          ["적용 세율", pct(rate * 100), rateLabel],
+          ["취득세", won(tax), "표준세율 기준"],
+          ["지방교육세", won(edu), heavy ? "취득가액의 0.4%" : "취득세의 10%"],
+          ["농어촌특별세", over85 ? won(farm) : "0원", over85 ? "전용 85㎡ 초과" : "85㎡ 이하 비과세"],
+          ["생애최초 감면", discount > 0 ? "-" + won(discount) : "0원", eligible ? "200만 원 한도" : "요건 미충족"],
+          ["<strong>합계</strong>", "<strong>" + won(total) + "</strong>", "신고·납부는 60일 이내"]
+        ],
+        1
+      ) +
+      '<p class="result-note-line">' +
+      notes.join(" ") +
+      "</p>";
+  }
+
+  /* ================================================================ 청약가점 */
+  function noownPoints(value) {
+    if (value < 0) return 0;
+    if (value < 1) return 2;
+    return Math.min(32, 2 + Math.floor(value) * 2);
+  }
+
+  function accountPoints(value) {
+    if (value < 0.5) return 1;
+    if (value < 1) return 2;
+    return Math.min(17, 2 + Math.floor(value));
+  }
+
+  function scoreRow(label, score, max) {
+    var share = max > 0 ? Math.round((score / max) * 100) : 0;
+    return (
+      '<div class="progress-wrap"><div class="progress-head"><span>' +
+      esc(label) +
+      "</span><span>" +
+      score +
+      " / " +
+      max +
+      "점</span></div>" +
+      '<div class="progress"><span style="width:' +
+      share +
+      '%"></span></div></div>'
+    );
+  }
+
+  function calcHousingScore() {
+    var out = $("housing-score-result");
+    if (!out) return;
+    var noownRaw = num("score-noown");
+    var noown = noownPoints(noownRaw);
+    var deps = Math.min(6, intVal("score-dependents"));
+    var depScore = 5 + deps * 5;
+    var account = accountPoints(num("score-account"));
+    var spouse = Math.min(3, intVal("score-spouse"));
+    var accountTotal = Math.min(17, account + spouse);
+    var total = noown + depScore + accountTotal;
+
+    out.innerHTML =
+      hero("청약가점 총점", total + "점", "84점 만점 · 민영주택 일반공급") +
+      grid([
+        stat("무주택기간", noown + "점"),
+        stat("부양가족 수", depScore + "점"),
+        stat("청약통장", accountTotal + "점"),
+        stat("총점", total + " / 84점")
+      ]) +
+      scoreRow("무주택기간", noown, 32) +
+      scoreRow("부양가족 수", depScore, 35) +
+      scoreRow("청약통장 가입기간", accountTotal, 17) +
+      table(
+        ["항목", "점수", "만점", "비고"],
+        [
+          ["무주택기간", noown + "점", "32점", noownRaw < 0 ? "유주택·30세 미만 미혼" : "만 30세 또는 혼인신고일부터"],
+          ["부양가족 수", depScore + "점", "35점", "본인 제외 " + deps + (deps >= 6 ? "명 이상" : "명")],
+          ["청약통장 가입기간", accountTotal + "점", "17점", spouse > 0 ? "배우자 가산 " + spouse + "점 포함" : "최초 가입일부터"],
+          ["<strong>합계</strong>", "<strong>" + total + "점</strong>", "84점", "입주자모집공고일 기준"]
+        ]
+      ) +
+      '<p class="result-note-line">민영주택 일반공급 가점입니다. 부양가족 인정 여부는 등본 등재 기간과 실제 거주를 함께 확인하며, 점수에 대한 책임은 신청자에게 있습니다. 청약 전 청약홈에서 다시 확인하세요.</p>';
+  }
+
+  /* ================================================================ 공휴일·연차 */
+  var HOLIDAYS = [
+    ["2026-01-01", "신정"], ["2026-02-16", "설날 연휴"], ["2026-02-17", "설날"],
+    ["2026-02-18", "설날 연휴"], ["2026-03-01", "삼일절"], ["2026-03-02", "대체공휴일"],
+    ["2026-05-01", "노동절"], ["2026-05-05", "어린이날"], ["2026-05-24", "부처님오신날"],
+    ["2026-05-25", "대체공휴일"], ["2026-06-03", "지방선거일"], ["2026-06-06", "현충일"],
+    ["2026-07-17", "제헌절"], ["2026-08-15", "광복절"], ["2026-08-17", "대체공휴일"],
+    ["2026-09-24", "추석 연휴"], ["2026-09-25", "추석"], ["2026-09-26", "추석 연휴"],
+    ["2026-10-03", "개천절"], ["2026-10-05", "대체공휴일"], ["2026-10-09", "한글날"],
+    ["2026-12-25", "성탄절"],
+    ["2027-01-01", "신정"], ["2027-02-06", "설날 연휴"], ["2027-02-07", "설날"],
+    ["2027-02-08", "설날 연휴"], ["2027-02-09", "대체공휴일"], ["2027-03-01", "삼일절"],
+    ["2027-05-01", "노동절"], ["2027-05-03", "대체공휴일"], ["2027-05-05", "어린이날"],
+    ["2027-05-13", "부처님오신날"], ["2027-06-06", "현충일"], ["2027-07-17", "제헌절"],
+    ["2027-07-19", "대체공휴일"], ["2027-08-15", "광복절"], ["2027-08-16", "대체공휴일"],
+    ["2027-09-14", "추석 연휴"], ["2027-09-15", "추석"], ["2027-09-16", "추석 연휴"],
+    ["2027-10-03", "개천절"], ["2027-10-04", "대체공휴일"], ["2027-10-09", "한글날"],
+    ["2027-10-11", "대체공휴일"], ["2027-12-25", "성탄절"], ["2027-12-27", "대체공휴일"]
+  ];
+
+  function dateFromInput(id) {
+    var el = $(id);
+    if (!el || !el.value) return null;
+    var parts = el.value.split("-").map(Number);
+    if (parts.length < 3 || !isFinite(parts[0])) return null;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function monthDiff(from, to) {
+    var months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+    if (to.getDate() < from.getDate()) months -= 1;
+    return Math.max(0, months);
+  }
+
+  function nextHoliday(base) {
+    for (var i = 0; i < HOLIDAYS.length; i += 1) {
+      var parts = HOLIDAYS[i][0].split("-").map(Number);
+      var day = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (day >= base) {
+        return { date: day, name: HOLIDAYS[i][1], diff: Math.round((day - base) / 86400000) };
+      }
+    }
+    return null;
+  }
+
+  function leaveForYears(years) {
+    return Math.min(25, 15 + Math.floor((years - 1) / 2));
+  }
+
+  function calcLeave() {
+    var out = $("holiday-leave-result");
+    if (!out) return;
+    var hire = dateFromInput("leave-hire");
+    var base = dateFromInput("leave-base") || startOfDay(new Date());
+    if (!hire) {
+      out.innerHTML = '<div class="empty-state"><strong>입사일을 선택해 주세요.</strong>입사일 기준으로 연차 발생 일수를 계산합니다.</div>';
+      return;
+    }
+    if (base < hire) {
+      out.innerHTML = '<div class="empty-state"><strong>기준일이 입사일보다 빠릅니다.</strong>날짜를 다시 확인해 주세요.</div>';
+      return;
+    }
+    var months = monthDiff(hire, base);
+    var years = Math.floor(months / 12);
+    var annual;
+    var basis;
+    if (years >= 1) {
+      annual = leaveForYears(years);
+      basis = "1년 이상 · 기본 15일 + 근속 2년마다 1일";
+    } else {
+      annual = Math.min(11, months);
+      basis = "1년 미만 · 1개월 개근 시 1일";
+    }
+    var used = Math.max(0, num("leave-used"));
+    var remaining = annual - used;
+    var holiday = nextHoliday(base);
+
+    var rows = [];
+    var marks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25];
+    for (var i = 0; i < marks.length; i += 1) {
+      var y = marks[i];
+      rows.push([y + "년차", leaveForYears(y) + "일", y === years ? "현재 근속" : ""]);
+    }
+
+    out.innerHTML =
+      hero("발생 연차", annual + "일", basis) +
+      grid([
+        stat("근속기간", years + "년 " + (months % 12) + "개월"),
+        stat("사용 연차", used + "일"),
+        stat("남은 연차", remaining + "일"),
+        stat("다음 공휴일", holiday ? holiday.name + (holiday.diff === 0 ? " (오늘)" : " D-" + holiday.diff) : "확인 필요")
+      ]) +
+      bar([
+        { label: "남은 연차", value: Math.max(0, remaining), color: "var(--brand)" },
+        { label: "사용 연차", value: used, color: "#f59e0b" }
+      ]) +
+      table(["근속", "발생 연차", "비고"], rows) +
+      '<p class="result-note-line">개근과 출근율 80% 이상을 가정한 값입니다. 회사가 회계연도(1월 1일) 기준으로 연차를 부여하면 실제 일수는 달라집니다. 5인 미만 사업장은 적용이 다를 수 있습니다.</p>';
+  }
+
+  /* ================================================================ 전역일 */
+  var BRANCH = {
+    army: { name: "육군", months: 18, ranks: true },
+    marine: { name: "해병대", months: 18, ranks: true },
+    navy: { name: "해군", months: 20, ranks: true },
+    airforce: { name: "공군", months: 21, ranks: true },
+    social: { name: "사회복무요원", months: 21, ranks: false }
+  };
+
+  function addMonths(date, months) {
+    var total = date.getFullYear() * 12 + date.getMonth() + months;
+    var year = Math.floor(total / 12);
+    var month = total % 12;
+    var last = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(date.getDate(), last));
+  }
+
+  function calcMilitary() {
+    var out = $("military-discharge-result");
+    if (!out) return;
+    var enlist = dateFromInput("military-enlist");
+    if (!enlist) {
+      out.innerHTML = '<div class="empty-state"><strong>입대일을 선택해 주세요.</strong>입영통지서의 입영일을 기준으로 계산합니다.</div>';
+      return;
+    }
+    var branch = BRANCH[$("military-branch").value] || BRANCH.army;
+    var discharge = addMonths(enlist, branch.months);
+    discharge = new Date(discharge.getFullYear(), discharge.getMonth(), discharge.getDate() - 1);
+    var totalDays = Math.round((discharge - enlist) / 86400000) + 1;
+    var today = startOfDay(new Date());
+    var served = Math.round((today - enlist) / 86400000) + 1;
+    var left = Math.round((discharge - today) / 86400000);
+    var progress = Math.max(0, Math.min(100, (served / totalDays) * 100));
+    var dday = left > 0 ? "D-" + left : left === 0 ? "D-Day" : "전역 완료";
+
+    var rankRows = [];
+    if (branch.ranks) {
+      rankRows.push(["이병", fmtDate(enlist).replace(/\(.*\)/, "").trim(), "입대 즉시"]);
+      rankRows.push(["일병", fmtDate(addMonths(enlist, 2)).replace(/\(.*\)/, "").trim(), "복무 2개월"]);
+      rankRows.push(["상병", fmtDate(addMonths(enlist, 8)).replace(/\(.*\)/, "").trim(), "복무 8개월"]);
+      rankRows.push(["병장", fmtDate(addMonths(enlist, 14)).replace(/\(.*\)/, "").trim(), "복무 14개월"]);
+    }
+
+    out.innerHTML =
+      hero("전역일", fmtDate(discharge), branch.name + " " + branch.months + "개월 · " + dday) +
+      grid([
+        stat("복무 진행률", progress.toFixed(1) + "%"),
+        stat("전체 복무일", totalDays.toLocaleString("ko-KR") + "일"),
+        stat("남은 날짜", left > 0 ? left.toLocaleString("ko-KR") + "일" : "전역"),
+        stat("진행/남은 비율", Math.round(progress) + "% / " + Math.round(100 - progress) + "%")
+      ]) +
+      bar([
+        { label: "지난 복무", value: Math.max(0, Math.min(served, totalDays)), color: "var(--brand)" },
+        { label: "남은 복무", value: Math.max(0, left), color: "#38bdf8" }
+      ]) +
+      (branch.ranks
+        ? table(["계급", "진급 예정일", "기준"], rankRows)
+        : '<p class="result-note-line">사회복무요원은 병 계급이 없어 소집해제일과 복무 진행률만 계산합니다.</p>') +
+      '<p class="result-note-line">전역일은 입영일에서 복무기간이 지난 같은 날의 전날입니다. 실제 전역일과 진급일은 부대 복무기록·인사명령에 따라 달라질 수 있습니다.</p>';
+  }
+
+  /* ================================================================ 졸업학점 */
+  function needGpa(target, need, current, earned, remaining) {
+    if (remaining <= 0) return null;
+    return (target * need - current * earned) / remaining;
+  }
+
+  function calcGraduation() {
+    var out = $("graduation-credit-result");
+    if (!out) return;
+    var need = Math.max(1, intVal("grad-need"));
+    var earned = Math.max(0, num("grad-earned"));
+    var current = num("grad-current");
+    var scale = num("grad-scale");
+    var target = num("grad-target");
+
+    if (current < 0 || current > scale || target < 0 || target > scale) {
+      out.innerHTML = '<div class="empty-state"><strong>평점을 확인해 주세요.</strong>' + scale + "점 만점 기준으로 0~" + scale + " 사이 값을 입력합니다.</div>";
+      return;
+    }
+
+    var remaining = need - earned;
+    if (remaining <= 0) {
+      out.innerHTML =
+        hero("졸업 학점 충족", earned.toLocaleString("ko-KR") + " / " + need.toLocaleString("ko-KR") + "학점", "남은 학점이 없습니다") +
+        table(["항목", "값"], [["현재 평점", current.toFixed(2)], ["졸업 기준", need + "학점"], ["이수 학점", earned + "학점"]]);
+      return;
+    }
+
+    var required = needGpa(target, need, current, earned, remaining);
+    var maxAchievable = (scale * remaining + current * earned) / need;
+    var impossible = required > scale;
+    var already = required <= 0;
+    var heroValue = impossible ? "달성 불가" : already ? "이미 달성" : required.toFixed(2) + "점";
+
+    var rows = [];
+    var targets = [3.0, 3.5, 4.0, 4.3, 4.5];
+    for (var i = 0; i < targets.length; i += 1) {
+      var t = targets[i];
+      if (t > scale) continue;
+      var r = needGpa(t, need, current, earned, remaining);
+      var label = r === null ? "-" : r > scale ? "달성 불가" : r <= 0 ? "이미 달성" : r.toFixed(2) + "점";
+      rows.push([t.toFixed(1) + " 목표", label, t === target ? "현재 목표" : ""]);
+    }
+
+    out.innerHTML =
+      hero("필요 평균 평점", heroValue, "남은 " + remaining + "학점 기준 · " + scale + "점 만점") +
+      grid([
+        stat("남은 학점", remaining + "학점"),
+        stat("현재 평점", current.toFixed(2)),
+        stat("목표 평점", target.toFixed(2)),
+        stat("최대 달성 가능", maxAchievable.toFixed(2))
+      ]) +
+      bar([
+        { label: "이수 학점", value: earned, color: "var(--brand)" },
+        { label: "남은 학점", value: remaining, color: "#38bdf8" }
+      ]) +
+      table(["목표 평점", "남은 학점 필요 평점", "비고"], rows) +
+      '<p class="result-note-line">' +
+      (impossible
+        ? "필요 평점이 만점(" + scale + "점)보다 높아 현재 남은 학점만으로는 목표를 달성할 수 없습니다. 재수강이나 목표 조정이 필요합니다. "
+        : already
+        ? "이미 목표 평점을 넘었습니다. 남은 과목에서 만점을 받지 않아도 목표를 유지할 수 있습니다. "
+        : "") +
+      "모든 과목의 학점 수가 같다고 가정한 계산입니다. P/NP 과목과 재수강은 별도로 반영하세요.</p>";
+  }
+
   /* ================================================================ wiring */
   function bind(id, handler) {
     var el = $(id);
@@ -995,10 +1484,29 @@
   setup("gpa", calcGpa, ["gpa-score", "gpa-scale"]);
   setup("dday", calcDday, ["dday-date", "dday-name"]);
   setup("english", calcEnglish, ["eng-test", "eng-score", "eng-level"], syncEnglishFields);
+  setup(
+    "brokerage-fee",
+    calcBrokerage,
+    ["broker-type", "broker-price", "broker-deposit", "broker-monthly", "broker-vat"],
+    syncBrokerFields
+  );
+  setup("acquisition-tax", calcAcquisition, ["acquire-price", "acquire-count", "acquire-regulated", "acquire-area", "acquire-first"]);
+  setup("housing-score", calcHousingScore, ["score-noown", "score-dependents", "score-account", "score-spouse"]);
+  setup("holiday-leave", calcLeave, ["leave-hire", "leave-base", "leave-used"]);
+  setup("military-discharge", calcMilitary, ["military-branch", "military-enlist"]);
+  setup("graduation-credit", calcGraduation, ["grad-need", "grad-earned", "grad-current", "grad-scale", "grad-target"]);
 
   /* 빠른 입력 버튼 */
   Array.prototype.forEach.call(document.querySelectorAll("[data-target][data-value]"), function (button) {
     button.addEventListener("click", function () {
+      var typeId = button.getAttribute("data-set-type-id");
+      if (typeId) {
+        var typeEl = $(typeId);
+        if (typeEl) {
+          typeEl.value = button.getAttribute("data-set-type");
+          fire(typeEl);
+        }
+      }
       var el = $(button.getAttribute("data-target"));
       if (!el) return;
       el.value = button.getAttribute("data-value");
