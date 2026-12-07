@@ -1684,25 +1684,32 @@ def build(dist: Path) -> None:
     robots = "User-agent: *\nAllow: /\n\nSitemap: " + base_url + "/sitemap.xml\n"
     (dist / "robots.txt").write_text(robots, encoding="utf-8")
 
-    # GitHub Pages(/docs)용 복사본
-    docs = BASE / "docs"
-    if docs.exists():
-        shutil.rmtree(docs)
-    if dist.resolve() != docs.resolve():
-        shutil.copytree(dist, docs)
-
     pages = len(urls)
     print(
         f"[build] pages {pages} | games {len([d for d in deals if d.get('status') in ('active', 'upcoming')])} "
-        f"| benefits {len(benefits)} | history {len(history)} | dist, docs -> {dist}"
+        f"| benefits {len(benefits)} | history {len(history)} | dist -> {dist}"
     )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dist", default=str(BASE / "dist"))
+    parser.add_argument(
+        "--deploy-root",
+        action="store_true",
+        help="빌드 결과를 저장소 루트(GitHub Pages main /)로도 복사합니다.",
+    )
     args = parser.parse_args()
-    build(Path(args.dist))
+    dist = Path(args.dist)
+    build(dist)
+    if args.deploy_root:
+        for item in dist.iterdir():
+            target = BASE / item.name
+            if item.is_dir():
+                shutil.copytree(item, target, dirs_exist_ok=True)
+            else:
+                shutil.copy2(item, target)
+        print(f"[deploy] 빌드 결과를 저장소 루트로 복사했습니다: {BASE}")
     return 0
 
 

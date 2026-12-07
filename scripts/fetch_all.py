@@ -36,12 +36,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--skip-check", action="store_true")
     parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument("--deploy-root", action="store_true")
     args = parser.parse_args()
 
     run("fetch_deals.py", [])
     run("fetch_benefits.py", [])
     if not args.skip_build:
-        run("build.py", [])
+        run("build.py", ["--deploy-root"] if args.deploy_root else [])
     if not args.skip_check:
         run("check_site.py", [])
     print("\n[done] 데이터 수집·빌드·검증이 끝났습니다.")
