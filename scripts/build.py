@@ -935,10 +935,15 @@ def build_games(dist: Path, cfg: dict, ctx: dict, deals: list[dict]) -> None:
             aside_note = "기간 안에 공식 페이지에서 받으면 계정에 남습니다. 마감은 한국시간(KST) 기준입니다."
             lead = f"{store}에서 {fmt_dt(deal.get('end_kst'), year=True)}까지 무료로 받을 수 있습니다. 정가는 {price or '미정'}입니다."
 
+        period = (
+            f"{fmt_dt(deal.get('start_kst'))}부터 {fmt_dt(deal.get('end_kst'))}까지"
+            if deal.get("start_kst")
+            else f"{fmt_dt(deal.get('end_kst'))}까지"
+        )
         intro = [
-            f"{deal['title']}은(는) {store}에서 기간 한정으로 무료 배포되는 "
+            f"{deal['title']}, {store}에서 기간 한정으로 무료 배포되는 "
             + ("게임입니다." if deal.get("kind") != "dlc" else "추가 콘텐츠(DLC)입니다.")
-            + f" 공식 응답 기준 정가는 {price or '확인되지 않음'}이며, 무료 기간은 {when}까지입니다.",
+            + f" 공식 응답 기준 정가는 {price or '확인되지 않음'}이며, 무료 기간은 {period}입니다.",
             "받는 데 결제 정보를 새로 입력할 필요가 없는 0원 배포입니다. 기간이 지나면 정가로 돌아가므로, 관심이 있으면 마감 전에 라이브러리에 추가해 두는 편이 좋습니다.",
             "아래 설명은 공식 스토어가 제공한 소개 문구와 확인된 메타데이터를 바탕으로 정리했습니다. 게임의 실제 플레이 방식과 요구 사양은 공식 페이지에서 확인하세요.",
         ]
@@ -1011,6 +1016,11 @@ def build_games(dist: Path, cfg: dict, ctx: dict, deals: list[dict]) -> None:
                 "PRICE_HTML": '<span class="free">무료</span>' + (f'<span class="was">{esc(price)}</span>' if price else ""),
                 "COUNTDOWN_TEXT": esc(countdown),
                 "OFFICIAL_URL": esc(deal["official_url"]),
+                "CTA_LABEL": (
+                    f"{deal.get('official_label', '공식 스토어')} 공개 페이지 열기"
+                    if deal.get("status") == "upcoming"
+                    else f"{deal.get('official_label', '공식 스토어')}에서 받기"
+                ),
                 "ASIDE_NOTE": aside_note,
                 "SOURCE_ROWS": source_rows,
                 "JSONLD": jsonld_script(
@@ -1600,6 +1610,7 @@ def build(dist: Path) -> None:
         "ROBOTS": "index,follow,max-image-preview:large",
         "HEAD_EXTRA": "",
         "BODY_CLASS": "",
+        "ASSET_VERSION": datetime.now(KST).strftime("%Y%m%d%H%M%S"),
         "NAV_HOME": "",
         "NAV_CALC": "",
         "NAV_TOOLS": "",
