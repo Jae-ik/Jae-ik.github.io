@@ -160,9 +160,9 @@
         stat("월 공제 합계", won(totalDeduction), true)
       ]) +
       '<div class="split-bar" aria-hidden="true">' +
-      '<span style="width:' + ((net / monthlyGross) * 100).toFixed(1) + "%;background:var(--brand)\"></span>" +
-      '<span style="width:' + ((insurance / monthlyGross) * 100).toFixed(1) + "%;background:#38bdf8\"></span>" +
-      '<span style="width:' + ((monthlyIncomeTax / monthlyGross) * 100).toFixed(1) + "%;background:#f59e0b\"></span>' +
+      '<span style="width:' + ((net / monthlyGross) * 100).toFixed(1) + '%;background:var(--brand)"></span>' +
+      '<span style="width:' + ((insurance / monthlyGross) * 100).toFixed(1) + '%;background:#38bdf8"></span>' +
+      '<span style="width:' + ((monthlyIncomeTax / monthlyGross) * 100).toFixed(1) + '%;background:#f59e0b"></span>' +
       "</div>" +
       '<div class="split-legend"><span><i style="background:var(--brand)"></i>실수령 ' +
       pct((net / monthlyGross) * 100) +
