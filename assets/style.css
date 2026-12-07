@@ -1849,6 +1849,10 @@ html[data-theme="dark"] .site-footer {
     order: -1;
   }
 
+  body.page-tool .aside-rail {
+    order: 2;
+  }
+
   .aside-card {
     position: static;
   }

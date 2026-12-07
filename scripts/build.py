@@ -817,6 +817,7 @@ def build_tools(dist: Path, cfg: dict, ctx: dict) -> None:
                 "CANONICAL": base + url,
                 "OG_TYPE": "website",
                 "NAV_CALC" if cat_key == "calculator" else "NAV_TOOLS": ' class="is-active"',
+                "BODY_CLASS": "page-tool",
                 "BREADCRUMB": tool["title"],
                 "CATEGORY_URL": cat_info["url"],
                 "CATEGORY_NAME": cat_info["name"],
