@@ -327,7 +327,7 @@ SUPPORT = [
         "links": [
             ("국토교통부 K-패스 정책 안내", "https://www.korea.kr/news/policyFocusView.do?newsId=148957978", "2026년 모두의 카드 도입 내용"),
             ("우리카드 모두의 카드 안내", "https://nm.wooricard.com/dcmw/yh1/bnf/bnf06/M1BNF106S08.do", "환급률·정액형 기준·유의사항"),
-            ("카드사 K-패스 페이지", "https://www.kpass.go.kr", "카드 발급·앱 등록 안내(접속 확인 필요)"),
+            ("모두의카드(K-패스) 공식 홈페이지", "https://korea-pass.kr", "카드 발급·앱 등록·환급 안내"),
             ("국토교통부", "https://www.molit.go.kr", "사업 변경·지역별 혜택 공지")
         ],
         "cautions": [

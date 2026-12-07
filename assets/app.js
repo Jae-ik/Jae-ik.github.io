@@ -70,7 +70,7 @@
     if (empty) empty.hidden = visible !== 0;
     if (note) {
       if (query) {
-        note.textContent = "‘" + searchInput.value.trim() + "’ 검색 결과 " + visible + "개";
+        note.textContent = "‘" + searchInput.value.trim() + "’ 도구 검색 결과 " + visible + "개";
       } else if (activeFilter !== "all") {
         note.textContent = (activeFilter === "calculator" ? "금융·생활 계산기" : "취업·실용 툴") + " " + visible + "개";
       } else {
