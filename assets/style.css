@@ -2278,6 +2278,10 @@ html[data-theme="dark"] .site-footer {
   padding-bottom: 26px;
 }
 
+.section-picks .card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+}
+
 .section-picks .tool-card {
   text-decoration: none;
 }
