@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금·적금 이자 계산기 — 단리·복리, 세후 만기 수령액 비교</title>
+<meta name="description" content="예금과 적금의 단리·복리 이자를 계산하고 일반과세 15.4%와 비과세의 차이를 비교합니다. 월 납입액과 기간을 넣으면 세후 만기 수령액을 바로 확인할 수 있습니다.">
+<link rel="canonical" href="https://jae-ik.github.io/calculators/savings.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 레이더">
+<meta property="og:title" content="예금·적금 이자 계산기 — 단리·복리, 세후 만기 수령액 비교">
+<meta property="og:description" content="예금과 적금의 단리·복리 이자를 계산하고 일반과세 15.4%와 비과세의 차이를 비교합니다. 월 납입액과 기간을 넣으면 세후 만기 수령액을 바로 확인할 수 있습니다.">
+<meta property="og:url" content="https://jae-ik.github.io/calculators/savings.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d9488">
+<meta name="author" content="데일리 레이더">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "예금·적금 이자 계산기", "item": "https://jae-ik.github.io/calculators/savings.html"}]}, {"@type": "WebApplication", "name": "예금·적금 이자 계산기", "url": "https://jae-ik.github.io/calculators/savings.html", "description": "예금과 적금의 단리·복리 이자를 계산하고 일반과세 15.4%와 비과세의 차이를 비교합니다. 월 납입액과 기간을 넣으면 세후 만기 수령액을 바로 확인할 수 있습니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "예금과 적금은 이자 계산이 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "예금은 맡긴 원금 전체가 가입 기간 내내 이자를 받습니다. 적금은 매달 넣은 돈마다 이자가 붙는 기간이 달라서, 같은 금리·기간이면 예금이 유리합니다. 대신 적금은 매달 돈을 모으는 데 적합합니다."}}, {"@type": "Question", "name": "단리와 복리 차이는 얼마나 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간이 짧으면 차이가 작지만, 3년 이상 장기로 갈수록 복리 효과가 커집니다. 월 복리 기준으로 연 4%·3년이면 단리보다 이자가 몇만 원 더 붙는 수준입니다."}}, {"@type": "Question", "name": "이자소득세 15.4%는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이자소득에 소득세 14%와 지방소득세 1.4%를 합한 15.4%를 적용합니다. 세전 이자가 100만 원이면 세금 15만 4,000원을 빼고 84만 6,000원을 받습니다."}}, {"@type": "Question", "name": "비과세 적금은 아무나 가입할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 청년·장병·농어민 등 대상별 요건과 납입 한도가 있습니다. 2026년 기준 청년도약계좌는 신규 가입이 종료되었으므로, 현재 가입 가능한 상품은 은행과 정부 공고에서 확인해야 합니다."}}, {"@type": "Question", "name": "만기 전에 해지하면 이자는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "가입한 지 얼마 되지 않아 해지하면 중도해지금리가 적용되어 약정 이자의 일부만 받거나 거의 받지 못할 수 있습니다. 상품별 중도해지 조건을 확인하세요."}}]}]}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="데일리 레이더 홈">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
+      <span>데일리 레이더<small>Daily Radar</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/calculators/" class="is-active">계산기</a>
+      <a href="/tools/">실용 툴</a>
+      <a href="/games/">무료 게임</a>
+      <a href="/benefits/">혜택</a>
+      <a href="/support/">지원금</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/calculators/">금융·생활 계산기</a><span class="sep">/</span><span aria-current="page">예금·적금 이자 계산기</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <span class="eyebrow">🏦 금융·생활 계산기</span>
+    <h1>예금·적금 이자 계산기</h1>
+    <p class="page-lead">예금인지 적금인지, 단리인지 복리인지에 따라 이자가 달라집니다. 세후 만기 수령액을 계산해 보세요.</p>
+    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+
+<div class="tool-box" data-tool="savings">
+  <div class="tool-fields">
+    <label class="field"><span>상품 유형</span>
+      <select id="savings-mode"><option value="deposit" selected>예금 (목돈 예치)</option><option value="installment">적금 (매달 납입)</option></select>
+    </label>
+    <label class="field"><span id="savings-amount-label">원금 (만원)</span><input id="savings-amount" type="number" inputmode="numeric" min="0" step="10" value="1000"></label>
+    <label class="field"><span>연 이자율 (%)</span><input id="savings-rate" type="number" inputmode="decimal" min="0" step="0.01" value="3.5"></label>
+    <label class="field"><span>기간 (개월)</span><input id="savings-months" type="number" inputmode="numeric" min="1" step="1" value="12"></label>
+    <label class="field"><span>이자 방식</span>
+      <select id="savings-interest"><option value="simple" selected>단리</option><option value="compound">복리 (월 복리)</option></select>
+    </label>
+    <label class="field"><span>과세 방식</span>
+      <select id="savings-tax"><option value="15.4" selected>일반과세 15.4%</option><option value="9.5">세금우대 9.5%</option><option value="0">비과세 0%</option></select>
+    </label>
+  </div>
+  <button type="button" class="btn btn-primary tool-run" data-run="savings">이자 계산하기</button>
+  <div class="tool-result" id="savings-result" aria-live="polite"></div>
+  <p class="tool-note">예금자보호 한도 1억 원(2025.9.1~) · 실제 상품은 우대금리 조건에 따라 달라집니다.</p>
+</div>
+
+
+      <section class="panel">
+        <h2>이 계산기는 이렇게 씁니다</h2>
+        <p>같은 금리라도 예금과 적금, 단리와 복리는 결과가 크게 다릅니다. 예금은 목돈을 한 번에 맡기고, 적금은 매달 나눠 넣기 때문에 실제로 이자가 붙는 기간이 다릅니다. 이 계산기는 두 상품을 한 화면에서 비교할 수 있게 만들었습니다.</p>
+        <p>이자소득에는 일반적으로 15.4%(소득세 14% + 지방소득세 1.4%)가 붙습니다. 비과세 상품이나 세금우대 상품은 세금이 0원 또는 9.5%로 줄어들어 세후 수령액이 달라집니다.</p>
+        <p>금융기관의 실제 상품은 우대금리 조건, 중도해지 금리, 월 납입일 등에 따라 계산 결과와 차이가 날 수 있습니다. 가입 전 상품설명서의 이자 계산 예시와 함께 확인하세요.</p>
+        <ol class="steps">
+          <li><strong>상품 유형 선택</strong>목돈을 한 번에 넣는 예금인지, 매달 넣는 적금인지 고릅니다.</li>
+          <li><strong>원금 또는 월 납입액 입력</strong>예금은 맡길 원금을, 적금은 매달 넣을 금액을 입력합니다.</li>
+          <li><strong>금리와 기간 입력</strong>연 이자율(%)과 가입 기간(개월)을 넣습니다. 우대금리가 있으면 포함한 최종 금리를 넣으세요.</li>
+          <li><strong>단리·복리와 과세 방식 선택</strong>이자에 다시 이자가 붙는 복리인지, 일반과세인지 비과세인지 고릅니다.</li>
+          <li><strong>세후 수령액 확인</strong>세전 이자, 세금, 세후 이자, 만기 수령액과 일반과세·비과세 비교표를 확인합니다.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="formula">
+        <h2>계산 공식과 기준</h2>
+        <p>계산에 사용하는 공식은 다음과 같습니다. 월 단위 복리는 매달 이자를 원금에 더하는 방식으로 계산합니다.</p>
+        <ul class="bullets">
+          <li>예금 단리: 이자 = 원금 × 연이율 × (개월 수 ÷ 12).</li>
+          <li>예금 복리: 원리금 = 원금 × (1 + 연이율 ÷ 12)^(개월 수). 이자 = 원리금 - 원금.</li>
+          <li>적금 단리: 이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1)÷2 (n은 납입 개월 수). 첫 달 납입금이 가장 오래 이자를 받습니다.</li>
+          <li>적금 복리: 매달 납입한 금액을 각각 남은 개월 수만큼 월 복리로 키운 뒤 모두 더합니다.</li>
+          <li>세후 이자 = 세전 이자 × (1 - 세율). 일반과세 15.4%, 비과세 0%를 적용합니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="cautions">
+        <h2>주의할 점</h2>
+        <ul class="bullets">
+          <li>예금자보호 한도는 2025년 9월 1일부터 금융기관별 1인당 1억 원입니다. 한 곳에 큰 금액을 맡긴다면 보호 한도를 확인하세요.</li>
+          <li>우대금리는 급여 이체, 카드 사용, 자동이체 등 조건을 충족해야 적용되는 경우가 많습니다. 조건을 못 채우면 기본금리만 받습니다.</li>
+          <li>중도해지하면 약정금리보다 낮은 중도해지금리가 적용될 수 있습니다.</li>
+          <li>비과세 상품은 가입 자격과 납입 한도가 정해져 있습니다. 조세특례가 종료된 상품도 있으니 가입 전 확인하세요.</li>
+          <li>이 계산기는 세금을 단순 적용하며, 금융소득종합과세 대상자는 실제 세부담이 달라질 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details><summary>예금과 적금은 이자 계산이 어떻게 다른가요?</summary><p>예금은 맡긴 원금 전체가 가입 기간 내내 이자를 받습니다. 적금은 매달 넣은 돈마다 이자가 붙는 기간이 달라서, 같은 금리·기간이면 예금이 유리합니다. 대신 적금은 매달 돈을 모으는 데 적합합니다.</p></details>
+          <details><summary>단리와 복리 차이는 얼마나 되나요?</summary><p>기간이 짧으면 차이가 작지만, 3년 이상 장기로 갈수록 복리 효과가 커집니다. 월 복리 기준으로 연 4%·3년이면 단리보다 이자가 몇만 원 더 붙는 수준입니다.</p></details>
+          <details><summary>이자소득세 15.4%는 어떻게 계산되나요?</summary><p>이자소득에 소득세 14%와 지방소득세 1.4%를 합한 15.4%를 적용합니다. 세전 이자가 100만 원이면 세금 15만 4,000원을 빼고 84만 6,000원을 받습니다.</p></details>
+          <details><summary>비과세 적금은 아무나 가입할 수 있나요?</summary><p>아닙니다. 청년·장병·농어민 등 대상별 요건과 납입 한도가 있습니다. 2026년 기준 청년도약계좌는 신규 가입이 종료되었으므로, 현재 가입 가능한 상품은 은행과 정부 공고에서 확인해야 합니다.</p></details>
+          <details><summary>만기 전에 해지하면 이자는 어떻게 되나요?</summary><p>가입한 지 얼마 되지 않아 해지하면 중도해지금리가 적용되어 약정 이자의 일부만 받거나 거의 받지 못할 수 있습니다. 상품별 중도해지 조건을 확인하세요.</p></details>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>함께 쓰면 좋은 도구</h2>
+        <div class="card-grid card-grid-2">
+      <a class="tool-card" href="/calculators/salary.html" data-category="calculator" data-search="연봉 실수령액 계산기 2026년 4대보험 요율과 근로소득세를 반영해 월 실수령액을 계산합니다. 금융·생활 계산기 연봉 실수령액 실수령액 계산기 2026 4대보험 월급 계산 세후 월급">
+        <span class="tool-icon" aria-hidden="true">💸</span>
+        <h3>연봉 실수령액 계산기</h3>
+        <p>2026년 4대보험 요율과 근로소득세를 반영해 월 실수령액을 계산합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/calculators/loan.html" data-category="calculator" data-search="대출 이자 상환 계산기 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다. 금융·생활 계산기 대출 이자 계산기 원리금균등 원금균등 만기일시 대출 상환 계산">
+        <span class="tool-icon" aria-hidden="true">📉</span>
+        <h3>대출 이자 상환 계산기</h3>
+        <p>원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/calculators/rent-conversion.html" data-category="calculator" data-search="전월세 전환율·월세 환산 계산기 보증금을 월세로, 월세를 보증금으로 바꿀 때 법정 전환율로 환산합니다. 금융·생활 계산기 전월세 전환율 월세 환산 보증금 월세 법정 전환율 환산보증금">
+        <span class="tool-icon" aria-hidden="true">🏠</span>
+        <h3>전월세 전환율·월세 환산 계산기</h3>
+        <p>보증금을 월세로, 월세를 보증금으로 바꿀 때 법정 전환율로 환산합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+        </dl>
+        <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
+      </div>
+      <div class="aside-card">
+        <h2>이 카테고리</h2>
+        <ul class="aside-links">
+<li><a href="/calculators/salary.html">연봉 실수령액</a></li>
+<li><a href="/calculators/loan.html">대출 상환</a></li>
+<li><a href="/calculators/rent-conversion.html">전월세 전환</a></li>
+<li><a href="/calculators/hourly-pay.html">시급·주휴수당</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+          <span>데일리 레이더<small>Daily Radar</small></span>
+        </a>
+        <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
+        <p class="disclaimer">이 사이트는 각 기관·기업과 제휴하지 않은 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h2>카테고리</h2>
+        <ul>
+          <li><a href="/calculators/">금융·생활 계산기</a></li>
+          <li><a href="/tools/">취업·실용 툴</a></li>
+          <li><a href="/games/">무료 게임·할인</a></li>
+          <li><a href="/benefits/">경품·생활 혜택</a></li>
+          <li><a href="/support/">정부지원금 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>인기 도구</h2>
+        <ul>
+          <li><a href="/calculators/salary.html">연봉 실수령액</a></li>
+          <li><a href="/calculators/loan.html">대출 상환 계산</a></li>
+          <li><a href="/tools/char-count.html">글자수 세기</a></li>
+          <li><a href="/tools/dday.html">D-day 계산</a></li>
+          <li><a href="/support/youth-finance.html">청년 금융 혜택</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="/guide.html">사이트 이용 안내</a></li>
+          <li><a href="/archive.html">지난 기록</a></li>
+          <li><a href="/about.html">소개·편집 원칙</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/contact.html">문의·정보 수정</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
+      <span>마지막 데이터 확인: 2026년 12월 7일 15:13 (KST)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tools.js" defer></script>
+</body>
+</html>

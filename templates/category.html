@@ -1,0 +1,54 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><span aria-current="page">{{BREADCRUMB}}</span>
+  </nav>
+  <header class="page-head">
+    <span class="eyebrow">{{CATEGORY_EYEBROW}}</span>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">{{PAGE_META}}</p>
+  </header>
+</div>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="{{CARDS_CLASS}}">
+{{CATEGORY_CARDS}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="content-columns">
+      <div class="prose">
+{{CATEGORY_INTRO}}
+      </div>
+      <aside class="aside-rail">
+{{ASIDE_HTML}}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>자주 묻는 질문</h2></div>
+    </div>
+    <div class="faq">
+{{CATEGORY_FAQ}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>다른 카테고리</h2></div>
+    </div>
+    <div class="related-links">
+{{RELATED_LINKS}}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+{
+  "site_name": "데일리 레이더",
+  "site_name_en": "Daily Radar",
+  "tagline": "매일 쓰는 생활 계산기, 무료 게임, 혜택과 지원금을 한 곳에서",
+  "description": "연봉 실수령액·대출·예금 계산기부터 글자수 세기, 무료 게임, 공공 경품, 청년 지원금까지. 매일 확인하는 생활 도구를 한 사이트에 정리한 데일리 레이더입니다.",
+  "base_url": "https://jae-ik.github.io",
+  "contact_email": "kimji0129s@gmail.com",
+  "github_repo": "https://github.com/Jae-ik/Jae-ik.github.io",
+  "locale": "ko_KR",
+  "timezone": "Asia/Seoul",
+  "update_schedule_kst": ["09:00", "15:00", "21:00"],
+  "ads": {
+    "adsense_client": "",
+    "enabled": false
+  }
+}

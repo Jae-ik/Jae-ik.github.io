@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학점 변환기 — 4.5·4.3·4.0 만점·백분위 환산</title>
+<meta name="description" content="4.5, 4.3, 4.0 만점 학점을 서로 변환하고 100점 만점 백분위로 환산합니다. 대학·기업별 환산 기준이 달라 참고용으로 활용하세요.">
+<link rel="canonical" href="https://jae-ik.github.io/tools/gpa.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 레이더">
+<meta property="og:title" content="학점 변환기 — 4.5·4.3·4.0 만점·백분위 환산">
+<meta property="og:description" content="4.5, 4.3, 4.0 만점 학점을 서로 변환하고 100점 만점 백분위로 환산합니다. 대학·기업별 환산 기준이 달라 참고용으로 활용하세요.">
+<meta property="og:url" content="https://jae-ik.github.io/tools/gpa.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d9488">
+<meta name="author" content="데일리 레이더">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "대학교 학점 변환기 — 4.5·4.3·4.0·백분위", "item": "https://jae-ik.github.io/tools/gpa.html"}]}, {"@type": "WebApplication", "name": "대학교 학점 변환기 — 4.5·4.3·4.0·백분위", "url": "https://jae-ik.github.io/tools/gpa.html", "description": "4.5, 4.3, 4.0 만점 학점을 서로 변환하고 100점 만점 백분위로 환산합니다. 대학·기업별 환산 기준이 달라 참고용으로 활용하세요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4.5 만점 4.0은 4.3 만점으로 몇 점인가요?", "acceptedAnswer": {"@type": "Answer", "text": "비례 환산으로 약 3.82점입니다. 4.0÷4.5×4.3으로 계산합니다. 학교별 환산표에 따라 3.8~3.9 사이로 표시될 수 있습니다."}}, {"@type": "Question", "name": "학점 백분위는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력 학점을 만점으로 나눠 100을 곱합니다. 4.5 만점 4.05라면 4.05÷4.5×100=90.0점입니다."}}, {"@type": "Question", "name": "우리 학교 환산표와 숫자가 다른데 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 단순 비례 환산이라 학교별 환산표와 차이가 날 수 있습니다. 지원서에는 학교 성적증명서의 환산 기준이나 지원 기관의 기준을 우선하세요."}}, {"@type": "Question", "name": "4.0 만점 3.5는 4.5 만점으로 몇 점인가요?", "acceptedAnswer": {"@type": "Answer", "text": "3.5÷4.0×4.5=3.94점입니다. 백분위로는 87.5점입니다."}}, {"@type": "Question", "name": "석사·박사 지원에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 참고용으로 사용할 수 있습니다. 다만 대학원은 전공 학점, 연구 실적, 마지막 학기 성적을 별도로 보는 경우가 많으니 입학처 안내를 확인하세요."}}]}]}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="데일리 레이더 홈">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
+      <span>데일리 레이더<small>Daily Radar</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/calculators/">계산기</a>
+      <a href="/tools/" class="is-active">실용 툴</a>
+      <a href="/games/">무료 게임</a>
+      <a href="/benefits/">혜택</a>
+      <a href="/support/">지원금</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/tools/">취업·실용 툴</a><span class="sep">/</span><span aria-current="page">대학교 학점 변환기 — 4.5·4.3·4.0·백분위</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <span class="eyebrow">🎓 취업·실용 툴</span>
+    <h1>대학교 학점 변환기 — 4.5·4.3·4.0·백분위</h1>
+    <p class="page-lead">우리 학교는 4.5 만점인데 지원 회사는 4.0 만점을 요구할 때, 학점을 빠르게 환산해 보세요.</p>
+    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+
+<div class="tool-box" data-tool="gpa">
+  <div class="tool-fields">
+    <label class="field"><span>학점</span><input id="gpa-score" type="number" inputmode="decimal" min="0" step="0.01" value="4.0"></label>
+    <label class="field"><span>만점 기준</span>
+      <select id="gpa-scale"><option value="4.5" selected>4.5 만점</option><option value="4.3">4.3 만점</option><option value="4.0">4.0 만점</option><option value="100">100점 만점</option></select>
+    </label>
+  </div>
+  <button type="button" class="btn btn-primary tool-run" data-run="gpa">학점 변환하기</button>
+  <div class="tool-result" id="gpa-result" aria-live="polite"></div>
+  <p class="tool-note">단순 비례 환산 · 대학·기업별 공식 환산표와 다를 수 있습니다.</p>
+</div>
+
+
+      <section class="panel">
+        <h2>이 도구는 이렇게 씁니다</h2>
+        <p>대학마다 학점 만점 기준이 4.5, 4.3, 4.0으로 다르고, 기업·대학원은 지원서에 특정 기준의 학점을 요구하기도 합니다. 이 도구는 입력한 학점을 백분위로 바꾼 뒤 다른 만점 기준으로 환산합니다.</p>
+        <p>예를 들어 4.5 만점에 4.0이면 백분위 약 88.9점이고, 이를 4.3 만점으로 바꾸면 약 3.82, 4.0 만점으로 바꾸면 약 3.56이 됩니다. 계산은 비례식으로 단순 환산한 값입니다.</p>
+        <p>학교·기업마다 자체 환산표를 쓰는 경우가 많아 공식 환산과 차이가 날 수 있습니다. 지원서에는 지원 기관이 안내한 환산 기준이 있으면 그 기준을 우선하세요.</p>
+        <ol class="steps">
+          <li><strong>학점 입력</strong>본인의 평점을 입력합니다. 4.5 만점에 4.12처럼 소수점 둘째 자리까지 넣으세요.</li>
+          <li><strong>만점 기준 선택</strong>4.5, 4.3, 4.0, 100점 만점 중 입력한 기준을 고릅니다.</li>
+          <li><strong>변환 결과 확인</strong>나머지 만점 기준과 백분위 점수가 함께 표시됩니다.</li>
+          <li><strong>지원 기준과 비교</strong>지원 기관의 커트라인과 비교하되, 공식 환산표가 있으면 그 기준을 따릅니다.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="formula">
+        <h2>계산 공식과 기준</h2>
+        <p>이 도구는 학점을 백분위로 정규화한 뒤 다시 각 만점 기준으로 곱하는 방식입니다. 학교별 환산표와는 다를 수 있습니다.</p>
+        <ul class="bullets">
+          <li>백분위 = 입력 학점 ÷ 입력 만점 × 100.</li>
+          <li>4.5 환산 = 백분위 ÷ 100 × 4.5.</li>
+          <li>4.3 환산 = 백분위 ÷ 100 × 4.3.</li>
+          <li>4.0 환산 = 백분위 ÷ 100 × 4.0.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="cautions">
+        <h2>주의할 점</h2>
+        <ul class="bullets">
+          <li>대학마다 학점 환산표가 달라 같은 성적도 기관에 따라 다르게 표시될 수 있습니다.</li>
+          <li>기업 채용 사이트는 자체 환산 기준을 적용하는 경우가 많습니다. 지원서 작성 전 공고를 확인하세요.</li>
+          <li>P/F 과목, 재수강 과목, 편입 전 학점의 반영 방식은 학교마다 다릅니다.</li>
+          <li>백분위는 졸업 성적증명서의 백분위와 다를 수 있습니다. 성적증명서 발급 서비스도 함께 확인하세요.</li>
+          <li>대학원 지원은 전공 학점이나 마지막 학기 성적을 별도로 보는 경우가 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details><summary>4.5 만점 4.0은 4.3 만점으로 몇 점인가요?</summary><p>비례 환산으로 약 3.82점입니다. 4.0÷4.5×4.3으로 계산합니다. 학교별 환산표에 따라 3.8~3.9 사이로 표시될 수 있습니다.</p></details>
+          <details><summary>학점 백분위는 어떻게 계산하나요?</summary><p>입력 학점을 만점으로 나눠 100을 곱합니다. 4.5 만점 4.05라면 4.05÷4.5×100=90.0점입니다.</p></details>
+          <details><summary>우리 학교 환산표와 숫자가 다른데 괜찮나요?</summary><p>이 도구는 단순 비례 환산이라 학교별 환산표와 차이가 날 수 있습니다. 지원서에는 학교 성적증명서의 환산 기준이나 지원 기관의 기준을 우선하세요.</p></details>
+          <details><summary>4.0 만점 3.5는 4.5 만점으로 몇 점인가요?</summary><p>3.5÷4.0×4.5=3.94점입니다. 백분위로는 87.5점입니다.</p></details>
+          <details><summary>석사·박사 지원에도 쓸 수 있나요?</summary><p>네, 참고용으로 사용할 수 있습니다. 다만 대학원은 전공 학점, 연구 실적, 마지막 학기 성적을 별도로 보는 경우가 많으니 입학처 안내를 확인하세요.</p></details>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>함께 쓰면 좋은 도구</h2>
+        <div class="card-grid card-grid-2">
+      <a class="tool-card" href="/tools/english-score.html" data-category="tool" data-search="어학 점수 환산기 — 토익·오픽·토익스피킹 토익·오픽·토익스피킹 점수를 서로 비교할 수 있는 참고 범위로 환산합니다. 취업·실용 툴 토익 오픽 환산 토익스피킹 환산 어학 점수 비교 오픽 등급 토익 850 오픽">
+        <span class="tool-icon" aria-hidden="true">🗣️</span>
+        <h3>어학 점수 환산기 — 토익·오픽·토익스피킹</h3>
+        <p>토익·오픽·토익스피킹 점수를 서로 비교할 수 있는 참고 범위로 환산합니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/tools/char-count.html" data-category="tool" data-search="글자수 세기 — 자소서·블로그 글자수·바이트 공백 포함·제외 글자수, UTF-8 바이트, 단어 수와 예상 읽기 시간을 실시간으로 셉니다. 취업·실용 툴 글자수 세기 자소서 글자수 공백 제외 글자수 바이트 계산 블로그 글자수">
+        <span class="tool-icon" aria-hidden="true">✍️</span>
+        <h3>글자수 세기 — 자소서·블로그 글자수·바이트</h3>
+        <p>공백 포함·제외 글자수, UTF-8 바이트, 단어 수와 예상 읽기 시간을 실시간으로 셉니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/tools/dday.html" data-category="tool" data-search="D-day·기념일·날짜 계산기 목표일까지 남은 날짜와 100일·1주년·기념일 날짜를 한 번에 계산합니다. 취업·실용 툴 D-day 계산기 디데이 100일 계산 기념일 계산 전역일 계산">
+        <span class="tool-icon" aria-hidden="true">📅</span>
+        <h3>D-day·기념일·날짜 계산기</h3>
+        <p>목표일까지 남은 날짜와 100일·1주년·기념일 날짜를 한 번에 계산합니다.</p>
+        <span class="card-foot"><span>취업·실용 툴</span><span>바로 쓰기 →</span></span>
+      </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+        </dl>
+        <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
+      </div>
+      <div class="aside-card">
+        <h2>이 카테고리</h2>
+        <ul class="aside-links">
+<li><a href="/tools/char-count.html">글자수 세기</a></li>
+<li><a href="/tools/english-score.html">어학 점수 환산</a></li>
+<li><a href="/tools/dday.html">D-day 계산</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+          <span>데일리 레이더<small>Daily Radar</small></span>
+        </a>
+        <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
+        <p class="disclaimer">이 사이트는 각 기관·기업과 제휴하지 않은 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h2>카테고리</h2>
+        <ul>
+          <li><a href="/calculators/">금융·생활 계산기</a></li>
+          <li><a href="/tools/">취업·실용 툴</a></li>
+          <li><a href="/games/">무료 게임·할인</a></li>
+          <li><a href="/benefits/">경품·생활 혜택</a></li>
+          <li><a href="/support/">정부지원금 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>인기 도구</h2>
+        <ul>
+          <li><a href="/calculators/salary.html">연봉 실수령액</a></li>
+          <li><a href="/calculators/loan.html">대출 상환 계산</a></li>
+          <li><a href="/tools/char-count.html">글자수 세기</a></li>
+          <li><a href="/tools/dday.html">D-day 계산</a></li>
+          <li><a href="/support/youth-finance.html">청년 금융 혜택</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="/guide.html">사이트 이용 안내</a></li>
+          <li><a href="/archive.html">지난 기록</a></li>
+          <li><a href="/about.html">소개·편집 원칙</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/contact.html">문의·정보 수정</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
+      <span>마지막 데이터 확인: 2026년 12월 7일 15:13 (KST)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tools.js" defer></script>
+</body>
+</html>

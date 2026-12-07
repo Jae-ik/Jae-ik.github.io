@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-07T15:13:24+09:00",
+  "generator": "scripts/fetch_deals.py",
+  "sources": [
+    {
+      "name": "epic",
+      "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
+      "status": "ok",
+      "checked_at": "2026-12-07T15:13:24+09:00",
+      "count": 2,
+      "stale": false
+    },
+    {
+      "name": "steam",
+      "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
+      "status": "ok",
+      "checked_at": "2026-12-07T15:13:24+09:00",
+      "count": 1,
+      "stale": false
+    }
+  ],
+  "deals": [
+    {
+      "id": "epic:strange-antiquities-e37660:20261204",
+      "key": "strange-antiquities-e37660",
+      "source": "epic",
+      "store_name": "에픽게임즈 스토어",
+      "slug": "strange-antiquities-e37660",
+      "title": "Strange Antiquities",
+      "title_original": "Strange Antiquities",
+      "kind": "game",
+      "status": "active",
+      "start_kst": "2026-12-04T01:00:00+09:00",
+      "end_kst": "2026-12-11T01:00:00+09:00",
+      "price_krw": 18400,
+      "price_text": "₩18,400",
+      "official_url": "https://store.epicgames.com/ko/p/strange-antiquities-e37660",
+      "official_label": "에픽게임즈 스토어",
+      "official_description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+      "publisher": "Iceberg Interactive",
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": null,
+      "verified_at": "2026-12-07T15:13:24+09:00",
+      "source_name": "Epic Games Store freeGamesPromotions (KR)"
+    },
+    {
+      "id": "steam:3896600:20261217",
+      "key": "3896600",
+      "source": "steam",
+      "store_name": "스팀",
+      "slug": "edge-of-memories-legacy-costume-pack",
+      "title": "Edge of Memories - Legacy Costume Pack",
+      "title_original": "Edge of Memories - Legacy Costume Pack",
+      "kind": "dlc",
+      "status": "active",
+      "start_kst": null,
+      "end_kst": "2026-12-17T01:00:00+09:00",
+      "price_krw": 3300,
+      "price_text": "₩3,300",
+      "official_url": "https://store.steampowered.com/app/3896600/",
+      "official_label": "스팀 스토어",
+      "official_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
+      "publisher": "Nacon",
+      "developer": "Midgar Studio",
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": {
+        "interface": true,
+        "voice": false,
+        "subtitle": true
+      },
+      "base_game": {
+        "name": "Edge of Memories",
+        "url": "https://store.steampowered.com/app/2738170/"
+      },
+      "genres": [
+        "RPG"
+      ],
+      "categories": [
+        "싱글 플레이어",
+        "다운로드 가능한 콘텐츠",
+        "Steam 도전 과제",
+        "컨트롤러 완벽 지원",
+        "게임패드 권장",
+        "DUALSHOCK 컨트롤러 지원",
+        "DUALSHOCK 컨트롤러 지원",
+        "DualSense 컨트롤러 지원",
+        "DualSense 컨트롤러 지원",
+        "Steam Cloud",
+        "Remote Play TV",
+        "가족 공유"
+      ],
+      "release_date": "2026년 12월 3일",
+      "short_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
+      "verified_at": "2026-12-07T15:13:24+09:00",
+      "source_name": "Steam Store search + appdetails (KR)"
+    },
+    {
+      "id": "epic:holidaysale-mysterygame1-2026:20261211",
+      "key": "holidaysale-mysterygame1-2026",
+      "source": "epic",
+      "store_name": "에픽게임즈 스토어",
+      "slug": "holidaysale-mysterygame1-2026",
+      "title": "Mystery Game 1 - Holiday Sale 2026",
+      "title_original": "Mystery Game 1 - Holiday Sale 2026",
+      "kind": "mystery",
+      "status": "upcoming",
+      "start_kst": "2026-12-11T01:00:00+09:00",
+      "end_kst": "2026-12-18T01:00:00+09:00",
+      "price_krw": null,
+      "price_text": null,
+      "official_url": "https://store.epicgames.com/ko/free-games",
+      "official_label": "에픽게임즈 무료 게임 페이지",
+      "official_description": "Mystery Game 1 - Holiday Sale 2026",
+      "publisher": null,
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": null,
+      "verified_at": "2026-12-07T15:13:24+09:00",
+      "source_name": "Epic Games Store freeGamesPromotions (KR)"
+    }
+  ]
+}

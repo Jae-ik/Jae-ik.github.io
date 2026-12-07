@@ -1,0 +1,70 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="{{CATEGORY_URL}}">{{CATEGORY_NAME}}</a><span class="sep">/</span><span aria-current="page">{{H1}}</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <span class="eyebrow">{{EMOJI}} {{CATEGORY_NAME}}</span>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">마지막 확인 {{UPDATED}} · {{SOURCE_NOTE}}</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+{{TOOL_UI}}
+
+      <section class="panel">
+        <h2>이 {{TOOL_WORD}}는 이렇게 씁니다</h2>
+{{INTRO_PARAS}}
+        <ol class="steps">
+{{HOW_STEPS}}
+        </ol>
+      </section>
+
+      <section class="panel" id="formula">
+        <h2>계산 공식과 기준</h2>
+        <p>{{FORMULA_INTRO}}</p>
+        <ul class="bullets">
+{{FORMULA_PARAS}}
+        </ul>
+      </section>
+
+      <section class="panel" id="cautions">
+        <h2>주의할 점</h2>
+        <ul class="bullets">
+{{CAUTION_ITEMS}}
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+{{FAQ_HTML}}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>함께 쓰면 좋은 도구</h2>
+        <div class="card-grid card-grid-2">
+{{RELATED_CARDS}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+{{ASIDE_FACTS}}
+        </dl>
+        <p class="aside-note">{{ASIDE_NOTE}}</p>
+      </div>
+      <div class="aside-card">
+        <h2>이 카테고리</h2>
+        <ul class="aside-links">
+{{CATEGORY_LINKS}}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>

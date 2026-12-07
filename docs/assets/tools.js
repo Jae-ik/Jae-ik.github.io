@@ -1,0 +1,740 @@
+/* 데일리 레이더 — 계산기·실용 툴 동작
+   모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다. */
+(function () {
+  "use strict";
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function num(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var value = parseFloat(String(el.value).replace(/,/g, ""));
+    return isFinite(value) ? value : 0;
+  }
+
+  function intVal(id) {
+    return Math.round(num(id));
+  }
+
+  function won(value) {
+    if (!isFinite(value)) return "0원";
+    return Math.round(value).toLocaleString("ko-KR") + "원";
+  }
+
+  function manwon(value) {
+    return (value / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만 원";
+  }
+
+  function pct(value) {
+    return (Math.round(value * 100) / 100).toFixed(2) + "%";
+  }
+
+  function esc(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function hero(label, value, sub) {
+    return (
+      '<dl class="result-hero"><dt>' +
+      esc(label) +
+      "</dt><dd>" +
+      esc(value) +
+      (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") +
+      "</dd></dl>"
+    );
+  }
+
+  function stat(label, value, minus) {
+    return (
+      '<div class="result-stat"><dt>' +
+      esc(label) +
+      '</dt><dd' +
+      (minus ? ' class="is-minus"' : "") +
+      ">" +
+      esc(value) +
+      "</dd></div>"
+    );
+  }
+
+  function grid(items) {
+    return '<div class="result-grid">' + items.join("") + "</div>";
+  }
+
+  function table(headers, rows, numericFrom) {
+    var head =
+      "<thead><tr>" +
+      headers
+        .map(function (h) {
+          return "<th scope=\"col\">" + esc(h) + "</th>";
+        })
+        .join("") +
+      "</tr></thead>";
+    var body =
+      "<tbody>" +
+      rows
+        .map(function (row) {
+          return (
+            "<tr>" +
+            row
+              .map(function (cell, index) {
+                var cls = numericFrom !== undefined && index >= numericFrom ? ' class="num"' : "";
+                return "<td" + cls + ">" + cell + "</td>";
+              })
+              .join("") +
+            "</tr>"
+          );
+        })
+        .join("") +
+      "</tbody>";
+    return '<div class="table-scroll"><table class="result-table">' + head + body + "</table></div>";
+  }
+
+  /* ================================================================ 연봉 */
+  function calcSalary() {
+    var out = $("salary-result");
+    if (!out) return;
+    var annual = num("salary-annual") * 10000;
+    var deps = Math.max(1, intVal("salary-dependents"));
+    var nontaxMonthly = num("salary-nontax") * 10000;
+    var monthlyGross = annual / 12;
+
+    if (annual <= 0) {
+      out.innerHTML = '<div class="empty-state"><strong>연봉을 입력해 주세요.</strong>만원 단위로 입력하면 바로 계산됩니다.</div>';
+      return;
+    }
+
+    var monthlyTaxable = Math.max(0, monthlyGross - nontaxMonthly);
+    var pensionBase = Math.min(monthlyTaxable, 6590000);
+    var pension = Math.floor(pensionBase * 0.0475);
+    var health = Math.floor(monthlyTaxable * 0.03595);
+    var ltc = Math.floor(health * 0.1314);
+    var employment = Math.floor(monthlyTaxable * 0.009);
+    var insurance = pension + health + ltc + employment;
+
+    var grossAnnual = monthlyTaxable * 12;
+    var deduction;
+    if (grossAnnual <= 5000000) deduction = grossAnnual * 0.7;
+    else if (grossAnnual <= 15000000) deduction = 3500000 + (grossAnnual - 5000000) * 0.4;
+    else if (grossAnnual <= 45000000) deduction = 7500000 + (grossAnnual - 15000000) * 0.15;
+    else if (grossAnnual <= 100000000) deduction = 12000000 + (grossAnnual - 45000000) * 0.05;
+    else deduction = 14750000 + (grossAnnual - 100000000) * 0.02;
+
+    var incomeAmount = Math.max(0, grossAnnual - deduction);
+    var basic = 1500000 * deps;
+    var pensionAnnual = pension * 12;
+    var healthAnnual = (health + ltc + employment) * 12;
+    var taxBase = Math.max(0, incomeAmount - basic - pensionAnnual - healthAnnual);
+
+    var computed;
+    if (taxBase <= 14000000) computed = taxBase * 0.06;
+    else if (taxBase <= 50000000) computed = 840000 + (taxBase - 14000000) * 0.15;
+    else if (taxBase <= 88000000) computed = 6240000 + (taxBase - 50000000) * 0.24;
+    else if (taxBase <= 150000000) computed = 15360000 + (taxBase - 88000000) * 0.35;
+    else if (taxBase <= 300000000) computed = 37060000 + (taxBase - 150000000) * 0.38;
+    else if (taxBase <= 500000000) computed = 94060000 + (taxBase - 300000000) * 0.4;
+    else if (taxBase <= 1000000000) computed = 174060000 + (taxBase - 500000000) * 0.42;
+    else computed = 384060000 + (taxBase - 1000000000) * 0.45;
+
+    var credit = computed <= 1300000 ? computed * 0.55 : 715000 + (computed - 1300000) * 0.3;
+    var cap = grossAnnual <= 33000000 ? 740000 : grossAnnual <= 70000000 ? 660000 : grossAnnual <= 120000000 ? 500000 : 200000;
+    credit = Math.min(credit, cap, computed);
+    var determined = Math.max(0, computed - credit - 70000);
+    var localTax = determined * 0.1;
+    var annualIncomeTax = determined + localTax;
+    var monthlyIncomeTax = annualIncomeTax / 12;
+    var net = monthlyGross - insurance - monthlyIncomeTax;
+    var totalDeduction = insurance + monthlyIncomeTax;
+
+    out.innerHTML =
+      hero("월 예상 실수령액", won(net), "연 약 " + won(net * 12) + " · 세전 월급 " + won(monthlyGross)) +
+      grid([
+        stat("월 급여 (세전)", won(monthlyGross)),
+        stat("4대보험", won(insurance), true),
+        stat("소득세 + 지방소득세", won(monthlyIncomeTax), true),
+        stat("월 공제 합계", won(totalDeduction), true)
+      ]) +
+      '<div class="split-bar" aria-hidden="true">' +
+      '<span style="width:' + ((net / monthlyGross) * 100).toFixed(1) + "%;background:var(--brand)\"></span>" +
+      '<span style="width:' + ((insurance / monthlyGross) * 100).toFixed(1) + "%;background:#38bdf8\"></span>" +
+      '<span style="width:' + ((monthlyIncomeTax / monthlyGross) * 100).toFixed(1) + "%;background:#f59e0b\"></span>' +
+      "</div>" +
+      '<div class="split-legend"><span><i style="background:var(--brand)"></i>실수령 ' +
+      pct((net / monthlyGross) * 100) +
+      '</span><span><i style="background:#38bdf8"></i>4대보험 ' +
+      pct((insurance / monthlyGross) * 100) +
+      '</span><span><i style="background:#f59e0b"></i>세금 ' +
+      pct((monthlyIncomeTax / monthlyGross) * 100) +
+      "</span></div>" +
+      table(
+        ["항목", "월 금액", "연 금액"],
+        [
+          ["국민연금 (4.75%)", won(pension), won(pension * 12)],
+          ["건강보험 (3.595%)", won(health), won(health * 12)],
+          ["장기요양 (건강보험료의 13.14%)", won(ltc), won(ltc * 12)],
+          ["고용보험 (0.9%)", won(employment), won(employment * 12)],
+          ["소득세", won(determined / 12), won(determined)],
+          ["지방소득세 (10%)", won(localTax / 12), won(localTax)],
+          ["<strong>공제 합계</strong>", "<strong>" + won(totalDeduction) + "</strong>", "<strong>" + won(totalDeduction * 12) + "</strong>"]
+        ],
+        1
+      ) +
+      '<p class="result-note-line">2026년 4대보험 요율과 단순화한 근로소득세 공식을 적용한 참고값입니다. 부양가족 ' +
+      deps +
+      "명, 월 비과세 " +
+      manwon(nontaxMonthly) +
+      " 기준. 상여·수당·연말정산에 따라 실제 금액은 달라집니다.</p>";
+  }
+
+  /* ================================================================ 예금·적금 */
+  function calcSavings() {
+    var out = $("savings-result");
+    if (!out) return;
+    var mode = $("savings-mode").value;
+    var amount = num("savings-amount") * 10000;
+    var rate = num("savings-rate") / 100;
+    var months = Math.max(1, intVal("savings-months"));
+    var interestType = $("savings-interest").value;
+    var taxRate = num("savings-tax") / 100;
+    var monthlyRate = rate / 12;
+
+    if (amount <= 0) {
+      out.innerHTML = '<div class="empty-state"><strong>금액을 입력해 주세요.</strong>예금은 원금, 적금은 월 납입액을 넣습니다.</div>';
+      return;
+    }
+
+    var principal;
+    var interest;
+    if (mode === "deposit") {
+      principal = amount;
+      interest =
+        interestType === "simple"
+          ? principal * rate * (months / 12)
+          : principal * (Math.pow(1 + monthlyRate, months) - 1);
+    } else {
+      principal = amount * months;
+      if (interestType === "simple") {
+        interest = amount * monthlyRate * ((months * (months + 1)) / 2);
+      } else {
+        var total = 0;
+        for (var k = 1; k <= months; k += 1) {
+          total += amount * Math.pow(1 + monthlyRate, months - k + 1);
+        }
+        interest = total - principal;
+      }
+    }
+
+    var tax = interest * taxRate;
+    var afterTax = interest - tax;
+    var maturity = principal + afterTax;
+    var generalTax = interest * 0.154;
+    var generalAfter = interest - generalTax;
+
+    var label = mode === "deposit" ? "예금" : "적금";
+    out.innerHTML =
+      hero("세후 만기 수령액", won(maturity), label + " · " + months + "개월 · " + (interestType === "simple" ? "단리" : "월 복리")) +
+      grid([
+        stat("납입 " + (mode === "deposit" ? "원금" : "총액"), won(principal)),
+        stat("세전 이자", won(interest)),
+        stat("이자소득세", won(tax), true),
+        stat("세후 이자", won(afterTax))
+      ]) +
+      table(
+        ["구분", "금액"],
+        [
+          ["세전 이자", won(interest)],
+          ["적용 세율", pct(taxRate * 100)],
+          ["세금", won(tax)],
+          ["세후 이자", won(afterTax)],
+          ["<strong>만기 수령액</strong>", "<strong>" + won(maturity) + "</strong>"]
+        ],
+        1
+      ) +
+      table(
+        ["과세 방식", "세후 이자", "만기 수령액"],
+        [
+          ["일반과세 15.4%", won(generalAfter), won(principal + generalAfter)],
+          ["비과세 0%", won(interest), won(principal + interest)],
+          ["차이", won(interest - generalAfter), won(interest - generalAfter)]
+        ],
+        1
+      ) +
+      '<p class="result-note-line">이자는 월 단위로 계산했으며, 실제 상품의 우대금리·중도해지 조건·이자 지급 방식에 따라 달라질 수 있습니다.</p>';
+  }
+
+  /* ================================================================ 대출 */
+  function calcLoan() {
+    var out = $("loan-result");
+    if (!out) return;
+    var principal = num("loan-amount") * 10000;
+    var rate = num("loan-rate") / 100;
+    var years = Math.max(1, intVal("loan-years"));
+    var method = $("loan-method").value;
+    var n = years * 12;
+    var r = rate / 12;
+
+    if (principal <= 0) {
+      out.innerHTML = '<div class="empty-state"><strong>대출금액을 입력해 주세요.</strong>만원 단위로 입력합니다.</div>';
+      return;
+    }
+
+    var payment;
+    if (method === "equal-payment") {
+      payment = r === 0 ? principal / n : (principal * r) / (1 - Math.pow(1 + r, -n));
+    } else if (method === "equal-principal") {
+      payment = principal / n + principal * r;
+    } else {
+      payment = principal * r;
+    }
+
+    var remaining = principal;
+    var totalInterest = 0;
+    var yearly = [];
+    var yearInterest = 0;
+    var yearPrincipal = 0;
+    var fixedPrincipal = principal / n;
+
+    for (var m = 1; m <= n; m += 1) {
+      var interestPart = remaining * r;
+      var principalPart;
+      if (method === "equal-payment") {
+        principalPart = payment - interestPart;
+        if (m === n) principalPart = remaining;
+      } else if (method === "equal-principal") {
+        principalPart = m === n ? remaining : fixedPrincipal;
+      } else {
+        principalPart = m === n ? remaining : 0;
+      }
+      remaining = Math.max(0, remaining - principalPart);
+      totalInterest += interestPart;
+      yearInterest += interestPart;
+      yearPrincipal += principalPart;
+      if (m % 12 === 0 || m === n) {
+        yearly.push([Math.ceil(m / 12) + "년차", won(yearPrincipal), won(yearInterest), won(remaining)]);
+        yearInterest = 0;
+        yearPrincipal = 0;
+      }
+    }
+
+    var totalPayment = principal + totalInterest;
+    var methodLabel =
+      method === "equal-payment" ? "원리금균등" : method === "equal-principal" ? "원금균등" : "만기일시";
+    var firstLabel = method === "equal-principal" ? "첫 달 납입액" : method === "bullet" ? "월 이자" : "월 납입액";
+
+    out.innerHTML =
+      hero(firstLabel, won(payment), methodLabel + " · " + years + "년 · 연 " + pct(rate * 100)) +
+      grid([
+        stat("총 이자", won(totalInterest), true),
+        stat("총 상환액", won(totalPayment)),
+        stat("원금", won(principal)),
+        stat("총 이자 비율", pct((totalInterest / principal) * 100))
+      ]) +
+      table(["연차", "원금 상환", "이자", "남은 원금"], yearly, 1) +
+      '<p class="result-note-line">' +
+      (method === "equal-principal"
+        ? "원금균등은 매달 원금을 같게 나누므로 납입액이 조금씩 줄어듭니다. 표의 첫 달 납입액이 가장 큽니다."
+        : method === "bullet"
+        ? "만기일시는 매달 이자만 내고 만기에 원금을 한꺼번에 갚는 방식입니다."
+        : "원리금균등은 매달 같은 금액을 내며, 초반에는 이자 비중이 큽니다.") +
+      " 중도상환수수료·보증료·인지세는 포함하지 않았습니다.</p>";
+  }
+
+  /* ================================================================ 전월세 */
+  function calcRent() {
+    var out = $("rent-result");
+    if (!out) return;
+    var direction = $("rent-direction").value;
+    var deposit = num("rent-deposit") * 10000;
+    var monthly = num("rent-monthly") * 10000;
+    var rate = num("rent-rate") / 100;
+
+    if (!(deposit > 0) || !(monthly >= 0) || !(rate > 0)) {
+      out.innerHTML = '<div class="empty-state"><strong>보증금과 전환율을 확인해 주세요.</strong>월세는 0원이어도 계산됩니다.</div>';
+      return;
+    }
+
+    var legalMax = 5.25;
+    var converted;
+    var extra;
+    var mainLabel;
+    var mainValue;
+    if (direction === "deposit-to-rent") {
+      converted = (deposit * rate) / 12;
+      extra = monthly + converted;
+      mainLabel = "보증금을 월세로 전환한 금액";
+      mainValue = "월 " + won(converted);
+    } else {
+      converted = (monthly * 12) / rate;
+      extra = deposit + converted;
+      mainLabel = "월세를 보증금으로 전환한 금액";
+      mainValue = won(converted);
+    }
+
+    var hwanSan = deposit + (monthly * 12) / rate;
+    var warning =
+      rate * 100 > legalMax + 0.0001
+        ? '<p class="result-note-line" style="color:var(--danger)">입력한 전환율 ' +
+          pct(rate * 100) +
+          "은 2026년 12월 7일 기준 법정 상한 " +
+          pct(legalMax) +
+          "을 넘습니다. 주택임대차보호법상 상한을 확인하세요.</p>"
+        : "";
+
+    out.innerHTML =
+      hero(mainLabel, mainValue, "적용 전환율 연 " + pct(rate * 100)) +
+      grid([
+        stat("법정 전환율 상한", pct(legalMax)),
+        stat(direction === "deposit-to-rent" ? "기존 월세 포함 총 월세" : "기존 보증금 포함 총 보증금", direction === "deposit-to-rent" ? won(extra) : won(extra)),
+        stat("환산보증금", won(hwanSan)),
+        stat("기준금리", "연 3.25%")
+      ]) +
+      table(
+        ["계산 항목", "값"],
+        [
+          [direction === "deposit-to-rent" ? "전환 대상 보증금" : "전환 대상 월세", direction === "deposit-to-rent" ? won(deposit) : won(monthly) + " / 월"],
+          ["적용 전환율", pct(rate * 100)],
+          [direction === "deposit-to-rent" ? "월 전환액" : "보증금 전환액", won(converted)],
+          ["환산보증금 (보증금 + 월세×12÷전환율)", won(hwanSan)]
+        ],
+        1
+      ) +
+      warning +
+      '<p class="result-note-line">법정 상한 = 한국은행 기준금리 3.25% + 주택임대차보호법 시행령상 2%p = 5.25%(2026-12-07 기준). 임대료 증액 청구의 5% 상한과는 다른 제도입니다.</p>';
+  }
+
+  /* ================================================================ 시급·주휴 */
+  function calcHourly() {
+    var out = $("hourly-result");
+    if (!out) return;
+    var wage = num("hourly-wage");
+    var hours = num("hourly-hours");
+    var includeHoliday = $("hourly-holiday").checked;
+
+    if (wage <= 0 || hours <= 0) {
+      out.innerHTML = '<div class="empty-state"><strong>시급과 근로시간을 입력해 주세요.</strong>주 15시간 이상이면 주휴수당이 발생합니다.</div>';
+      return;
+    }
+
+    var base = wage * hours;
+    var holidayHours = hours >= 15 ? hours / 5 : 0;
+    var holidayPay = holidayHours * wage;
+    var weekly = base + (includeHoliday ? holidayPay : 0);
+    var monthly = weekly * 4.345;
+    var annual = monthly * 12;
+    var minimum = 10320;
+    var below = wage < minimum;
+
+    out.innerHTML =
+      hero("월 예상 급여", won(monthly), "주급 " + won(weekly) + " × 4.345주") +
+      grid([
+        stat("주급", won(weekly)),
+        stat("주휴수당", won(includeHoliday ? holidayPay : 0)),
+        stat("연봉 환산", won(annual)),
+        stat("주 소정근로", hours + "시간")
+      ]) +
+      table(
+        ["항목", "계산", "금액"],
+        [
+          ["기본급 (주)", wage.toLocaleString("ko-KR") + "원 × " + hours + "시간", won(base)],
+          ["주휴시간", hours >= 15 ? hours + " ÷ 5 = " + holidayHours.toFixed(1) + "시간" : "주 15시간 미만 (없음)", holidayHours.toFixed(1) + "시간"],
+          ["주휴수당", holidayHours.toFixed(1) + "시간 × " + wage.toLocaleString("ko-KR") + "원", won(includeHoliday ? holidayPay : 0)],
+          ["<strong>주급 합계</strong>", "", "<strong>" + won(weekly) + "</strong>"],
+          ["월평균 (4.345주)", won(weekly) + " × 4.345", won(monthly)],
+          ["연봉 환산", won(monthly) + " × 12", won(annual)]
+        ],
+        2
+      ) +
+      (below
+        ? '<p class="result-note-line" style="color:var(--danger)">입력한 시급이 2026년 최저임금 10,320원보다 낮습니다. 최저임금법 위반 여부를 확인하세요.</p>'
+        : "") +
+      '<p class="result-note-line">2026년 최저임금 10,320원 기준. 주휴수당은 주 15시간 이상·소정근로일 개근 시 발생하며, 5인 이상 사업장에 근로기준법이 적용됩니다. 연장·야간·휴일 가산수당은 포함하지 않았습니다.</p>';
+  }
+
+  /* ================================================================ 글자수 */
+  function calcChar() {
+    var textarea = $("char-text");
+    var stats = $("char-stats");
+    if (!textarea || !stats) return;
+    var text = textarea.value;
+    var chars = Array.from(text).length;
+    var noSpace = Array.from(text.replace(/\s/g, "")).length;
+    var bytes;
+    try {
+      bytes = new TextEncoder().encode(text).length;
+    } catch (err) {
+      bytes = unescape(encodeURIComponent(text)).length;
+    }
+    var words = text.trim() ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+    var lines = text ? text.split(/\n/).length : 0;
+    var minutes = noSpace / 500;
+    var readTime = minutes < 1 ? "1분 미만" : Math.round(minutes) + "분";
+
+    stats.innerHTML = [
+      stat("공백 포함", chars.toLocaleString("ko-KR") + "자"),
+      stat("공백 제외", noSpace.toLocaleString("ko-KR") + "자"),
+      stat("UTF-8 바이트", bytes.toLocaleString("ko-KR") + "B"),
+      stat("단어 수", words.toLocaleString("ko-KR") + "개"),
+      stat("줄 수", lines.toLocaleString("ko-KR") + "줄"),
+      stat("예상 읽기 시간", readTime)
+    ].join("");
+
+    var bar = $("char-progress-bar");
+    var label = $("char-progress-label");
+    var wrap = document.querySelector(".progress");
+    var percent = Math.min(100, (chars / 1000) * 100);
+    if (bar) bar.style.width = percent + "%";
+    if (label) label.textContent = chars.toLocaleString("ko-KR") + " / 1,000자";
+    if (wrap) wrap.classList.toggle("is-over", chars > 1000);
+  }
+
+  /* ================================================================ 학점 */
+  function calcGpa() {
+    var out = $("gpa-result");
+    if (!out) return;
+    var scale = num("gpa-scale");
+    var score = num("gpa-score");
+    if (scale <= 0) return;
+    if (score < 0 || score > scale) {
+      out.innerHTML = '<div class="empty-state"><strong>학점을 확인해 주세요.</strong>' + scale + "점 만점 기준으로 0~" + scale + " 사이 값을 입력합니다.</div>";
+      return;
+    }
+    var percentage = (score / scale) * 100;
+    var g45 = (percentage / 100) * 4.5;
+    var g43 = (percentage / 100) * 4.3;
+    var g40 = (percentage / 100) * 4.0;
+
+    out.innerHTML =
+      hero("백분위 환산", percentage.toFixed(2) + "점", "입력 " + score + " / " + scale + " 만점") +
+      grid([
+        stat("4.5 만점", g45.toFixed(2)),
+        stat("4.3 만점", g43.toFixed(2)),
+        stat("4.0 만점", g40.toFixed(2)),
+        stat("100점 만점", percentage.toFixed(1))
+      ]) +
+      table(
+        ["기준", "환산 학점"],
+        [
+          ["4.5 만점", g45.toFixed(2)],
+          ["4.3 만점", g43.toFixed(2)],
+          ["4.0 만점", g40.toFixed(2)],
+          ["100점 만점", percentage.toFixed(2)]
+        ],
+        1
+      ) +
+      '<p class="result-note-line">단순 비례 환산입니다. 대학·기업별 공식 환산표에 따라 결과가 달라질 수 있으니 지원 기관의 기준을 우선하세요.</p>';
+  }
+
+  /* ================================================================ 어학 */
+  var TOEIC_TO_OPIC = [
+    [950, "AL"], [900, "AL~IH"], [850, "IH"], [800, "IH~IM3"], [750, "IM3"],
+    [700, "IM3~IM2"], [650, "IM2"], [600, "IM2~IM1"], [550, "IM1"], [500, "IM1~IL"],
+    [450, "IL"], [400, "IL~NH"], [350, "NH"], [300, "NH~NM"], [250, "NM"], [0, "NL"]
+  ];
+  var TOEIC_TO_TS = [
+    [950, "190~200"], [900, "180~190"], [850, "170~180"], [800, "160~170"],
+    [750, "150~160"], [700, "140~150"], [650, "130~140"], [600, "120~130"],
+    [550, "110~120"], [500, "100~110"], [450, "90~100"], [400, "80~90"],
+    [350, "70~80"], [300, "60~70"], [0, "0~60"]
+  ];
+  var OPIC_TO_TOEIC = {
+    AL: "900~990", IH: "800~899", IM3: "750~799", IM2: "700~749",
+    IM1: "650~699", IL: "550~649", NH: "450~549", NM: "350~449", NL: "0~349"
+  };
+  var OPIC_TO_TS = {
+    AL: "180~200", IH: "160~180", IM3: "150~160", IM2: "140~150",
+    IM1: "130~140", IL: "110~130", NH: "90~110", NM: "70~90", NL: "0~70"
+  };
+  var TS_TO_TOEIC = [
+    [190, "900~990"], [180, "850~899"], [170, "800~849"], [160, "750~799"],
+    [150, "700~749"], [140, "650~699"], [130, "600~649"], [120, "550~599"],
+    [110, "500~549"], [100, "450~499"], [90, "400~449"], [80, "350~399"],
+    [70, "300~349"], [60, "250~299"], [0, "0~249"]
+  ];
+  var TS_TO_OPIC = [
+    [190, "AL"], [180, "AL~IH"], [170, "IH"], [160, "IH~IM3"], [150, "IM3"],
+    [140, "IM3~IM2"], [130, "IM2"], [120, "IM2~IM1"], [110, "IM1"],
+    [100, "IM1~IL"], [90, "IL"], [80, "IL~NH"], [70, "NH"], [60, "NH~NM"], [0, "NM~NL"]
+  ];
+
+  function rangeLookup(table, value) {
+    for (var i = 0; i < table.length; i += 1) {
+      if (value >= table[i][0]) return table[i][1];
+    }
+    return "-";
+  }
+
+  function syncEnglishFields() {
+    var test = $("eng-test");
+    if (!test) return;
+    var value = test.value;
+    var scoreField = $("eng-score-field");
+    var levelField = $("eng-level-field");
+    var score = $("eng-score");
+    if (value === "opic") {
+      if (scoreField) scoreField.hidden = true;
+      if (levelField) levelField.hidden = false;
+    } else {
+      if (scoreField) scoreField.hidden = false;
+      if (levelField) levelField.hidden = true;
+      if (score) {
+        var maxValue = value === "ts" ? 200 : 990;
+        score.max = String(maxValue);
+        score.step = value === "ts" ? "1" : "5";
+        if (num("eng-score") > maxValue) score.value = String(maxValue);
+      }
+    }
+  }
+
+  function calcEnglish() {
+    var out = $("eng-result");
+    if (!out) return;
+    var test = $("eng-test").value;
+    var rows = [];
+    var heroLabel = "";
+    var heroValue = "";
+    var sub = "";
+
+    if (test === "toeic") {
+      var toeic = Math.max(0, Math.min(990, num("eng-score")));
+      var opic = rangeLookup(TOEIC_TO_OPIC, toeic);
+      var ts = rangeLookup(TOEIC_TO_TS, toeic);
+      heroLabel = "토익 " + toeic + "점 비교";
+      heroValue = "오픽 " + opic;
+      sub = "토익스피킹 " + ts + " 구간";
+      rows = [["토익 (TOEIC)", toeic + "점", "입력값"], ["오픽 (OPIc)", opic, "참고 구간"], ["토익스피킹", ts, "참고 구간"]];
+    } else if (test === "opic") {
+      var level = $("eng-level").value;
+      heroLabel = "오픽 " + level + " 비교";
+      heroValue = "토익 " + (OPIC_TO_TOEIC[level] || "-");
+      sub = "토익스피킹 " + (OPIC_TO_TS[level] || "-") + " 구간";
+      rows = [["오픽 (OPIc)", level, "입력값"], ["토익 (TOEIC)", OPIC_TO_TOEIC[level] || "-", "참고 구간"], ["토익스피킹", OPIC_TO_TS[level] || "-", "참고 구간"]];
+    } else {
+      var tsScore = Math.max(0, Math.min(200, num("eng-score")));
+      var toeicRange = rangeLookup(TS_TO_TOEIC, tsScore);
+      var opicRange = rangeLookup(TS_TO_OPIC, tsScore);
+      heroLabel = "토익스피킹 " + tsScore + "점 비교";
+      heroValue = "오픽 " + opicRange;
+      sub = "토익 " + toeicRange + " 구간";
+      rows = [["토익스피킹", tsScore + "점", "입력값"], ["오픽 (OPIc)", opicRange, "참고 구간"], ["토익 (TOEIC)", toeicRange, "참고 구간"]];
+    }
+
+    out.innerHTML =
+      hero(heroLabel, heroValue, sub) +
+      table(["시험", "비교 결과", "구분"], rows) +
+      '<p class="result-note-line">공식 환산표가 아닙니다. 시험별 평가 방식이 달라 점수를 1:1로 바꿀 수 없으며, 채용 공고에 특정 시험 기준이 있으면 그 기준을 우선하세요.</p>';
+  }
+
+  /* ================================================================ D-day */
+  function startOfDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function fmtDate(date) {
+    var weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+    return date.getFullYear() + "년 " + (date.getMonth() + 1) + "월 " + date.getDate() + "일 (" + weekdays[date.getDay()] + ")";
+  }
+
+  function addDays(date, days) {
+    var copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    copy.setDate(copy.getDate() + days);
+    return copy;
+  }
+
+  function calcDday() {
+    var out = $("dday-result");
+    if (!out) return;
+    var input = $("dday-date");
+    if (!input || !input.value) {
+      out.innerHTML = '<div class="empty-state"><strong>목표일을 선택해 주세요.</strong>D-day와 기념일 날짜를 계산합니다.</div>';
+      return;
+    }
+    var parts = input.value.split("-").map(Number);
+    var target = new Date(parts[0], parts[1] - 1, parts[2]);
+    var today = startOfDay(new Date());
+    var diff = Math.round((target - today) / 86400000);
+    var name = ($("dday-name") && $("dday-name").value.trim()) || "목표일";
+    var ddayText = diff > 0 ? "D-" + diff : diff === 0 ? "D-Day" : "D+" + Math.abs(diff);
+
+    var firstAnniversary = new Date(target.getFullYear() + 1, target.getMonth(), target.getDate());
+    if (target.getMonth() === 1 && target.getDate() === 29) {
+      firstAnniversary = new Date(target.getFullYear() + 1, 2, 1);
+    }
+
+    out.innerHTML =
+      hero(name + " " + ddayText, diff > 0 ? diff.toLocaleString("ko-KR") + "일 남음" : diff === 0 ? "오늘이 목표일입니다" : Math.abs(diff).toLocaleString("ko-KR") + "일 지났습니다", fmtDate(target)) +
+      grid([
+        stat("목표일 요일", ["일", "월", "화", "수", "목", "금", "토"][target.getDay()] + "요일"),
+        stat("100일째", fmtDate(addDays(target, 99)).replace(/\(.*\)/, "").trim()),
+        stat("1주년", fmtDate(firstAnniversary).replace(/\(.*\)/, "").trim()),
+        stat("1,000일째", fmtDate(addDays(target, 999)).replace(/\(.*\)/, "").trim())
+      ]) +
+      table(
+        ["기념일", "날짜"],
+        [
+          ["100일째", fmtDate(addDays(target, 99))],
+          ["200일째", fmtDate(addDays(target, 199))],
+          ["300일째", fmtDate(addDays(target, 299))],
+          ["1주년", fmtDate(firstAnniversary)],
+          ["1,000일째", fmtDate(addDays(target, 999))]
+        ]
+      ) +
+      '<p class="result-note-line">한국 시간 자정 기준, 양력 계산입니다. 100일은 목표일을 1일로 세는 방식입니다. 음력 기념일과 법정 기한은 별도로 확인하세요.</p>';
+  }
+
+  /* ================================================================ wiring */
+  function bind(id, handler) {
+    var el = $(id);
+    if (!el) return;
+    var eventName = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "date" ? "change" : "input";
+    el.addEventListener(eventName, handler);
+  }
+
+  function setup(tool, handler, fields) {
+    if (!document.querySelector('[data-tool="' + tool + '"]')) return;
+    fields.forEach(function (id) {
+      bind(id, handler);
+    });
+    var button = document.querySelector('[data-run="' + tool + '"]');
+    if (button) button.addEventListener("click", handler);
+    handler();
+  }
+
+  setup("salary", calcSalary, ["salary-annual", "salary-dependents", "salary-nontax"]);
+  setup("savings", calcSavings, ["savings-mode", "savings-amount", "savings-rate", "savings-months", "savings-interest", "savings-tax"]);
+  setup("loan", calcLoan, ["loan-amount", "loan-rate", "loan-years", "loan-method"]);
+  setup("rent", calcRent, ["rent-direction", "rent-deposit", "rent-monthly", "rent-rate"]);
+  setup("hourly", calcHourly, ["hourly-wage", "hourly-hours", "hourly-holiday"]);
+  setup("gpa", calcGpa, ["gpa-score", "gpa-scale"]);
+  setup("dday", calcDday, ["dday-date", "dday-name"]);
+
+  var charText = $("char-text");
+  if (charText) {
+    charText.addEventListener("input", calcChar);
+    calcChar();
+  }
+
+  if ($("eng-test")) {
+    $("eng-test").addEventListener("change", function () {
+      syncEnglishFields();
+      calcEnglish();
+    });
+    bind("eng-score", calcEnglish);
+    bind("eng-level", calcEnglish);
+    syncEnglishFields();
+    calcEnglish();
+  }
+
+  /* 예금 상품 유형에 따라 라벨 변경 */
+  var savingsMode = $("savings-mode");
+  if (savingsMode) {
+    savingsMode.addEventListener("change", function () {
+      var label = $("savings-amount-label");
+      if (label) label.textContent = savingsMode.value === "deposit" ? "원금 (만원)" : "월 납입액 (만원)";
+    });
+  }
+})();

@@ -1,0 +1,73 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/benefits/">혜택</a><span class="sep">/</span><span aria-current="page">{{H1}}</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <div class="badges">{{BADGES}}</div>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">주최 {{ORGANIZER}} · 확인 {{VERIFIED_AT}}</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+      <section class="panel">
+        <h2>무엇을 받을 수 있나요</h2>
+{{INTRO_PARAS}}
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>경품 내역</caption>
+            <thead><tr><th>경품</th><th>수량</th></tr></thead>
+            <tbody>{{PRIZE_ROWS}}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>{{HOW_TITLE}}</h2>
+        <p>{{HOW_INTRO}}</p>
+        <ol class="steps">
+{{HOW_STEPS}}
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>참여 전 확인할 점</h2>
+        <ul class="bullets">
+{{CAUTIONS}}
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+{{FAQ_HTML}}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>다른 혜택</h2>
+        <div class="related-list">
+{{RELATED}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <span class="badge {{STATUS_CLASS}}">{{STATUS_LABEL}}</span>
+        <div class="aside-price"><span class="free">{{PRIZE_SUMMARY}}</span></div>
+        <span class="countdown">{{COUNTDOWN_TEXT}}</span>
+        <a class="btn btn-primary" href="{{OFFICIAL_URL}}" target="_blank" rel="noopener nofollow">{{OFFICIAL_LABEL}} 열기 ↗</a>
+        <p class="aside-note">{{ASIDE_NOTE}}</p>
+      </div>
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+{{ASIDE_FACTS}}
+        </dl>
+        <p class="aside-note">출처: {{SOURCE_NAME}}</p>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연봉 실수령액 계산기 2026 — 4대보험·소득세 반영 월급 계산</title>
+<meta name="description" content="2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 고용보험 1.8%)과 근로소득세를 반영해 연봉별 월 실수령액을 계산합니다. 부양가족과 비과세액도 입력할 수 있습니다.">
+<link rel="canonical" href="https://jae-ik.github.io/calculators/salary.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 레이더">
+<meta property="og:title" content="연봉 실수령액 계산기 2026 — 4대보험·소득세 반영 월급 계산">
+<meta property="og:description" content="2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 고용보험 1.8%)과 근로소득세를 반영해 연봉별 월 실수령액을 계산합니다. 부양가족과 비과세액도 입력할 수 있습니다.">
+<meta property="og:url" content="https://jae-ik.github.io/calculators/salary.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d9488">
+<meta name="author" content="데일리 레이더">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "연봉 실수령액 계산기", "item": "https://jae-ik.github.io/calculators/salary.html"}]}, {"@type": "WebApplication", "name": "연봉 실수령액 계산기", "url": "https://jae-ik.github.io/calculators/salary.html", "description": "2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 고용보험 1.8%)과 근로소득세를 반영해 연봉별 월 실수령액을 계산합니다. 부양가족과 비과세액도 입력할 수 있습니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 4대보험 요율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직장가입자 본인 부담 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금은 2026년부터 총 9.5%로 인상되어 근로자와 사업주가 절반씩 부담합니다."}}, {"@type": "Question", "name": "연봉 4,000만 원이면 월 실수령액은 얼마 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "부양가족 1명(본인), 월 비과세 20만 원을 가정하면 월 실수령액은 약 290만 원 안팎으로 계산됩니다. 실제 금액은 상여금 구성과 공제 항목에 따라 달라집니다."}}, {"@type": "Question", "name": "식대 비과세 20만 원은 어떻게 반영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "비과세액 입력란에 20을 넣으면 됩니다. 비과세액은 과세 대상 급여에서 빠져 소득세와 4대보험료 산정 기준을 낮춥니다. 다만 회사가 실제로 비과세 처리를 해야 적용됩니다."}}, {"@type": "Question", "name": "부양가족이 늘면 실수령액이 얼마나 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본공제 1인당 150만 원이 과세표준에서 빠지므로, 소득 구간에 따라 연간 10만~50만 원 정도 세금이 줄어듭니다. 소득이 높을수록 절감 효과가 커집니다."}}, {"@type": "Question", "name": "계산 결과와 급여명세서가 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요."}}]}]}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="데일리 레이더 홈">
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
+      <span>데일리 레이더<small>Daily Radar</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/calculators/" class="is-active">계산기</a>
+      <a href="/tools/">실용 툴</a>
+      <a href="/games/">무료 게임</a>
+      <a href="/benefits/">혜택</a>
+      <a href="/support/">지원금</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/calculators/">금융·생활 계산기</a><span class="sep">/</span><span aria-current="page">연봉 실수령액 계산기</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <span class="eyebrow">💸 금융·생활 계산기</span>
+    <h1>연봉 실수령액 계산기</h1>
+    <p class="page-lead">연봉을 입력하면 2026년 기준 4대보험과 근로소득세를 빼고 매달 통장에 들어오는 금액을 계산합니다.</p>
+    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+
+<div class="tool-box" data-tool="salary">
+  <div class="tool-fields">
+    <label class="field"><span>연봉 (만원)</span><input id="salary-annual" type="number" inputmode="numeric" min="0" step="100" value="4000"><small>세전 연봉, 상여 포함 총액</small></label>
+    <label class="field"><span>부양가족 수 (본인 포함)</span>
+      <select id="salary-dependents">
+        <option value="1" selected>1명 (본인만)</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+        <option value="5">5명</option>
+        <option value="6">6명 이상</option>
+      </select>
+      <small>기본공제 1인당 연 150만 원</small>
+    </label>
+    <label class="field"><span>월 비과세액 (만원)</span><input id="salary-nontax" type="number" inputmode="numeric" min="0" step="1" value="20"><small>식대 등 비과세 수당</small></label>
+  </div>
+  <button type="button" class="btn btn-primary tool-run" data-run="salary">실수령액 계산하기</button>
+  <div class="tool-result" id="salary-result" aria-live="polite"></div>
+  <p class="tool-note">2026년 4대보험 요율 기준 · 간이 세액 계산 · 참고용</p>
+</div>
+
+
+      <section class="panel">
+        <h2>이 계산기는 이렇게 씁니다</h2>
+        <p>연봉 계약서에 적힌 금액과 실제로 통장에 들어오는 금액은 다릅니다. 근로소득세와 지방소득세, 국민연금·건강보험·장기요양·고용보험료가 매달 빠지기 때문입니다. 이 계산기는 연봉과 부양가족 수, 비과세액을 입력하면 2026년 요율 기준으로 월 예상 실수령액을 보여줍니다.</p>
+        <p>2026년 직장가입자 본인 부담률은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%(보수 대비 0.9448%), 고용보험 0.9%입니다. 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만 원)이 적용됩니다.</p>
+        <p>소득세는 근로소득공제, 기본공제, 연금보험료 공제, 특별소득공제, 근로소득세액공제를 단순화한 간이 방식으로 계산합니다. 회사의 급여 규정, 상여금, 각종 수당, 연말정산 결과에 따라 실제 금액과 차이가 날 수 있으니 참고용으로 활용하세요.</p>
+        <ol class="steps">
+          <li><strong>연봉 입력</strong>세전 연봉을 만원 단위로 입력합니다. 계약 연봉에 상여금이 포함되어 있다면 포함한 총액을 넣으세요.</li>
+          <li><strong>부양가족 수 선택</strong>본인을 포함한 부양가족 수를 고릅니다. 배우자·자녀 등 기본공제 대상이 늘어나면 소득세가 줄어듭니다.</li>
+          <li><strong>비과세액 입력</strong>식대처럼 매달 비과세로 지급되는 금액을 만원 단위로 넣습니다. 2026년 식대 비과세 한도는 월 20만 원입니다.</li>
+          <li><strong>계산 결과 확인</strong>월 실수령액과 함께 4대보험·소득세 내역, 연간 합계를 표로 보여줍니다.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="formula">
+        <h2>계산 공식과 기준</h2>
+        <p>계산은 다음 순서로 진행됩니다. 실제 급여명세서와 항목 이름은 회사마다 조금씩 다를 수 있습니다.</p>
+        <ul class="bullets">
+          <li>① 월 급여 = 연봉 ÷ 12. 여기서 매달 비과세액을 뺀 금액이 과세 대상 급여가 됩니다.</li>
+          <li>② 국민연금 = min(월 급여, 659만 원) × 4.75%. 건강보험 = 월 급여 × 3.595%. 장기요양 = 건강보험료 × 13.14%. 고용보험 = 월 급여 × 0.9%.</li>
+          <li>③ 연간 과세 급여에서 근로소득공제를 뺀 뒤, 기본공제(1인당 150만 원)와 국민연금·건강보험·고용보험 납부액을 소득공제로 반영합니다.</li>
+          <li>④ 과세표준에 6~45%의 기본세율을 적용해 산출세액을 구하고, 근로소득세액공제와 표준세액공제 7만 원을 뺍니다.</li>
+          <li>⑤ 결정세액에 지방소득세 10%를 더해 12로 나누면 월 소득세가 됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="cautions">
+        <h2>주의할 점</h2>
+        <ul class="bullets">
+          <li>이 계산기는 2026년 4대보험 요율과 단순화한 소득세 공식을 사용한 참고용 도구입니다. 실제 원천징수액과 다를 수 있습니다.</li>
+          <li>상여금·성과급·야근수당·차량수당 등 과세 항목이 많으면 실제 세금이 계산 결과보다 높아질 수 있습니다.</li>
+          <li>부양가족 공제는 소득·나이 요건을 충족해야 합니다. 부모님을 부양가족으로 올리려면 소득 요건을 확인하세요.</li>
+          <li>연말정산에서 의료비·교육비·월세·기부금 공제를 받으면 최종 세금은 줄어듭니다. 이 계산기에는 반영되어 있지 않습니다.</li>
+          <li>회사가 식대를 비과세로 처리하지 않으면 비과세액을 0으로 두고 계산하세요.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details><summary>2026년 4대보험 요율은 얼마인가요?</summary><p>직장가입자 본인 부담 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금은 2026년부터 총 9.5%로 인상되어 근로자와 사업주가 절반씩 부담합니다.</p></details>
+          <details><summary>연봉 4,000만 원이면 월 실수령액은 얼마 정도인가요?</summary><p>부양가족 1명(본인), 월 비과세 20만 원을 가정하면 월 실수령액은 약 290만 원 안팎으로 계산됩니다. 실제 금액은 상여금 구성과 공제 항목에 따라 달라집니다.</p></details>
+          <details><summary>식대 비과세 20만 원은 어떻게 반영하나요?</summary><p>비과세액 입력란에 20을 넣으면 됩니다. 비과세액은 과세 대상 급여에서 빠져 소득세와 4대보험료 산정 기준을 낮춥니다. 다만 회사가 실제로 비과세 처리를 해야 적용됩니다.</p></details>
+          <details><summary>부양가족이 늘면 실수령액이 얼마나 늘어나나요?</summary><p>기본공제 1인당 150만 원이 과세표준에서 빠지므로, 소득 구간에 따라 연간 10만~50만 원 정도 세금이 줄어듭니다. 소득이 높을수록 절감 효과가 커집니다.</p></details>
+          <details><summary>계산 결과와 급여명세서가 다른 이유는 무엇인가요?</summary><p>상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요.</p></details>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>함께 쓰면 좋은 도구</h2>
+        <div class="card-grid card-grid-2">
+      <a class="tool-card" href="/calculators/savings.html" data-category="calculator" data-search="예금·적금 이자 계산기 단리·복리와 일반과세 15.4%·비과세를 비교해 만기 수령액을 계산합니다. 금융·생활 계산기 예금 이자 계산기 적금 이자 계산기 단리 복리 이자소득세 15.4% 비과세 적금">
+        <span class="tool-icon" aria-hidden="true">🏦</span>
+        <h3>예금·적금 이자 계산기</h3>
+        <p>단리·복리와 일반과세 15.4%·비과세를 비교해 만기 수령액을 계산합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/calculators/loan.html" data-category="calculator" data-search="대출 이자 상환 계산기 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다. 금융·생활 계산기 대출 이자 계산기 원리금균등 원금균등 만기일시 대출 상환 계산">
+        <span class="tool-icon" aria-hidden="true">📉</span>
+        <h3>대출 이자 상환 계산기</h3>
+        <p>원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+      <a class="tool-card" href="/calculators/hourly-pay.html" data-category="calculator" data-search="시급·주휴수당 계산기 2026년 최저임금 10,320원 기준으로 주급·월급과 주휴수당을 계산합니다. 금융·생활 계산기 주휴수당 계산기 시급 계산기 2026 최저임금 알바 월급 주휴수당 조건">
+        <span class="tool-icon" aria-hidden="true">⏱️</span>
+        <h3>시급·주휴수당 계산기</h3>
+        <p>2026년 최저임금 10,320원 기준으로 주급·월급과 주휴수당을 계산합니다.</p>
+        <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
+      </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>한눈에 보기</h2>
+        <dl class="fact-list">
+<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+        </dl>
+        <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
+      </div>
+      <div class="aside-card">
+        <h2>이 카테고리</h2>
+        <ul class="aside-links">
+<li><a href="/calculators/savings.html">예금·적금 이자</a></li>
+<li><a href="/calculators/loan.html">대출 상환</a></li>
+<li><a href="/calculators/rent-conversion.html">전월세 전환</a></li>
+<li><a href="/calculators/hourly-pay.html">시급·주휴수당</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+          <span>데일리 레이더<small>Daily Radar</small></span>
+        </a>
+        <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
+        <p class="disclaimer">이 사이트는 각 기관·기업과 제휴하지 않은 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
+      </div>
+      <div class="footer-col">
+        <h2>카테고리</h2>
+        <ul>
+          <li><a href="/calculators/">금융·생활 계산기</a></li>
+          <li><a href="/tools/">취업·실용 툴</a></li>
+          <li><a href="/games/">무료 게임·할인</a></li>
+          <li><a href="/benefits/">경품·생활 혜택</a></li>
+          <li><a href="/support/">정부지원금 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>인기 도구</h2>
+        <ul>
+          <li><a href="/calculators/salary.html">연봉 실수령액</a></li>
+          <li><a href="/calculators/loan.html">대출 상환 계산</a></li>
+          <li><a href="/tools/char-count.html">글자수 세기</a></li>
+          <li><a href="/tools/dday.html">D-day 계산</a></li>
+          <li><a href="/support/youth-finance.html">청년 금융 혜택</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="/guide.html">사이트 이용 안내</a></li>
+          <li><a href="/archive.html">지난 기록</a></li>
+          <li><a href="/about.html">소개·편집 원칙</a></li>
+          <li><a href="/privacy.html">개인정보처리방침</a></li>
+          <li><a href="/contact.html">문의·정보 수정</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
+      <span>마지막 데이터 확인: 2026년 12월 7일 15:13 (KST)</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tools.js" defer></script>
+</body>
+</html>

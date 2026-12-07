@@ -1,0 +1,73 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/support/">정부지원금</a><span class="sep">/</span><span aria-current="page">{{H1}}</span>
+  </nav>
+  <header class="page-head">
+    <span class="eyebrow">{{EMOJI}} 청년·대학생 지원금</span>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">공식 자료 확인 {{VERIFIED_AT}} · 최종 수정 {{UPDATED}}</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+      <section class="panel">
+{{INTRO_PARAS}}
+        <nav class="toc" aria-label="목차">{{TOC}}</nav>
+      </section>
+
+{{SECTIONS}}
+
+      <section class="panel">
+        <h2>신청 순서</h2>
+        <ol class="steps">
+{{STEPS}}
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>공식 신청·확인 링크</h2>
+        <ul class="link-list">
+{{LINKS}}
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>놓치기 쉬운 주의사항</h2>
+        <ul class="bullets">
+{{CAUTIONS}}
+        </ul>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+{{FAQ_HTML}}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>함께 보면 좋은 가이드</h2>
+        <div class="related-list">
+{{RELATED}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <h2>핵심 요약</h2>
+        <ul class="bullets">
+{{KEY_POINTS}}
+        </ul>
+      </div>
+      <div class="aside-card">
+        <h2>확인 기준</h2>
+        <dl class="fact-list">
+{{ASIDE_FACTS}}
+        </dl>
+        <p class="aside-note">지원 금액과 일정은 매년 바뀔 수 있습니다. 신청 전 공식 공고를 다시 확인하세요.</p>
+      </div>
+    </aside>
+  </div>
+</div>

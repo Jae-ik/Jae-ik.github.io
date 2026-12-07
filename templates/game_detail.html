@@ -1,0 +1,74 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/games/">무료 게임</a><span class="sep">/</span><span aria-current="page">{{H1}}</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <div class="badges">{{BADGES}}</div>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">공식 스토어 확인 {{VERIFIED_AT}} · {{STORE_NAME}}</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+      <section class="panel">
+        <h2>어떤 게임인가요</h2>
+{{INTRO_PARAS}}
+        <blockquote class="quote">{{OFFICIAL_DESC}}<footer>출처: {{OFFICIAL_LABEL}} 공식 페이지 설명</footer></blockquote>
+      </section>
+
+      <section class="panel">
+        <h2>무료로 받는 방법</h2>
+        <p>{{HOW_INTRO}}</p>
+        <ol class="steps">
+{{HOW_STEPS}}
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>받기 전에 확인할 것</h2>
+        <ul class="bullets">
+{{CAUTIONS}}
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>무료 배포 정보</h2>
+        <dl class="fact-list">
+{{DETAIL_FACTS}}
+        </dl>
+        <p class="aside-note">가격과 기간은 공식 스토어 응답을 한국시간(KST)으로 변환한 값입니다. 스토어 화면과 다르면 공식 페이지를 우선하세요.</p>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+{{FAQ_HTML}}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>다른 무료 게임</h2>
+        <div class="related-list">
+{{RELATED}}
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <span class="badge is-free">{{STATUS_LABEL}}</span>
+        <div class="aside-price">{{PRICE_HTML}}</div>
+        <span class="countdown">{{COUNTDOWN_TEXT}}</span>
+        <a class="btn btn-primary" href="{{OFFICIAL_URL}}" target="_blank" rel="noopener nofollow">{{OFFICIAL_LABEL}}에서 받기 ↗</a>
+        <p class="aside-note">{{ASIDE_NOTE}}</p>
+      </div>
+      <div class="aside-card">
+        <h2>출처</h2>
+        <dl class="fact-list">
+{{SOURCE_ROWS}}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</div>
