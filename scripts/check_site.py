@@ -191,9 +191,14 @@ def main() -> int:
         if canonical and canonical != link_canonical:
             errors.append(f"{rel}: og:url과 canonical 불일치")
 
-        for key in ("og:type", "og:title", "og:description", "og:url", "og:site_name"):
+        for key in ("og:type", "og:title", "og:description", "og:url", "og:site_name", "og:image"):
             if not parsed.metas.get(key):
                 errors.append(f"{rel}: {key} 누락")
+        og_image = parsed.metas.get("og:image", "")
+        if og_image.startswith(base_url + "/"):
+            image_path = dist / og_image[len(base_url) + 1 :]
+            if not image_path.exists():
+                errors.append(f"{rel}: og:image 파일 없음 {og_image}")
 
         if rel != "404.html":
             if len(h1s) != 1:

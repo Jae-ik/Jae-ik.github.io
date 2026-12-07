@@ -1609,6 +1609,7 @@ def build(dist: Path) -> None:
         "GENERATED_AT_ISO": generated_at,
         "SCHEDULE": " · ".join(cfg.get("update_schedule_kst", [])),
         "ROBOTS": "index,follow,max-image-preview:large",
+        "OG_IMAGE": base_url + "/assets/og.png",
         "HEAD_EXTRA": "",
         "BODY_CLASS": "",
         "ASSET_VERSION": datetime.now(KST).strftime("%Y%m%d%H%M%S"),
