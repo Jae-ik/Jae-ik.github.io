@@ -1086,8 +1086,7 @@
       bar([
         { label: "취득세", value: Math.max(0, tax - discount), color: "var(--brand)" },
         { label: "지방교육세", value: edu, color: "#38bdf8" },
-        { label: "농특세", value: farm, color: "#f59e0b" },
-        { label: "감면", value: discount, color: "#34d399" }
+        { label: "농특세", value: farm, color: "#f59e0b" }
       ]) +
       table(
         ["항목", "금액", "비고"],
