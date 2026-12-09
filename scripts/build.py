@@ -516,6 +516,7 @@ def hero_radar(deals: list[dict], benefits: list[dict], now: datetime, limit: in
                 "url": f"/games/{deal['slug']}.html",
                 "start": deal.get("start_kst") if active else deal.get("verified_at"),
                 "end": target,
+                "deadline": active,
             }
         )
     for item in benefits:
@@ -532,6 +533,7 @@ def hero_radar(deals: list[dict], benefits: list[dict], now: datetime, limit: in
                 "url": f"/benefits/{item['slug']}.html",
                 "start": item.get("start"),
                 "end": item.get("deadline"),
+                "deadline": True,
             }
         )
     rows.sort(key=lambda row: row["at"])
@@ -541,13 +543,13 @@ def hero_radar(deals: list[dict], benefits: list[dict], now: datetime, limit: in
     items = []
     for row in picked:
         left = (row["at"].date() - now.date()).days
-        soon = " is-soon" if 0 <= left <= 3 else ""
+        soon = " is-soon" if row["deadline"] and 0 <= left <= 3 else ""
         items.append(
             f'<li><a class="radar-row" href="{esc(row["url"])}">'
             f'<span><span class="radar-title">{esc(clip(row["title"], 34))}</span>'
             f'<span class="radar-kind">{esc(row["kind"])}</span></span>'
             f'<span class="radar-dday{soon}">{esc(dday_label(row["end"]))}</span>'
-            f'{gauge_html(row.get("start"), row["end"])}</a></li>'
+            f'{gauge_html(row.get("start"), row["end"], soon_ok=row["deadline"])}</a></li>'
         )
     return (
         '<aside class="radar" aria-labelledby="radar-title">'
