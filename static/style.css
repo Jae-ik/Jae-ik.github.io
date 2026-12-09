@@ -2702,12 +2702,6 @@ html[data-theme="dark"] .btn-primary:hover {
     padding: 16px 18px 18px;
   }
 
-  .game-foot .btn-sm {
-    height: 40px;
-    padding: 0 14px;
-    font-size: 13px;
-  }
-
   .chips {
     gap: 6px;
     margin-bottom: 16px;
@@ -2755,9 +2749,23 @@ html[data-theme="dark"] .btn-primary:hover {
   }
 
   .preset {
-    height: 36px;
-    padding: 0 11px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
+  .btn-sm {
+    height: 40px;
+    padding: 0 14px;
     font-size: 13px;
+  }
+
+  .page-jump a,
+  .toc a,
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
 
   .tool-actions {
@@ -2809,10 +2817,6 @@ html[data-theme="dark"] .btn-primary:hover {
   .split-legend {
     gap: 4px 12px;
     font-size: 12px;
-  }
-
-  .breadcrumb a {
-    padding: 6px 0;
   }
 
   .to-top {
