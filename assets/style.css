@@ -541,6 +541,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .gauge {
   position: relative;
   display: block;
+  flex: none;
   width: 72px;
   height: 8px;
   border-radius: 3px;
@@ -1889,7 +1890,7 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 .result-stat dd.is-minus {
-  color: var(--danger);
+  color: var(--ink-2);
 }
 
 .table-scroll {

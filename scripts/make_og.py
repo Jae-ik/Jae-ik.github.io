@@ -58,10 +58,10 @@ def main() -> int:
 
     # 로고 타일 + 워드마크
     d.rounded_rectangle([80, 72, 136, 128], radius=15, fill=BRAND)
-    d.ellipse([97, 89, 119, 111], outline="#ffffff", width=3)
-    d.line([108, 100, 115, 93], fill="#ffffff", width=3)
-    d.ellipse([104, 96, 112, 104], fill=BRAND)
-    d.ellipse([106.5, 98.5, 109.5, 101.5], fill="#ffffff")
+    cx0, cy0, R = 96, 112, 20
+    for r in (7, 13, 19):
+        d.arc([cx0 - r, cy0 - r, cx0 + r, cy0 + r], start=-90, end=0, fill="#ffffff", width=4)
+    d.ellipse([cx0 - 2, cy0 - 2, cx0 + 2, cy0 + 2], fill="#ffffff")
     d.text((156, 82), "데일리 레이더", font=mid, fill=INK)
 
     # 헤드라인

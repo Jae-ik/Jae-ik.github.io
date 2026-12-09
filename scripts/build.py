@@ -301,7 +301,7 @@ def tool_card(tool: dict) -> str:
 # --------------------------------------------------------------------------- #
 # deadline gauge (시그니처: 72×8 마감 눈금)
 # --------------------------------------------------------------------------- #
-def gauge_html(start, end, now: datetime | None = None) -> str:
+def gauge_html(start, end, now: datetime | None = None, soon_ok: bool = True) -> str:
     """시작~마감 사이 오늘 위치를 표시하는 눈금. 시작이 없으면 마감 전 14일을 창으로 쓴다."""
     now = now or datetime.now(KST)
     end_dt = parse_dt(end)
@@ -312,9 +312,9 @@ def gauge_html(start, end, now: datetime | None = None) -> str:
         ratio = (now - start_dt) / (end_dt - start_dt)
     else:
         ratio = 1 - (end_dt - now) / timedelta(days=14)
-    pct = max(0.0, min(100.0, ratio * 100))
+    pct = max(6.0, min(100.0, ratio * 100))  # 0%에서도 눈금이 비어 보이지 않게
     left = days_left(end)
-    soon = " is-soon" if left is not None and 0 <= left <= 3 else ""
+    soon = " is-soon" if soon_ok and left is not None and 0 <= left <= 3 else ""
     return (
         f'<span class="gauge{soon}" style="--p:{pct:.1f}%" aria-hidden="true">'
         '<span class="gauge-fill"></span></span>'
@@ -369,14 +369,14 @@ def game_card(deal: dict) -> str:
     if deal.get("status") == "upcoming":
         when = f"{fmt_dt(deal.get('start_kst'))} 공개"
         countdown = f'<span class="countdown">{esc(when)}</span>'
-        gauge = gauge_html(deal.get("verified_at"), deal.get("start_kst"))
+        gauge = gauge_html(deal.get("verified_at"), deal.get("start_kst"), soon_ok=False)
     else:
         countdown = (
             f'<span class="countdown" data-countdown data-end="{esc(deal.get("end_kst"))}">'
             f'{esc(remaining_text(deal.get("end_kst")))}</span>'
         )
         gauge = gauge_html(deal.get("start_kst"), deal.get("end_kst"))
-    price_html = f'<span>정가 <s class="was">{esc(price)}</s></span>' if price else "<span>정가 미정</span>"
+    price_html = f'<span>정가 {esc(price)}</span>' if price else "<span>정가 미정</span>"
     summary = deal.get("summary_ko") or deal.get("official_description") or (
         f"{store}에서 {fmt_dt(deal.get('end_kst'))}까지 무료로 받을 수 있는 게임입니다."
     )
