@@ -1492,7 +1492,7 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 .aside-price .free {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--ink);
   letter-spacing: -0.01em;
@@ -2324,6 +2324,10 @@ html[data-theme="dark"] .btn-primary:hover {
   margin-top: 0;
   flex: 1 1 220px;
   width: auto;
+}
+
+.tool-actions .btn {
+  height: 48px;
 }
 
 .tool-result-actions {
