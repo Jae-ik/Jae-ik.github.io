@@ -99,7 +99,7 @@
   var INPUT_KEY = "daily-radar-tool-inputs";
   var RECENT_KEY = "daily-radar-recent-tools";
   var RECENT_MAX = 6;
-  var BAR_COLORS = ["var(--brand)", "#38bdf8", "#f59e0b", "#f472b6"];
+  var BAR_COLORS = ["var(--seg-1)", "var(--seg-2)", "var(--seg-3)", "var(--seg-2)"];
   var saveTimer = null;
   var pendingSave = null;
   var toastTimer = null;
@@ -373,9 +373,9 @@
         stat("월 공제 합계", won(totalDeduction), true)
       ]) +
       bar([
-        { label: "실수령", value: net, color: "var(--brand)" },
-        { label: "4대보험", value: insurance, color: "#38bdf8" },
-        { label: "세금", value: monthlyIncomeTax, color: "#f59e0b" }
+        { label: "실수령", value: net, color: "var(--seg-1)" },
+        { label: "4대보험", value: insurance, color: "var(--seg-2)" },
+        { label: "세금", value: monthlyIncomeTax, color: "var(--seg-3)" }
       ]) +
       table(
         ["항목", "월 금액", "연 금액"],
@@ -451,9 +451,9 @@
         stat("세후 이자", won(afterTax))
       ]) +
       bar([
-        { label: "납입 " + (mode === "deposit" ? "원금" : "총액"), value: principal, color: "var(--brand)" },
-        { label: "세후 이자", value: afterTax, color: "#38bdf8" },
-        { label: "이자소득세", value: tax, color: "#f59e0b" }
+        { label: "납입 " + (mode === "deposit" ? "원금" : "총액"), value: principal, color: "var(--seg-1)" },
+        { label: "세후 이자", value: afterTax, color: "var(--seg-2)" },
+        { label: "이자소득세", value: tax, color: "var(--seg-3)" }
       ]) +
       table(
         ["구분", "금액"],
@@ -546,8 +546,8 @@
         stat("총 이자 비율", pct((totalInterest / principal) * 100))
       ]) +
       bar([
-        { label: "원금", value: principal, color: "var(--brand)" },
-        { label: "총 이자", value: totalInterest, color: "#f59e0b" }
+        { label: "원금", value: principal, color: "var(--seg-1)" },
+        { label: "총 이자", value: totalInterest, color: "var(--seg-3)" }
       ]) +
       table(["연차", "원금 상환", "이자", "남은 원금"], yearly, 1) +
       '<p class="result-note-line">' +
@@ -609,8 +609,8 @@
         stat("기준금리", "연 3.25%")
       ]) +
       bar([
-        { label: "보증금", value: deposit, color: "var(--brand)" },
-        { label: "연간 월세 (월세×12)", value: monthly * 12, color: "#38bdf8" }
+        { label: "보증금", value: deposit, color: "var(--seg-1)" },
+        { label: "연간 월세 (월세×12)", value: monthly * 12, color: "var(--seg-2)" }
       ]) +
       table(
         ["계산 항목", "값"],
@@ -657,8 +657,8 @@
         stat("주 소정근로", hours + "시간")
       ]) +
       bar([
-        { label: "기본급 (주)", value: base, color: "var(--brand)" },
-        { label: "주휴수당", value: includeHoliday ? holidayPay : 0, color: "#38bdf8" }
+        { label: "기본급 (주)", value: base, color: "var(--seg-1)" },
+        { label: "주휴수당", value: includeHoliday ? holidayPay : 0, color: "var(--seg-2)" }
       ]) +
       table(
         ["항목", "계산", "금액"],
@@ -993,8 +993,8 @@
         stat("부가세 10%", won(vat))
       ]) +
       bar([
-        { label: "중개보수", value: fee, color: "var(--brand)" },
-        { label: "부가세", value: vat, color: "#f59e0b" }
+        { label: "중개보수", value: fee, color: "var(--seg-1)" },
+        { label: "부가세", value: vat, color: "var(--seg-3)" }
       ]) +
       table(
         ["항목", "금액"],
@@ -1084,9 +1084,9 @@
         stat("생애최초 감면", discount > 0 ? won(discount) : "해당 없음", discount > 0)
       ]) +
       bar([
-        { label: "취득세", value: Math.max(0, tax - discount), color: "var(--brand)" },
-        { label: "지방교육세", value: edu, color: "#38bdf8" },
-        { label: "농특세", value: farm, color: "#f59e0b" }
+        { label: "취득세", value: Math.max(0, tax - discount), color: "var(--seg-1)" },
+        { label: "지방교육세", value: edu, color: "var(--seg-2)" },
+        { label: "농특세", value: farm, color: "var(--seg-3)" }
       ]) +
       table(
         ["항목", "금액", "비고"],
@@ -1263,8 +1263,8 @@
         stat("다음 공휴일", holiday ? holiday.name + (holiday.diff === 0 ? " (오늘)" : " D-" + holiday.diff) : "확인 필요")
       ]) +
       bar([
-        { label: "남은 연차", value: Math.max(0, remaining), color: "var(--brand)" },
-        { label: "사용 연차", value: used, color: "#f59e0b" }
+        { label: "남은 연차", value: Math.max(0, remaining), color: "var(--seg-1)" },
+        { label: "사용 연차", value: used, color: "var(--seg-3)" }
       ]) +
       table(["근속", "발생 연차", "비고"], rows) +
       '<p class="result-note-line">개근과 출근율 80% 이상을 가정한 값입니다. 회사가 회계연도(1월 1일) 기준으로 연차를 부여하면 실제 일수는 달라집니다. 5인 미만 사업장은 적용이 다를 수 있습니다.</p>';
@@ -1322,8 +1322,8 @@
         stat("진행/남은 비율", Math.round(progress) + "% / " + Math.round(100 - progress) + "%")
       ]) +
       bar([
-        { label: "지난 복무", value: Math.max(0, Math.min(served, totalDays)), color: "var(--brand)" },
-        { label: "남은 복무", value: Math.max(0, left), color: "#38bdf8" }
+        { label: "지난 복무", value: Math.max(0, Math.min(served, totalDays)), color: "var(--seg-1)" },
+        { label: "남은 복무", value: Math.max(0, left), color: "var(--seg-2)" }
       ]) +
       (branch.ranks
         ? table(["계급", "진급 예정일", "기준"], rankRows)
@@ -1384,8 +1384,8 @@
         stat("최대 달성 가능", maxAchievable.toFixed(2))
       ]) +
       bar([
-        { label: "이수 학점", value: earned, color: "var(--brand)" },
-        { label: "남은 학점", value: remaining, color: "#38bdf8" }
+        { label: "이수 학점", value: earned, color: "var(--seg-1)" },
+        { label: "남은 학점", value: remaining, color: "var(--seg-2)" }
       ]) +
       table(["목표 평점", "남은 학점 필요 평점", "비고"], rows) +
       '<p class="result-note-line">' +

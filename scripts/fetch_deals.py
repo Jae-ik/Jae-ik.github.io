@@ -165,6 +165,19 @@ def epic_free_windows(element: dict) -> list[dict]:
     return windows
 
 
+def epic_cover(element: dict) -> str | None:
+    """공식 표지 이미지 — 가로형(keyImages) 우선, 없으면 썸네일."""
+    by_type: dict[str, str] = {}
+    for image in element.get("keyImages") or []:
+        url = (image.get("url") or "").strip()
+        if url.startswith("http"):
+            by_type.setdefault(image.get("type") or "", url)
+    for key in ("OfferImageWide", "DieselStoreFrontWide", "Thumbnail", "OfferImageTall"):
+        if by_type.get(key):
+            return by_type[key]
+    return next(iter(by_type.values()), None)
+
+
 def fetch_epic(now: datetime) -> list[dict]:
     status, raw = http_get(EPIC_API)
     if status != 200 or not raw:
@@ -209,6 +222,7 @@ def fetch_epic(now: datetime) -> list[dict]:
                 "end_kst": iso(end),
                 "price_krw": original,
                 "price_text": won(original),
+                "cover_url": epic_cover(element),
                 "official_url": official_url,
                 "official_label": "에픽게임즈 스토어" if page_slug else "에픽게임즈 무료 게임 페이지",
                 "official_description": (element.get("description") or "").strip() or None,
@@ -356,6 +370,7 @@ def fetch_steam(now: datetime) -> list[dict]:
                 "end_kst": iso(end),
                 "price_krw": original,
                 "price_text": won(original),
+                "cover_url": (data.get("header_image") or "").strip() or None,
                 "official_url": f"https://store.steampowered.com/app/{appid}/",
                 "official_label": "스팀 스토어",
                 "official_description": (data.get("short_description") or "").strip() or None,

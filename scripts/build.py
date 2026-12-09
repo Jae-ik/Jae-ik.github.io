@@ -20,6 +20,7 @@ from pathlib import Path
 
 import content_support
 import content_tools
+import icons
 
 BASE = Path(__file__).resolve().parent.parent
 TEMPLATES = BASE / "templates"
@@ -33,8 +34,8 @@ CATEGORY_INFO = {
         "url": "/calculators/",
         "name": "금융·생활 계산기",
         "nav": "계산기",
-        "eyebrow": "💸 금융·생활 계산기 8종",
-        "h1": "돈 계산, 입력하고 바로 확인하세요",
+        "eyebrow": "금융·생활 계산기 8종",
+        "h1": "금융·생활 계산기 8종",
         "lead": "연봉 실수령액부터 대출 상환, 전월세 전환, 시급·주휴수당, 부동산 중개보수·취득세, 청약가점까지. 매달 헷갈리는 돈 계산을 한 화면에서 끝냅니다.",
         "meta": "2026년 요율 기준 · 회원가입 없이 브라우저에서 계산",
         "description": "2026년 4대보험·세율 기준 연봉 실수령액, 예금·적금 이자, 대출 상환, 전월세 전환율, 시급·주휴수당, 중개보수·취득세, 청약가점을 계산하는 무료 계산기 8종입니다.",
@@ -43,8 +44,8 @@ CATEGORY_INFO = {
         "url": "/tools/",
         "name": "취업·실용 툴",
         "nav": "실용 툴",
-        "eyebrow": "💻 취업·실용 툴 7종",
-        "h1": "자소서부터 전역일까지, 바로 쓰는 툴",
+        "eyebrow": "취업·실용 툴 7종",
+        "h1": "취업·실용 툴 7종",
         "lead": "글자수 세기, 학점 변환, 어학 점수 비교, 날짜 계산, 공휴일·연차, 전역일·복무율, 졸업 필요학점까지. 지원서와 일정 관리에 필요한 도구를 모았습니다.",
         "meta": "입력값은 서버로 전송되지 않습니다 · 브라우저에서만 계산",
         "description": "자소서 글자수 세기, 학점 변환, 토익·오픽 비교, D-day, 2026·2027 공휴일과 연차, 전역일·복무율, 졸업 필요학점 계산을 무료로 이용하세요.",
@@ -53,8 +54,8 @@ CATEGORY_INFO = {
         "url": "/games/",
         "name": "무료 게임",
         "nav": "무료 게임",
-        "eyebrow": "🎮 무료 게임·할인 레이더",
-        "h1": "이번 주 무료 게임, 공식 스토어 기준으로",
+        "eyebrow": "무료 게임·할인 레이더",
+        "h1": "이번 주 무료 게임 3건",
         "lead": "에픽게임즈와 스팀의 공식 데이터를 하루 세 번 확인합니다. 시작·종료 시각은 한국시간(KST)으로 표시합니다.",
         "meta": "공식 스토어 응답 확인 · 영구 소장과 무료 주말 구분",
         "description": "에픽게임즈·스팀에서 지금 무료로 받을 수 있는 게임과 다음 무료 배포 일정을 한국시간(KST) 기준으로 정리합니다.",
@@ -63,8 +64,8 @@ CATEGORY_INFO = {
         "url": "/benefits/",
         "name": "혜택",
         "nav": "혜택",
-        "eyebrow": "🎁 공공·대기업 경품 & 생활 혜택",
-        "h1": "마감 전에 챙기는 경품과 생활 혜택",
+        "eyebrow": "공공·대기업 경품 & 생활 혜택",
+        "h1": "공공기관 경품과 생활 혜택",
         "lead": "공공기관이 공고한 경품 이벤트와 카드 포인트·환급금처럼 매달 챙길 수 있는 생활 혜택을 정리합니다.",
         "meta": "공식 공고 확인 · 마감일과 경품 수량 표시",
         "description": "공공기관·대기업 경품 이벤트와 카드 포인트, 국세·건강보험 환급금 같은 생활 혜택을 마감일과 함께 정리합니다.",
@@ -73,8 +74,8 @@ CATEGORY_INFO = {
         "url": "/support/",
         "name": "정부지원금",
         "nav": "지원금",
-        "eyebrow": "🏛️ 정부지원금·청년혜택 가이드",
-        "h1": "청년·대학생이 놓치기 쉬운 지원금",
+        "eyebrow": "정부지원금·청년혜택 가이드",
+        "h1": "청년·대학생 지원금 5편",
         "lead": "청년월세지원, 청년미래적금, 국민취업지원제도, 국가장학금, 대중교통 환급을 2026년 공식 기준으로 정리했습니다.",
         "meta": "2026년 공식 자료 확인 · 금액·일정·신청 링크",
         "description": "2026년 청년 주거·금융·취업 지원, 대학생 국가장학금, K-패스(모두의 카드)까지 공식 기준과 신청 방법을 정리한 가이드입니다.",
@@ -82,6 +83,33 @@ CATEGORY_INFO = {
 }
 
 CATEGORY_LABEL = {"calculator": "금융·생활 계산기", "tool": "취업·실용 툴"}
+
+# 이모지 타일 대신 쓰는 lucide 아이콘 이름 (scripts/icons.py)
+TOOL_ICON = {
+    "salary": "banknote",
+    "savings": "piggy-bank",
+    "loan": "trending-down",
+    "rent-conversion": "key-round",
+    "hourly-pay": "clock",
+    "brokerage-fee": "hand-coins",
+    "acquisition-tax": "receipt",
+    "housing-score": "building-2",
+    "char-count": "type",
+    "gpa": "graduation-cap",
+    "english-score": "languages",
+    "dday": "calendar-days",
+    "holiday-leave": "calendar-check",
+    "military-discharge": "shield",
+    "graduation-credit": "list-checks",
+}
+
+SUPPORT_ICON = {
+    "youth-housing": "house",
+    "youth-finance": "credit-card",
+    "job-support": "briefcase",
+    "transport-pass": "bus",
+    "student-scholarship": "graduation-cap",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -261,12 +289,48 @@ def tool_card(tool: dict) -> str:
     cat = CATEGORY_LABEL[tool["category"]]
     url = f"/{tool['category'] == 'calculator' and 'calculators' or 'tools'}/{tool['slug']}.html"
     haystack = " ".join([tool["title"], tool["summary"], cat, " ".join(tool.get("keywords", []))])
+    icon = icons.icon(TOOL_ICON.get(tool["slug"], "file-text"), 18)
     return f"""      <a class="tool-card" href="{url}" data-category="{esc(tool['category'])}" data-search="{esc(haystack)}">
-        <span class="tool-icon" aria-hidden="true">{tool['emoji']}</span>
+        <span class="tool-icon" aria-hidden="true">{icon}</span>
         <h3>{esc(tool['title'])}</h3>
         <p>{esc(tool['summary'])}</p>
         <span class="card-foot"><span>{esc(cat)}</span><span>바로 쓰기 →</span></span>
       </a>"""
+
+
+# --------------------------------------------------------------------------- #
+# deadline gauge (시그니처: 72×8 마감 눈금)
+# --------------------------------------------------------------------------- #
+def gauge_html(start, end, now: datetime | None = None) -> str:
+    """시작~마감 사이 오늘 위치를 표시하는 눈금. 시작이 없으면 마감 전 14일을 창으로 쓴다."""
+    now = now or datetime.now(KST)
+    end_dt = parse_dt(end)
+    if not end_dt:
+        return ""
+    start_dt = parse_dt(start)
+    if start_dt and end_dt > start_dt:
+        ratio = (now - start_dt) / (end_dt - start_dt)
+    else:
+        ratio = 1 - (end_dt - now) / timedelta(days=14)
+    pct = max(0.0, min(100.0, ratio * 100))
+    left = days_left(end)
+    soon = " is-soon" if left is not None and 0 <= left <= 3 else ""
+    return (
+        f'<span class="gauge{soon}" style="--p:{pct:.1f}%" aria-hidden="true">'
+        '<span class="gauge-fill"></span></span>'
+    )
+
+
+def dday_label(end, now: datetime | None = None) -> str:
+    now = now or datetime.now(KST)
+    left = days_left(end)
+    if left is None:
+        return ""
+    if left < 0:
+        return "종료"
+    if left == 0:
+        return "오늘 마감"
+    return f"D-{left}"
 
 
 def game_haystack(deal: dict) -> str:
@@ -280,40 +344,57 @@ def game_haystack(deal: dict) -> str:
     return re.sub(r"\s+", " ", " ".join(parts)).strip()
 
 
+def game_art(deal: dict) -> str:
+    """공식 스토어 커버(에픽 keyImages / 스팀 header_image). 없으면 그라데이션 없는 활자 폴백."""
+    flag = "예정" if deal.get("status") == "upcoming" else "무료"
+    flag_html = f'<span class="art-flag{" is-upcoming" if deal.get("status") == "upcoming" else ""}">{flag}</span>'
+    cover = deal.get("cover_url")
+    if cover:
+        return (
+            f'<div class="game-art is-cover">{flag_html}'
+            f'<img src="{esc(cover)}" alt="" width="480" height="270" loading="lazy" decoding="async" '
+            'referrerpolicy="no-referrer"></div>'
+        )
+    return (
+        '<div class="game-art is-fallback">'
+        + flag_html
+        + f'<span class="art-store">{esc(deal.get("store_name", ""))}</span>'
+        + f'<span class="art-mark">{esc(deal.get("title", ""))}</span></div>'
+    )
+
+
 def game_card(deal: dict) -> str:
     store = deal.get("store_name", "")
-    art_class = "is-steam" if deal.get("source") == "steam" else "is-epic"
-    initials = re.sub(r"[^A-Za-z가-힣0-9 ]", "", deal.get("title", "")).strip()[:2].upper() or "DR"
     price = won(deal.get("price_krw"))
-    flag = "예정" if deal.get("status") == "upcoming" else "무료"
     if deal.get("status") == "upcoming":
         when = f"{fmt_dt(deal.get('start_kst'))} 공개"
         countdown = f'<span class="countdown">{esc(when)}</span>'
+        gauge = gauge_html(deal.get("verified_at"), deal.get("start_kst"))
     else:
         countdown = (
             f'<span class="countdown" data-countdown data-end="{esc(deal.get("end_kst"))}">'
             f'{esc(remaining_text(deal.get("end_kst")))}</span>'
         )
+        gauge = gauge_html(deal.get("start_kst"), deal.get("end_kst"))
     price_html = f'<span>정가 <s class="was">{esc(price)}</s></span>' if price else "<span>정가 미정</span>"
     summary = deal.get("summary_ko") or deal.get("official_description") or (
         f"{store}에서 {fmt_dt(deal.get('end_kst'))}까지 무료로 받을 수 있는 게임입니다."
     )
+    badge_cls = "is-steam" if deal.get("source") == "steam" else "is-epic"
+    badges = f'<div class="badges"><span class="badge {badge_cls}">{esc(store)}</span>'
+    if deal.get("kind") == "dlc":
+        badges += '<span class="badge is-dlc">추가 콘텐츠</span>'
+    badges += "</div>"
     return f"""      <article class="game-card" data-search="{esc(game_haystack(deal))}">
-        <div class="game-art {art_class}" aria-hidden="true">
-          <span class="art-flag{' is-upcoming' if deal.get('status') == 'upcoming' else ''}">{flag}</span>
-          <span class="art-mark">{esc(initials)}</span>
-        </div>
+        {game_art(deal)}
         <div class="game-body">
-          <div class="badges">
-            <span class="badge {'is-steam' if deal.get('source') == 'steam' else 'is-epic'}">{esc(store)}</span>
-            <span class="badge {'is-upcoming' if deal.get('status') == 'upcoming' else 'is-free'}">{flag}</span>
-          </div>
+          {badges}
           <h3><a href="/games/{esc(deal['slug'])}.html">{esc(deal['title'])}</a></h3>
           <p class="game-summary">{esc(clip(summary, 110))}</p>
           <div class="game-facts">{price_html}<span>{esc(fmt_dt(deal.get('end_kst')))} 마감</span></div>
           <div class="game-foot">
-            {countdown}
-            <a class="btn btn-primary" href="/games/{esc(deal['slug'])}.html">자세히 →</a>
+            <span class="deadline">{gauge}{countdown}</span>
+            <a class="btn btn-ghost btn-sm" href="/games/{esc(deal['slug'])}.html">자세히</a>
           </div>
         </div>
       </article>"""
@@ -337,14 +418,18 @@ def benefit_row(item: dict) -> str:
     if status == "always":
         when = "상시 이용"
         countdown = '<span class="countdown is-ended">상시</span>'
+        gauge = ""
     elif status == "ended":
         when = f"{fmt_date(item.get('deadline'))} 마감"
         countdown = '<span class="countdown is-ended">종료</span>'
+        gauge = ""
     else:
         when = f"{fmt_date(item.get('deadline'))} 마감"
         left = days_left(item.get("deadline"))
-        countdown = f'<span class="countdown{" is-soon" if left is not None and left <= 3 else ""}">D-{left}</span>'
-    badge_class = "is-free" if status == "active" else "is-upcoming" if status == "always" else "is-ended"
+        soon = left is not None and left <= 3
+        countdown = f'<span class="countdown{" is-soon" if soon else ""}">{dday_label(item.get("deadline"))}</span>'
+        gauge = gauge_html(None, item.get("deadline"))
+    badge_class = "is-soon" if label.startswith("마감 임박") else ""
     return f"""      <article class="benefit-row" data-search="{esc(' '.join([item['title'], item['organizer'], item.get('prize_summary',''), ' '.join(item.get('tags', []))]))}">
         <div>
           <div class="badges">
@@ -361,14 +446,16 @@ def benefit_row(item: dict) -> str:
         </div>
         <div class="benefit-side">
           {countdown}
-          <a class="btn btn-ghost" href="/benefits/{esc(item['slug'])}.html">자세히 →</a>
+          {gauge}
+          <a class="btn btn-ghost btn-sm" href="/benefits/{esc(item['slug'])}.html">자세히</a>
         </div>
       </article>"""
 
 
 def support_card(guide: dict) -> str:
+    icon = icons.icon(SUPPORT_ICON.get(guide["slug"], "file-text"), 18)
     return f"""      <a class="tool-card" href="/support/{guide['slug']}.html" data-search="{esc(' '.join([guide['title'], guide['summary'], ' '.join(guide.get('keywords', []))]))}">
-        <span class="tool-icon" aria-hidden="true">{guide['emoji']}</span>
+        <span class="tool-icon" aria-hidden="true">{icon}</span>
         <h3>{esc(guide['title'])}</h3>
         <p>{esc(guide['summary'])}</p>
         <span class="card-foot"><span>2026년 기준</span><span>가이드 보기 →</span></span>
@@ -406,6 +493,72 @@ HOME_FAQ = [
 ]
 
 
+def hero_radar(deals: list[dict], benefits: list[dict], now: datetime, limit: int = 5) -> str:
+    """홈 히어로 오른쪽 '이번 주 레이더' — 실제 마감만 시간순으로."""
+    rows: list[dict] = []
+    for deal in deals:
+        if deal.get("status") not in ("active", "upcoming"):
+            continue
+        active = deal.get("status") == "active"
+        target = deal.get("end_kst") if active else deal.get("start_kst")
+        at = parse_dt(target)
+        if not at or at <= now:
+            continue
+        rows.append(
+            {
+                "at": at,
+                "title": deal.get("title", ""),
+                "kind": (
+                    f"무료 게임 · {fmt_date(target)} 마감"
+                    if active
+                    else f"무료 게임 · {fmt_date(target)} 공개"
+                ),
+                "url": f"/games/{deal['slug']}.html",
+                "start": deal.get("start_kst") if active else deal.get("verified_at"),
+                "end": target,
+            }
+        )
+    for item in benefits:
+        if item.get("type") != "event" or item.get("status") != "active":
+            continue
+        at = parse_dt(item.get("deadline"))
+        if not at or at <= now:
+            continue
+        rows.append(
+            {
+                "at": at,
+                "title": item.get("title", ""),
+                "kind": f"경품 이벤트 · {fmt_date(item.get('deadline'))} 마감",
+                "url": f"/benefits/{item['slug']}.html",
+                "start": item.get("start"),
+                "end": item.get("deadline"),
+            }
+        )
+    rows.sort(key=lambda row: row["at"])
+    picked = rows[:limit]
+    if not picked:
+        return ""
+    items = []
+    for row in picked:
+        left = (row["at"].date() - now.date()).days
+        soon = " is-soon" if 0 <= left <= 3 else ""
+        items.append(
+            f'<li><a class="radar-row" href="{esc(row["url"])}">'
+            f'<span><span class="radar-title">{esc(clip(row["title"], 34))}</span>'
+            f'<span class="radar-kind">{esc(row["kind"])}</span></span>'
+            f'<span class="radar-dday{soon}">{esc(dday_label(row["end"]))}</span>'
+            f'{gauge_html(row.get("start"), row["end"])}</a></li>'
+        )
+    return (
+        '<aside class="radar" aria-labelledby="radar-title">'
+        '<div class="radar-head"><h2 id="radar-title">이번 주 레이더</h2>'
+        '<span class="radar-meta">KST 기준</span></div>'
+        '<ul class="radar-list">' + "".join(items) + "</ul>"
+        f'<p class="radar-foot">마감 {len(rows)}건 중 임박 순 {len(picked)}건 · 매일 09:00 · 15:00 · 21:00 갱신</p>'
+        "</aside>"
+    )
+
+
 def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: list[dict], generated_at: str) -> None:
     active = [d for d in deals if d.get("status") == "active"]
     upcoming = [d for d in deals if d.get("status") == "upcoming"]
@@ -434,6 +587,7 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
         )
 
     home_ctx = dict(ctx)
+    now = datetime.now(KST)
     home_ctx.update(
         {
             "TITLE": f"데일리 레이더 — 생활 계산기·무료 게임·청년 혜택 한 곳에",
@@ -445,8 +599,10 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
             "OG_TYPE": "website",
             "NAV_HOME": ' class="is-active"',
             "BODY_CLASS": "home",
+            "RADAR_HTML": hero_radar(deals, benefits, now),
             "STAT_GAMES": len(active),
             "STAT_BENEFITS": len(week_events),
+            "STAT_GUIDES": len(content_support.SUPPORT),
             "TOOL_COUNT": len(content_tools.TOOLS),
             "TOOL_CARDS": "\n".join(tool_card(t) for t in content_tools.TOOLS),
             "TOOL_REGISTRY": json.dumps(
@@ -455,7 +611,6 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
                         "slug": tool["slug"],
                         "nav": tool["nav"],
                         "title": tool["title"],
-                        "emoji": tool["emoji"],
                         "category": tool["category"],
                         "url": f"/{tool['category'] == 'calculator' and 'calculators' or 'tools'}/{tool['slug']}.html",
                     }
@@ -624,7 +779,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
     ]
     build_category(
         dist, cfg, ctx, "calculator",
-        "돈 계산, 입력하고 바로 확인하세요",
+        f'금융·생활 계산기 {len(content_tools.of_category("calculator"))}종',
         CATEGORY_INFO["calculator"]["lead"],
         CATEGORY_INFO["calculator"]["eyebrow"],
         CATEGORY_INFO["calculator"]["meta"],
@@ -653,7 +808,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
     ]
     build_category(
         dist, cfg, ctx, "tool",
-        "자소서부터 D-day까지, 바로 쓰는 툴",
+        f'취업·실용 툴 {len(content_tools.of_category("tool"))}종',
         CATEGORY_INFO["tool"]["lead"],
         CATEGORY_INFO["tool"]["eyebrow"],
         CATEGORY_INFO["tool"]["meta"],
@@ -715,7 +870,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
     )
     build_category(
         dist, cfg, ctx, "games",
-        "이번 주 무료 게임, 공식 스토어 기준으로",
+        f"이번 주 무료 게임 {len(games)}건",
         CATEGORY_INFO["games"]["lead"],
         CATEGORY_INFO["games"]["eyebrow"],
         f"마지막 확인 {fmt_full(ctx.get('GENERATED_AT_ISO'))} · 에픽게임즈·스팀 공식 응답",
@@ -757,7 +912,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
     )
     build_category(
         dist, cfg, ctx, "benefits",
-        "마감 전에 챙기는 경품과 생활 혜택",
+        f"공공기관 경품과 생활 혜택 {len(ordered)}건",
         CATEGORY_INFO["benefits"]["lead"],
         CATEGORY_INFO["benefits"]["eyebrow"],
         f"마지막 확인 {fmt_full(ctx.get('GENERATED_AT_ISO'))} · 공식 공고 기준",
@@ -795,7 +950,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
     )
     build_category(
         dist, cfg, ctx, "support",
-        "청년·대학생이 놓치기 쉬운 지원금",
+        f"청년·대학생 지원금 {len(content_support.SUPPORT)}편",
         CATEGORY_INFO["support"]["lead"],
         CATEGORY_INFO["support"]["eyebrow"],
         f"공식 자료 확인 {fmt_full(ctx.get('GENERATED_AT_ISO'))} · 2026년 기준",
@@ -1349,7 +1504,7 @@ def build_support(dist: Path, cfg: dict, ctx: dict) -> None:
         related = [content_support.by_slug(s) for s in guide["related"]]
         related_html = "\n".join(
             f'      <div class="related-item"><a href="/support/{esc(g["slug"])}.html">{esc(g["nav"])}</a>'
-            f'<span>{esc(g["emoji"])} 가이드</span></div>'
+            f'<span>2026년 기준</span></div>'
             for g in related
         )
         aside_facts = (
@@ -1684,6 +1839,8 @@ def build(dist: Path) -> None:
     for item in STATIC.iterdir():
         if item.is_file():
             shutil.copy2(item, assets / item.name)
+        elif item.is_dir():
+            shutil.copytree(item, assets / item.name, dirs_exist_ok=True)
     (dist / ".nojekyll").write_text("", encoding="utf-8")
 
     # sitemap

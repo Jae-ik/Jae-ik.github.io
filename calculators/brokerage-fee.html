@@ -18,13 +18,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jae-ik.github.io/assets/og.png">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#f7f8fa">
 <meta name="author" content="데일리 레이더">
 <meta name="google-site-verification" content="X1gwCTF0TgnDDnQj1u7EXN8dOGTLFvJS7SaFJPbRnx8">
 <meta name="naver-site-verification" content="cdb54186e3429fbbe4b8caa0bb8af61c7d4a88ad">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css?v=20261209025435">
+<link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20261209115818">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "부동산 중개보수(복비) 계산기", "item": "https://jae-ik.github.io/calculators/brokerage-fee.html"}]}, {"@type": "WebApplication", "name": "부동산 중개보수(복비) 계산기", "url": "https://jae-ik.github.io/calculators/brokerage-fee.html", "description": "2026년 공인중개사법 상한요율로 매매·전세·월세 중개보수를 계산합니다. 월세 환산보증금(×100, 5천만 원 미만 ×70), 구간별 한도액, 부가세 10%까지 확인하세요.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "데일리 레이더", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "5억 원 아파트를 매매하면 복비 상한은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2억 원 이상 9억 원 미만 구간의 상한요율 0.4%가 적용되어 200만 원입니다. 여기에 부가세 10%를 더하면 220만 원이 되며, 매도인과 매수인이 각각 이 금액까지 부담할 수 있습니다."}}, {"@type": "Question", "name": "보증금 1,000만 원, 월세 50만 원이면 중개보수는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금 + (월세 × 100) = 6,000만 원으로 5천만 원 이상입니다. 5천만~1억 원 구간 0.4%를 적용하면 24만 원이고, 한도액 30만 원보다 작아 24만 원이 상한입니다."}}, {"@type": "Question", "name": "환산보증금 5천만 원 미만 특례는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금 + (월세 × 100)이 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만 원, 월세 30만 원이면 1차 계산은 3,500만 원으로 5천만 원 미만이라, 500만 원 + 2,100만 원 = 2,600만 원에 0.5%를 적용해 13만 원이 상한입니다."}}, {"@type": "Question", "name": "부가세는 꼭 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "개인 공인중개사가 일반과세자라면 중개보수에 부가세 10%를 별도로 청구할 수 있습니다. 면세 사업자이거나 보수에 부가세를 포함해 합의했다면 따로 내지 않습니다. 영수증과 세금계산서로 확인하세요."}}, {"@type": "Question", "name": "전세 계약도 복비 상한이 정해져 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "있습니다. 임대차 요율표를 적용합니다. 전세 3억 원이면 1억~6억 원 구간 0.3%로 90만 원이 상한이고, 여기에 부가세 10%가 붙을 수 있습니다."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 데일리 레이더 -->
@@ -41,8 +42,8 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="데일리 레이더 홈">
-      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
-      <span>데일리 레이더<small>Daily Radar</small></span>
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="26" height="26">
+      <span>데일리 레이더</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="/calculators/" class="is-active">계산기</a>
@@ -52,7 +53,9 @@
       <a href="/support/">지원금</a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
-      <span class="theme-icon" aria-hidden="true">◐</span>
+      <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+      <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+      <span class="theme-icon" aria-hidden="true" hidden></span>
     </button>
   </div>
 </header>
@@ -62,14 +65,13 @@
     <a href="/">홈</a><span class="sep">/</span><a href="/calculators/">금융·생활 계산기</a><span class="sep">/</span><span aria-current="page">부동산 중개보수(복비) 계산기</span>
   </nav>
   <header class="page-head page-head-tool">
-    <span class="eyebrow">🏠 금융·생활 계산기</span>
     <h1>부동산 중개보수(복비) 계산기</h1>
     <p class="page-lead">거래 금액을 넣으면 2026년 법정 상한요율과 한도액으로 중개보수 상한을 계산합니다. 월세는 환산보증금 특례까지 반영합니다.</p>
     <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
-    <a href="#tool">🏠 계산기 열기</a>
+    <a href="#tool">계산기 열기</a>
     <a href="#formula">공식과 기준</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
@@ -175,19 +177,19 @@
         <p>이 계산기를 쓴 다음에 많이 찾는 도구와, 조건과 신청 방법을 정리한 공식 기준 가이드입니다.</p>
         <div class="card-grid card-grid-2">
       <a class="tool-card" href="/calculators/rent-conversion.html" data-category="calculator" data-search="전월세 전환율·월세 환산 계산기 보증금을 월세로, 월세를 보증금으로 바꿀 때 법정 전환율로 환산합니다. 금융·생활 계산기 전월세 전환율 월세 환산 보증금 월세 법정 전환율 환산보증금">
-        <span class="tool-icon" aria-hidden="true">🏠</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg></span>
         <h3>전월세 전환율·월세 환산 계산기</h3>
         <p>보증금을 월세로, 월세를 보증금으로 바꿀 때 법정 전환율로 환산합니다.</p>
         <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
       </a>
       <a class="tool-card" href="/calculators/acquisition-tax.html" data-category="calculator" data-search="부동산 취득세 계산기 1주택·다주택 세율, 생애최초 감면, 지방교육세·농어촌특별세까지 합산해 계산합니다. 금융·생활 계산기 취득세 계산기 주택 취득세 생애최초 취득세 감면 다주택 취득세 지방교육세 농어촌특별세">
-        <span class="tool-icon" aria-hidden="true">🏠</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /></svg></span>
         <h3>부동산 취득세 계산기</h3>
         <p>1주택·다주택 세율, 생애최초 감면, 지방교육세·농어촌특별세까지 합산해 계산합니다.</p>
         <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
       </a>
       <a class="tool-card" href="/calculators/loan.html" data-category="calculator" data-search="대출 이자 상환 계산기 원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다. 금융·생활 계산기 대출 이자 계산기 원리금균등 원금균등 만기일시 대출 상환 계산">
-        <span class="tool-icon" aria-hidden="true">📉</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /> <polyline points="16 17 22 17 22 11" /></svg></span>
         <h3>대출 이자 상환 계산기</h3>
         <p>원리금균등·원금균등·만기일시 상환의 월 납입액과 총 이자를 비교합니다.</p>
         <span class="card-foot"><span>금융·생활 계산기</span><span>바로 쓰기 →</span></span>
@@ -224,31 +226,32 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>자취·데스크 셋업, 이 기준으로 골랐습니다 <span>쿠팡 파트너스 제휴</span></h2>
+        <h2>자취·데스크 셋업 4종</h2>
         <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
       </div>
+      <span class="section-note">쿠팡 파트너스 제휴</span>
     </div>
     <div class="card-grid">
       <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">🖱️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
         <h3>로지텍 무선마우스 M170, 블랙</h3>
         <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
         <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">🖥️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
         <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
         <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
         <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">⌨️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
         <h3>로지텍 무선 일반형 키보드 K270</h3>
         <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
         <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">💡</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
         <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
         <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
         <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
@@ -263,8 +266,8 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
-          <span>데일리 레이더<small>Daily Radar</small></span>
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="26" height="26">
+          <span>데일리 레이더</span>
         </a>
         <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
         <p class="disclaimer">이 사이트는 각 기관·기업의 공식 사이트가 아닌 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
@@ -302,14 +305,14 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
-      <span>마지막 데이터 확인: 2026년 12월 9일 02:53 (KST)</span>
+      <span>마지막 데이터 확인: 2026년 12월 9일 11:57 (KST)</span>
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20261209025435" defer></script>
-<script src="/assets/tools.js?v=20261209025435" defer></script>
+<script src="/assets/app.js?v=20261209115818" defer></script>
+<script src="/assets/tools.js?v=20261209115818" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
-  <span aria-hidden="true">↑</span>
+  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>
 </body>
 </html>

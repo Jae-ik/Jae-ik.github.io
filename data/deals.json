@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T02:53:58+09:00",
+  "generated_at": "2026-12-09T11:57:31+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-09T02:53:58+09:00",
+      "checked_at": "2026-12-09T11:57:31+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,7 +14,7 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-09T02:53:58+09:00",
+      "checked_at": "2026-12-09T11:57:31+09:00",
       "count": 1,
       "stale": false
     }
@@ -34,6 +34,7 @@
       "end_kst": "2026-12-11T01:00:00+09:00",
       "price_krw": 18400,
       "price_text": "₩18,400",
+      "cover_url": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
       "official_url": "https://store.epicgames.com/ko/p/strange-antiquities-e37660",
       "official_label": "에픽게임즈 스토어",
       "official_description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
@@ -43,7 +44,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-09T02:53:58+09:00",
+      "verified_at": "2026-12-09T11:57:31+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "summary_ko": "영국 시골 마을 언더미어를 배경으로 고서와 오컬트 유물을 조사하는 추리 어드벤처입니다. 에픽게임즈 스토어에서 12월 11일 오전 1시(KST)까지 무료로 받을 수 있습니다.",
       "tags_ko": [
@@ -66,6 +67,7 @@
       "end_kst": "2026-12-17T01:00:00+09:00",
       "price_krw": 3300,
       "price_text": "₩3,300",
+      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3896600/c642f064adfd68ef6fdd21b176738aed9329a4df/header.jpg?t=1796288552",
       "official_url": "https://store.steampowered.com/app/3896600/",
       "official_label": "스팀 스토어",
       "official_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
@@ -102,7 +104,7 @@
       ],
       "release_date": "2026년 12월 3일",
       "short_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
-      "verified_at": "2026-12-09T02:53:58+09:00",
+      "verified_at": "2026-12-09T11:57:31+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "summary_ko": "《Edge of Eternity》의 주인공들을 추억의 모습으로 바꾸는 의상 팩입니다. 이용하려면 본편이 필요할 수 있으니 공식 페이지를 확인하세요.",
       "tags_ko": [
@@ -125,6 +127,7 @@
       "end_kst": "2026-12-18T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
+      "cover_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
       "official_description": "Mystery Game 1 - Holiday Sale 2026",
@@ -134,7 +137,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-09T02:53:58+09:00",
+      "verified_at": "2026-12-09T11:57:31+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "summary_ko": "에픽게임즈가 2026 홀리데이 세일 기간에 공개하는 미스터리 무료 게임입니다. 12월 11일 오전 1시(KST)에 정체가 공개되며, 12월 18일 오전 1시까지 받을 수 있습니다.",
       "tags_ko": [

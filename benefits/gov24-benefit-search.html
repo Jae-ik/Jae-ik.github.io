@@ -18,13 +18,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jae-ik.github.io/assets/og.png">
-<meta name="theme-color" content="#0d9488">
+<meta name="theme-color" content="#f7f8fa">
 <meta name="author" content="데일리 레이더">
 <meta name="google-site-verification" content="X1gwCTF0TgnDDnQj1u7EXN8dOGTLFvJS7SaFJPbRnx8">
 <meta name="naver-site-verification" content="cdb54186e3429fbbe4b8caa0bb8af61c7d4a88ad">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/style.css?v=20261209025435">
+<link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20261209115818">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "혜택", "item": "https://jae-ik.github.io/benefits/"}, {"@type": "ListItem", "position": 3, "name": "보조금24 — 내가 받을 수 있는 정부 혜택 조회", "item": "https://jae-ik.github.io/benefits/gov24-benefit-search.html"}]}, {"@type": "WebPage", "name": "보조금24 — 내가 받을 수 있는 정부 혜택 조회", "url": "https://jae-ik.github.io/benefits/gov24-benefit-search.html", "description": "내 나이·가구·소득 조건으로 받을 수 있는 정부 지원금과 서비스를 한 번에 조회하는 정부24 메뉴입니다.", "inLanguage": "ko"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이용에 비용이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 공식 기관의 무료 조회·신청 서비스입니다. 수수료를 요구하는 업체는 공식 창구가 아닐 수 있으니 주의하세요."}}, {"@type": "Question", "name": "어떤 정보를 준비해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "본인 인증 수단과 조회할 서비스에 따라 필요한 정보가 다릅니다. 공식 페이지의 안내를 따르고, 주민등록번호 전체나 계좌 비밀번호는 요구하지 않는 경우가 대부분입니다."}}, {"@type": "Question", "name": "모바일에서도 이용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분의 공식 서비스는 모바일 앱이나 모바일 웹을 제공합니다. 앱스토어에서 공식 앱인지 확인한 뒤 설치하세요."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 데일리 레이더 -->
@@ -41,8 +42,8 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="데일리 레이더 홈">
-      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="32" height="32">
-      <span>데일리 레이더<small>Daily Radar</small></span>
+      <img class="brand-mark" src="/assets/favicon.svg" alt="" width="26" height="26">
+      <span>데일리 레이더</span>
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="/calculators/">계산기</a>
@@ -52,7 +53,9 @@
       <a href="/support/">지원금</a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="다크 모드 전환" title="다크 모드 전환">
-      <span class="theme-icon" aria-hidden="true">◐</span>
+      <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+      <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+      <span class="theme-icon" aria-hidden="true" hidden></span>
     </button>
   </div>
 </header>
@@ -147,31 +150,32 @@
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>자취·데스크 셋업, 이 기준으로 골랐습니다 <span>쿠팡 파트너스 제휴</span></h2>
+        <h2>자취·데스크 셋업 4종</h2>
         <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
       </div>
+      <span class="section-note">쿠팡 파트너스 제휴</span>
     </div>
     <div class="card-grid">
       <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">🖱️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
         <h3>로지텍 무선마우스 M170, 블랙</h3>
         <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
         <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">🖥️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
         <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
         <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
         <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">⌨️</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
         <h3>로지텍 무선 일반형 키보드 K270</h3>
         <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
         <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
       </a>
       <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true">💡</span>
+        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
         <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
         <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
         <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
@@ -186,8 +190,8 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/">
-          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
-          <span>데일리 레이더<small>Daily Radar</small></span>
+          <img class="brand-mark" src="/assets/favicon.svg" alt="" width="26" height="26">
+          <span>데일리 레이더</span>
         </a>
         <p>생활 계산기와 실용 툴, 무료 게임, 공공 혜택과 청년 지원금을 매일 확인해 한 곳에 정리합니다. 모든 정보에는 확인 시점과 공식 출처를 함께 표시합니다.</p>
         <p class="disclaimer">이 사이트는 각 기관·기업의 공식 사이트가 아닌 정보 제공 사이트입니다. 지원금·경품·게임 배포의 최종 조건은 공식 공고와 스토어 안내를 우선하세요. 계산 결과는 참고용이며 법적·금융적 판단의 근거가 되지 않습니다.</p>
@@ -225,14 +229,14 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 데일리 레이더. 매일 확인하는 생활 레이더.</span>
-      <span>마지막 데이터 확인: 2026년 12월 9일 02:53 (KST)</span>
+      <span>마지막 데이터 확인: 2026년 12월 9일 11:57 (KST)</span>
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20261209025435" defer></script>
-<script src="/assets/tools.js?v=20261209025435" defer></script>
+<script src="/assets/app.js?v=20261209115818" defer></script>
+<script src="/assets/tools.js?v=20261209115818" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
-  <span aria-hidden="true">↑</span>
+  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>
 </body>
 </html>

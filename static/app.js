@@ -14,11 +14,9 @@
       toggle.setAttribute("aria-label", dark ? "라이트 모드 전환" : "다크 모드 전환");
       toggle.setAttribute("title", dark ? "라이트 모드 전환" : "다크 모드 전환");
       toggle.setAttribute("aria-pressed", dark ? "true" : "false");
-      var icon = toggle.querySelector(".theme-icon");
-      if (icon) icon.textContent = dark ? "☀" : "◐";
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1020" : "#0d9488");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121417" : "#f7f8fa");
   }
 
   var saved = null;
@@ -193,9 +191,8 @@
       link.setAttribute("aria-label", entry.title + " 다시 열기");
 
       var emoji = document.createElement("span");
-      emoji.className = "recent-emoji";
+      emoji.className = "recent-dot";
       emoji.setAttribute("aria-hidden", "true");
-      emoji.textContent = entry.emoji;
 
       var name = document.createElement("span");
       name.className = "recent-name";
