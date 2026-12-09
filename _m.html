@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<div class="phone"><iframe id="frame" src="/" title="모바일 미리보기"></iframe></div>
+<div class="phone"><iframe id="frame" src="/" title="모바일 미리보기" scrolling="no"></iframe></div>
 <script>
   var target = new URLSearchParams(location.search).get("u");
   if (target) document.getElementById("frame").src = target;
