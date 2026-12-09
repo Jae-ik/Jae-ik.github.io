@@ -161,6 +161,17 @@ strong {
   padding: 0 24px;
 }
 
+/* 그리드·플렉스 안에서 내용이 칸을 밀어내지 않게 */
+.hero-copy,
+.radar,
+.game-card,
+.tool-card,
+.benefit-row,
+.detail-layout > *,
+.content-columns > * {
+  min-width: 0;
+}
+
 .icon {
   flex: none;
   color: var(--muted);
@@ -869,6 +880,48 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* 이미지 로드 실패 시 JS가 .is-missing을 붙여 활자 폴백을 보여 준다 */
+.game-art .art-fallback {
+  display: none;
+}
+
+.game-art.is-missing .art-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px;
+  background: var(--raised);
+}
+
+.game-art.is-missing img {
+  display: none;
+}
+
+.game-art.is-missing .art-store,
+.game-art.is-missing .art-mark {
+  display: block;
+}
+
+.game-art.is-missing .art-store {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.game-art.is-missing .art-mark {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .game-art .art-mark,
@@ -2507,19 +2560,29 @@ html[data-theme="dark"] .btn-primary:hover {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 104px;
+  }
+
   body {
     font-size: 15.5px;
   }
 
   .wrap {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
+  /* 헤더: 브랜드·테마 토글 한 줄(40px) + 메뉴 한 줄, 탭 영역 40px */
   .header-inner {
-    min-height: 56px;
-    gap: 8px;
+    min-height: 0;
+    gap: 0 8px;
     flex-wrap: wrap;
-    padding: 8px 0;
+    padding: 6px 0 0;
+  }
+
+  .brand {
+    min-height: 40px;
+    font-size: 16px;
   }
 
   .site-nav {
@@ -2529,28 +2592,77 @@ html[data-theme="dark"] .btn-primary:hover {
     gap: 0 2px;
     flex-wrap: wrap;
     overflow: visible;
+    padding: 2px 0 6px;
   }
 
   .site-nav a {
-    height: 32px;
-    padding: 0 8px;
+    height: 40px;
+    padding: 0 9px;
     font-size: 13.5px;
   }
 
   .theme-toggle {
+    width: 40px;
+    height: 40px;
     margin-left: auto;
   }
 
-  .hero h1 {
-    font-size: 28px;
+  .hero {
+    padding: 26px 0 30px;
+  }
+
+  .hero h1,
+  .hero-copy h1 {
+    margin: 10px 0 12px;
+    font-size: 26px;
+    line-height: 1.28;
   }
 
   .hero-lead {
-    font-size: 15px;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .search-field input {
+    height: 48px;
+    padding: 0 42px;
+    font-size: 16px; /* iOS Safari 입력 시 화면 확대 방지 */
+  }
+
+  .quick-links {
+    gap: 0 12px;
+    margin-top: 12px;
+  }
+
+  .quick-chip {
+    min-height: 38px;
+    padding: 9px 0;
+    font-size: 13px;
+  }
+
+  .radar {
+    padding: 16px;
+  }
+
+  .radar-row {
+    gap: 3px 10px;
+    padding: 10px 0;
+  }
+
+  .hero-strip .stat-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat {
+    padding: 14px 14px;
   }
 
   .section {
-    padding-top: 56px;
+    padding-top: 44px;
   }
 
   .section-head {
@@ -2560,35 +2672,92 @@ html[data-theme="dark"] .btn-primary:hover {
     margin-bottom: 20px;
   }
 
+  .section-head p {
+    font-size: 13.5px;
+  }
+
+  .section-note,
+  .section-head .section-note {
+    margin: 0;
+    white-space: normal;
+  }
+
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
   .card-grid,
   .game-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .tool-card {
-    padding: 20px;
+    padding: 18px;
   }
 
   .game-body {
-    padding: 16px 20px 20px;
+    padding: 16px 18px 18px;
+  }
+
+  .game-foot .btn-sm {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .chips {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    height: 40px;
+    padding: 0 13px;
+    font-size: 13.5px;
   }
 
   .benefit-row {
     grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 18px;
   }
 
   .benefit-row .benefit-side {
     justify-items: start;
     min-width: 0;
+    width: 100%;
   }
 
   .panel,
   .tool-box {
-    padding: 20px;
+    padding: 18px;
   }
 
   .tool-fields {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* iOS Safari는 16px 미만 입력칸을 탭하면 화면을 확대한다 */
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 48px;
+    padding: 11px 12px;
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 150px;
+  }
+
+  .preset {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 13px;
   }
 
   .tool-actions {
@@ -2596,14 +2765,61 @@ html[data-theme="dark"] .btn-primary:hover {
   }
 
   .tool-actions .tool-run,
-  .tool-actions .btn-ghost {
+  .tool-actions .btn-ghost,
+  .tool-actions .btn {
     width: 100%;
     flex: 1 1 auto;
+  }
+
+  .result-hero {
+    padding: 18px;
+  }
+
+  .result-hero dd {
+    font-size: 30px;
+  }
+
+  .result-stat {
+    padding: 12px;
+  }
+
+  .result-grid,
+  .char-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table,
+  .result-table {
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td,
+  .result-table th,
+  .result-table td {
+    padding: 8px 10px;
+  }
+
+  .split-legend {
+    gap: 4px 12px;
+    font-size: 12px;
+  }
+
+  .breadcrumb a {
+    padding: 6px 0;
   }
 
   .to-top {
     right: 14px;
     bottom: 14px;
+    width: 44px;
+    height: 44px;
   }
 
   .detail-layout {
@@ -2612,11 +2828,32 @@ html[data-theme="dark"] .btn-primary:hover {
 
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 8px;
   }
 
   .site-footer {
-    margin-top: 64px;
+    margin-top: 56px;
+    padding: 36px 0 28px;
+  }
+
+  .footer-col h2 {
+    margin: 16px 0 4px;
+  }
+
+  .footer-col ul {
+    gap: 0;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
   }
 
   .archive-table thead {
@@ -2660,7 +2897,15 @@ html[data-theme="dark"] .btn-primary:hover {
   }
 
   .result-hero {
-    padding: 20px;
+    padding: 16px;
+  }
+
+  .result-hero dd {
+    font-size: 28px;
+  }
+
+  .hero-copy h1 {
+    font-size: 24px;
   }
 }
 

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-09T11:57:31+09:00",
+  "generated_at": "2026-12-09T15:53:45+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-09T11:57:31+09:00",
+      "checked_at": "2026-12-09T15:53:45+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,7 +14,7 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-09T11:57:31+09:00",
+      "checked_at": "2026-12-09T15:53:45+09:00",
       "count": 1,
       "stale": false
     }
@@ -44,14 +44,15 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-09T11:57:31+09:00",
+      "verified_at": "2026-12-09T15:53:45+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "summary_ko": "영국 시골 마을 언더미어를 배경으로 고서와 오컬트 유물을 조사하는 추리 어드벤처입니다. 에픽게임즈 스토어에서 12월 11일 오전 1시(KST)까지 무료로 받을 수 있습니다.",
       "tags_ko": [
         "추리",
         "어드벤처",
         "에픽게임즈"
-      ]
+      ],
+      "cover_local": "/assets/covers/epic-strange-antiquities-e37660-7d0fd4da.jpg"
     },
     {
       "id": "steam:3896600:20261217",
@@ -104,14 +105,15 @@
       ],
       "release_date": "2026년 12월 3일",
       "short_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
-      "verified_at": "2026-12-09T11:57:31+09:00",
+      "verified_at": "2026-12-09T15:53:45+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "summary_ko": "《Edge of Eternity》의 주인공들을 추억의 모습으로 바꾸는 의상 팩입니다. 이용하려면 본편이 필요할 수 있으니 공식 페이지를 확인하세요.",
       "tags_ko": [
         "DLC",
         "의상",
         "스팀"
-      ]
+      ],
+      "cover_local": "/assets/covers/steam-edge-of-memories-legacy-costume-pack-b1cfc004.jpg"
     },
     {
       "id": "epic:holidaysale-mysterygame1-2026:20261211",
@@ -137,14 +139,15 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-09T11:57:31+09:00",
+      "verified_at": "2026-12-09T15:53:45+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "summary_ko": "에픽게임즈가 2026 홀리데이 세일 기간에 공개하는 미스터리 무료 게임입니다. 12월 11일 오전 1시(KST)에 정체가 공개되며, 12월 18일 오전 1시까지 받을 수 있습니다.",
       "tags_ko": [
         "미스터리",
         "에픽게임즈",
         "홀리데이 세일"
-      ]
+      ],
+      "cover_local": "/assets/covers/epic-epic-holiday-mystery-1-2026-48d200e1.jpg"
     }
   ]
 }

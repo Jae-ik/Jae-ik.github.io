@@ -9,14 +9,19 @@
 - 가격·기간은 공식 응답(원화/KST 변환)만 사용한다.
 - 기간이 확인되지 않은 항목은 제외하고 로그에 남긴다.
 - 수집에 실패한 소스는 마지막 정상 데이터를 유지하고 stale 로 표시한다.
+- 커버 이미지는 static/covers/에 내려받아 640×360으로 줄여 둔다(외부 CDN 핫링크 의존 제거).
 """
 from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
+import io
 import json
 import re
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -25,6 +30,10 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 DATA = BASE / "data"
+COVER_DIR = BASE / "static" / "covers"
+COVER_TARGET = (640, 360)
+COVER_MIN_BYTES = 5_000
+COVER_MAX_ORIGINAL = 700_000  # Pillow 없이 원본을 그대로 쓸 때 허용하는 최대 크기
 
 KST = timezone(timedelta(hours=9))
 
@@ -135,6 +144,154 @@ def load_json(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return default
+
+
+# --------------------------------------------------------------------------- #
+# cover images (외부 CDN 핫링크 대신 로컬 사본 사용)
+# --------------------------------------------------------------------------- #
+def sniff_image_ext(raw: bytes) -> str | None:
+    if raw[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png"
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        return "webp"
+    if raw[:6] in (b"GIF87a", b"GIF89a"):
+        return "gif"
+    return None
+
+
+def crop_16_9(image):
+    """가운데를 기준으로 16:9로 자른다. CSS object-fit:cover와 같은 결과."""
+    width, height = image.size
+    target = 16 / 9
+    if width / height > target:
+        new_width = max(1, int(height * target))
+        left = (width - new_width) // 2
+        return image.crop((left, 0, left + new_width, height))
+    new_height = max(1, int(width / target))
+    top = (height - new_height) // 2
+    return image.crop((0, top, width, top + new_height))
+
+
+def cover_name(deal: dict) -> str:
+    url = deal.get("cover_url") or ""
+    stem = f"{deal.get('source', 'game')}-{deal.get('slug') or deal.get('key') or 'cover'}"
+    stem = re.sub(r"[^a-z0-9-]+", "-", stem.lower()).strip("-")[:56] or "game-cover"
+    digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
+    return f"{stem}-{digest}.jpg"
+
+
+def load_pillow():
+    """커버 축소용 Pillow를 확보한다.
+
+    없으면 임시 폴더에 설치해 본다(CI에서 워크플로를 고치지 않아도 되게).
+    설치도 안 되면 None을 돌려주고 호출부가 원본·외부 URL로 물러난다.
+    """
+    try:
+        from PIL import Image  # type: ignore
+
+        return Image
+    except ImportError:
+        pass
+    target = Path(tempfile.gettempdir()) / "daily-radar-pil"
+    if target.exists():
+        sys.path.insert(0, str(target))
+        try:
+            from PIL import Image  # type: ignore
+
+            return Image
+        except ImportError:
+            sys.path.remove(str(target))
+    print("[cover] Pillow 없음 — 축소용으로 설치를 시도합니다")
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--quiet",
+                "--disable-pip-version-check",
+                "--target",
+                str(target),
+                "pillow",
+            ],
+            check=True,
+            timeout=240,
+            stdout=subprocess.DEVNULL,
+        )
+        sys.path.insert(0, str(target))
+        from PIL import Image  # type: ignore
+
+        return Image
+    except Exception as exc:  # noqa: BLE001 - 축소 불가해도 수집은 계속한다
+        print(f"[warn] Pillow 확보 실패, 원본/외부 URL로 대체: {exc}")
+        return None
+
+
+def cache_cover(deal: dict) -> str | None:
+    """커버를 내려받아 static/covers/에 저장하고 웹 경로를 돌려준다.
+
+    이미 같은 URL의 사본이 있으면 다시 받지 않는다. 실패하면 None을 돌려
+    빌더가 활자 폴백을 쓰게 한다(깨진 이미지 아이콘이 나오지 않는다).
+    """
+    url = (deal.get("cover_url") or "").strip()
+    if not url.startswith("http"):
+        return None
+    name = cover_name(deal)
+    path = COVER_DIR / name
+    if path.exists() and path.stat().st_size > COVER_MIN_BYTES:
+        return f"/assets/covers/{name}"
+
+    status, raw = http_get(url, ua=BROWSER_UA, retries=1)
+    if status != 200 or len(raw) < COVER_MIN_BYTES:
+        print(f"[warn] 커버 내려받기 실패({status}): {url}")
+        return None
+    source_ext = sniff_image_ext(raw)
+    if not source_ext:
+        print(f"[warn] 커버 형식 확인 불가: {url}")
+        return None
+
+    data: bytes | None = None
+    out_ext = "jpg"
+    Image = load_pillow()
+    if Image is not None:
+        try:
+            with Image.open(io.BytesIO(raw)) as image:
+                image = crop_16_9(image.convert("RGB"))
+                image = image.resize(COVER_TARGET, Image.LANCZOS)
+                buffer = io.BytesIO()
+                image.save(buffer, "JPEG", quality=82, optimize=True, progressive=True)
+                data = buffer.getvalue()
+        except Exception as exc:  # noqa: BLE001 - 변환 실패는 폴백으로 처리
+            print(f"[warn] 커버 변환 실패({exc}): {url}")
+            data = None
+    if data is None:
+        # Pillow가 없으면 원본을 그대로 쓸 수 있는 경우에만 보관한다.
+        if source_ext != "jpg" or len(raw) > COVER_MAX_ORIGINAL:
+            print(f"[warn] 커버 축소 불가 — 외부 URL 유지: {url}")
+            return None
+        data = raw
+
+    COVER_DIR.mkdir(parents=True, exist_ok=True)
+    path = COVER_DIR / (name if out_ext == "jpg" else name.rsplit(".", 1)[0] + "." + out_ext)
+    path.write_bytes(data)
+    print(f"[cover] {path.name} ({len(data) // 1024}KB)")
+    return f"/assets/covers/{path.name}"
+
+
+def prune_covers(used: set[str]) -> None:
+    """지금 게시 중인 게임이 쓰지 않는 커버 파일을 지운다(저장소 비대화 방지)."""
+    if not COVER_DIR.exists():
+        return
+    removed = 0
+    for file in COVER_DIR.glob("*"):
+        if file.is_file() and file.name not in used:
+            file.unlink()
+            removed += 1
+    if removed:
+        print(f"[cover] 사용하지 않는 커버 {removed}개 정리")
 
 
 # --------------------------------------------------------------------------- #
@@ -446,6 +603,7 @@ def update_history(previous: list[dict], history: list[dict], now: datetime) -> 
         entry = dict(deal)
         entry["status"] = "expired"
         entry["archived_at"] = iso(now)
+        entry.pop("cover_local", None)  # 지난 기록에는 커버를 보관하지 않는다
         history.append(entry)
         known.add(deal["id"])
         print(f"[archive] 종료 기록 추가: {deal['title']} ({iso(end)})")
@@ -517,6 +675,21 @@ def main() -> int:
 
     deals = sort_deals(dedupe(deals))
     apply_overrides(deals, overrides)
+
+    # 커버 사본 — 외부 CDN이 느리거나 막혀도 카드 이미지가 깨지지 않게 로컬 사본을 쓴다.
+    used_covers: set[str] = set()
+    for deal in deals:
+        if not deal.get("cover_url"):
+            deal.pop("cover_local", None)
+            continue
+        local = cache_cover(deal)
+        if local:
+            deal["cover_local"] = local
+            used_covers.add(local.rsplit("/", 1)[-1])
+        else:
+            deal.pop("cover_local", None)
+    prune_covers(used_covers)
+
     history = update_history(previous, history, now)
 
     # 같은 슬러그 충돌 방지

@@ -345,15 +345,21 @@ def game_haystack(deal: dict) -> str:
 
 
 def game_art(deal: dict) -> str:
-    """공식 스토어 커버(에픽 keyImages / 스팀 header_image). 없으면 그라데이션 없는 활자 폴백."""
+    """커버(로컬 사본 우선, 없으면 공식 스토어 URL). 없거나 실패하면 활자 폴백."""
     flag = "예정" if deal.get("status") == "upcoming" else "무료"
     flag_html = f'<span class="art-flag{" is-upcoming" if deal.get("status") == "upcoming" else ""}">{flag}</span>'
-    cover = deal.get("cover_url")
+    cover = deal.get("cover_local") or deal.get("cover_url")
     if cover:
+        # 이미지가 실패해도 app.js가 is-missing으로 바꿔 활자 폴백을 보여 준다.
+        fallback = (
+            '<div class="art-fallback" aria-hidden="true">'
+            f'<span class="art-store">{esc(deal.get("store_name", ""))}</span>'
+            f'<span class="art-mark">{esc(deal.get("title", ""))}</span></div>'
+        )
         return (
-            f'<div class="game-art is-cover">{flag_html}'
-            f'<img src="{esc(cover)}" alt="" width="480" height="270" loading="lazy" decoding="async" '
-            'referrerpolicy="no-referrer"></div>'
+            f'<div class="game-art is-cover">{flag_html}{fallback}'
+            f'<img src="{esc(cover)}" alt="{esc(deal.get("title", ""))} 커버 이미지" width="640" height="360" '
+            'loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>'
         )
     return (
         '<div class="game-art is-fallback">'

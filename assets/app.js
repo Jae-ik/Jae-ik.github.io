@@ -212,6 +212,19 @@
     recentSection.hidden = recentBox.children.length === 0;
   }
 
+  /* ------------------------------------------------------------ game cover fallback */
+  var covers = document.querySelectorAll(".game-art.is-cover img");
+  Array.prototype.forEach.call(covers, function (img) {
+    var fail = function () {
+      var art = img.parentNode;
+      if (!art || !art.classList) return;
+      art.classList.remove("is-cover");
+      art.classList.add("is-missing");
+    };
+    img.addEventListener("error", fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  });
+
   /* ------------------------------------------------------------ 맨 위로 */
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {

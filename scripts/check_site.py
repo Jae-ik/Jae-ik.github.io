@@ -35,6 +35,7 @@ class PageParser(HTMLParser):
         self.title = ""
         self.metas: dict[str, str] = {}
         self.links: list[str] = []
+        self.images: list[str] = []
         self.headings: list[tuple[str, str]] = []
         self._heading_tag = ""
         self._heading_text = ""
@@ -69,6 +70,10 @@ class PageParser(HTMLParser):
             href = attrs.get("href")
             if href:
                 self.links.append(href)
+        elif tag == "img":
+            src = attrs.get("src")
+            if src:
+                self.images.append(src)
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -232,6 +237,14 @@ def main() -> int:
                 continue
             if not target.exists():
                 errors.append(f"{rel}: 깨진 내부 링크 {href}")
+
+        # 로컬 이미지(커버 사본 등)가 실제로 있는지
+        for src in parsed.images:
+            if src.startswith(("//", "data:")):
+                continue
+            target = resolve_internal(dist, src)
+            if target is not None and not target.exists():
+                errors.append(f"{rel}: 이미지 파일 없음 {src}")
 
         # sitemap 포함 여부
         if rel != "404.html" and rel != "index.html" and not rel.endswith("/index.html"):
