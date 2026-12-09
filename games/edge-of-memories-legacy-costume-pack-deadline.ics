@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YoginDay//Free Games//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:요긴데이 무료 게임 마감
+BEGIN:VEVENT
+UID:b19c8aea437d8c8bd59731d04c0f00ae@yoginday
+DTSTAMP:20261209T102915Z
+DTSTART:20261216T160000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Edge of Memories - Legacy Costume Pack 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/edge-of-memories-legacy-
+ costume-pack.html?utm_source=game_calendar&utm_medium=calendar&utm_campaig
+ n=free_game_deadline
+URL:https://jae-ik.github.io/games/edge-of-memories-legacy-costume-pack.htm
+ l?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game_dead
+ line
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

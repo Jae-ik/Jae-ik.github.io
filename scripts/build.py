@@ -11,6 +11,7 @@ templates/ + static/ 로 dist/를 만든다. 표준 라이브러리만 사용한
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -697,6 +698,7 @@ def build_category(
     related: list[str],
     description: str,
     extra: str = "",
+    featured: str = "",
 ) -> None:
     info = CATEGORY_INFO[key]
     base = cfg["base_url"].rstrip("/")
@@ -725,6 +727,7 @@ def build_category(
             "PAGE_META": page_meta,
             "CARDS_CLASS": cards_class,
             "CATEGORY_CARDS": cards,
+            "CATEGORY_FEATURED": featured,
             "CATEGORY_INTRO": "\n".join(f"<p>{esc(p)}</p>" for p in intro) + extra,
             "ASIDE_HTML": aside,
             "CATEGORY_FAQ": faq_html(faq),
@@ -867,6 +870,16 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         ("왜 스팀 무료 주말은 보이지 않나요?", "스팀 무료 주말은 100% 할인과 별개로 운영되어 공식 검색에 같은 방식으로 잡히지 않습니다. 확인 가능한 100% 할인 항목만 게시합니다."),
         ("정보가 실제 스토어와 다르면 어떻게 하나요?", "상세 페이지의 공식 링크와 확인 시각을 확인한 뒤, 문의 페이지로 알려 주세요. 가격과 기간은 항상 공식 스토어 안내를 우선합니다."),
     ]
+    games_calendar = (
+        '<section class="aside-card" aria-labelledby="calendar-heading"><h2 id="calendar-heading">무료 게임 마감 알림</h2>'
+        '<p>캘린더에서 마감 일정을 확인하세요. 새 일정은 이 사이트가 자동으로 갱신합니다.</p>'
+        f'<p><a class="btn btn-ghost btn-sm" href="{esc(base.replace("https://", "webcal://", 1))}/games/deadlines.ics" '
+        'onclick="if (typeof gtag === \'function\') gtag(\'event\', \'game_calendar_subscribe_click\');">캘린더 구독</a></p>'
+        '<details><summary>구독 버튼이 열리지 않나요?</summary>'
+        '<p>iPhone은 캘린더 앱의 캘린더 → 캘린더 추가 → 구독 캘린더 추가에 아래 주소를 붙여넣으세요.</p>'
+        f'<p><input type="url" readonly aria-label="무료 게임 캘린더 구독 주소" style="max-width:100%;width:25rem" value="{esc(base)}/games/deadlines.ics"></p></details>'
+        '<p class="aside-note">반영 시점과 알림은 캘린더 앱 설정에 따라 달라요. 특정 게임만 챙기려면 상세 페이지에서 일정을 저장하세요.</p></section>'
+    )
     games_aside = (
         '<div class="aside-card"><h2>데이터 기준</h2><dl class="fact-list">'
         f"<div><dt>마지막 수집</dt><dd>{esc(fmt_full(ctx.get('GENERATED_AT_ISO')))}</dd></div>"
@@ -890,6 +903,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         ["benefits", "tool", "calculator"],
         CATEGORY_INFO["games"]["description"],
         extra=schedule_html,
+        featured=games_calendar,
     )
 
     # ---------------------------------------------------------- benefits
@@ -1109,11 +1123,90 @@ def game_faq(deal: dict) -> list[tuple[str, str]]:
     return faq
 
 
+def ical_text(value: str) -> str:
+    return (
+        value.replace("\\", "\\\\").replace("\r\n", "\n").replace("\r", "\n")
+        .replace("\n", "\\n").replace(";", "\\;").replace(",", "\\,")
+    )
+
+
+def ical_fold(line: str) -> str:
+    chunks = []
+    current = ""
+    size = 0
+    for char in line:
+        width = len(char.encode("utf-8"))
+        if size + width > 75:
+            chunks.append(current)
+            current = " "
+            size = 1
+        current += char
+        size += width
+    return "\r\n".join([*chunks, current])
+
+
+def build_game_calendars(dist: Path, base: str, deals: list[dict], now: datetime) -> dict[str, str]:
+    def utc(value: datetime) -> str:
+        return value.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+    def write(path: str, events: list[list[str]]) -> None:
+        lines = [
+            "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//YoginDay//Free Games//KO",
+            "CALSCALE:GREGORIAN", "X-WR-CALNAME:요긴데이 무료 게임 마감",
+            *[line for event in events for line in event], "END:VCALENDAR",
+        ]
+        out = dist / path.lstrip("/")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(("\r\n".join(ical_fold(line) for line in lines) + "\r\n").encode("utf-8"))
+
+    files = {}
+    events = []
+    for deal in deals:
+        slug = deal["slug"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", slug):
+            continue
+        end = parse_dt(deal.get("end_kst"))
+        if not end or end <= now:
+            continue
+        start = parse_dt(deal.get("start_kst"))
+        lead = "PT1H" if (start and end - start <= timedelta(hours=24)) or end - now <= timedelta(hours=24) else "P1D"
+        if (start and end - start <= timedelta(hours=1)) or end - now <= timedelta(hours=1):
+            lead = "PT10M"
+        stamp = parse_dt(deal.get("verified_at")) or now
+        identity = str(deal["id"])
+        uid = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:32] + "@yoginday"
+        detail = f"{base}/games/{slug}.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline"
+        event = [
+            "BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{utc(stamp)}",
+            f"DTSTART:{utc(end)}", "DURATION:PT5M", "TRANSP:TRANSPARENT",
+            "SUMMARY:" + ical_text(deal["title"] + " 무료 배포 마감"),
+            "DESCRIPTION:" + ical_text("마감 전에 공식 스토어에서 받으세요. 최신 일정과 받는 법: " + detail),
+            "URL:" + detail, "BEGIN:VALARM", f"TRIGGER:-{lead}", "ACTION:DISPLAY",
+            "DESCRIPTION:무료 게임 마감이 다가옵니다.", "END:VALARM", "END:VEVENT",
+        ]
+        path = f"/games/{slug}-deadline.ics"
+        write(path, [event])
+        files[identity] = path
+        events.append(event)
+
+    write("/games/deadlines.ics", events)
+    return files
+
+
 def build_games(dist: Path, cfg: dict, ctx: dict, deals: list[dict]) -> None:
     base = cfg["base_url"].rstrip("/")
     base_games = [d for d in deals if d.get("status") in ("active", "upcoming")]
+    calendars = build_game_calendars(dist, base, base_games, datetime.now(KST))
     for deal in base_games:
         url = f"/games/{deal['slug']}.html"
+        calendar_path = calendars.get(str(deal["id"]))
+        calendar_link = (
+            f'<p><a class="btn btn-ghost btn-sm" href="{esc(calendar_path)}" '
+            'onclick="if (typeof gtag === \'function\') gtag(\'event\', \'game_calendar_save_click\');">'
+            '마감 일정 저장 (.ics)</a></p>'
+            '<p class="aside-note">파일을 캘린더에서 열어 추가하세요. 알림이 켜져 있는지 확인하고, 일정이 바뀌면 공식 스토어를 우선하세요.</p>'
+            if calendar_path else ""
+        )
         store = deal.get("store_name", "공식 스토어")
         price = won(deal.get("price_krw"))
         status_label = "지금 무료" if deal.get("status") == "active" else "곧 무료"
@@ -1216,6 +1309,7 @@ def build_games(dist: Path, cfg: dict, ctx: dict, deals: list[dict]) -> None:
                 ),
                 "ASIDE_NOTE": aside_note,
                 "SOURCE_ROWS": source_rows,
+                "CALENDAR_LINK": calendar_link,
                 "JSONLD": jsonld_script(
                     {
                         "@context": "https://schema.org",
