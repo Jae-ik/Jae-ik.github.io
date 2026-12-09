@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""데일리 레이더 - 정적 사이트 빌더.
+"""요긴데이 - 정적 사이트 빌더.
 
 data/deals.json, data/history.json, data/benefits.json과 content_*.py를 읽어
 templates/ + static/ 로 dist/를 만든다. 표준 라이브러리만 사용한다.
@@ -598,7 +598,7 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
     now = datetime.now(KST)
     home_ctx.update(
         {
-            "TITLE": f"데일리 레이더 — 생활 계산기·무료 게임·청년 혜택 한 곳에",
+            "TITLE": f"요긴데이 — 생활 계산기·무료 게임·청년 혜택 한 곳에",
             "DESCRIPTION": clip(
                 "연봉 실수령액·대출·전월세 계산기, 글자수 세기, 무료 게임, 공공 경품과 청년 지원금까지. 매일 확인하는 생활 도구를 한 사이트에 정리했습니다.",
                 156,
@@ -644,7 +644,7 @@ def build_home(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefits: li
                         },
                         {
                             "@type": "ItemList",
-                            "name": "데일리 레이더 생활 도구",
+                            "name": "요긴데이 생활 도구",
                             "numberOfItems": len(content_tools.TOOLS),
                             "itemListElement": [
                                 {
@@ -1592,7 +1592,7 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"사이트 이용 안내 — {cfg['site_name']}",
-            "DESCRIPTION": "데일리 레이더의 계산기·툴·무료 게임·혜택·지원금 정보를 이용하는 방법과 정보 확인 원칙을 안내합니다.",
+            "DESCRIPTION": "요긴데이의 계산기·툴·무료 게임·혜택·지원금 정보를 이용하는 방법과 정보 확인 원칙을 안내합니다.",
             "CANONICAL": base + "/guide.html",
             "OG_TYPE": "website",
             "UPDATED": "2026-12-07",
@@ -1615,7 +1615,7 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"사이트 소개·편집 원칙 — {cfg['site_name']}",
-            "DESCRIPTION": "데일리 레이더가 생활 정보를 확인하고 게시하는 편집 원칙과 데이터 출처, 제휴 관계, 운영 방식을 안내합니다.",
+            "DESCRIPTION": "요긴데이가 생활 정보를 확인하고 게시하는 편집 원칙과 데이터 출처, 제휴 관계, 운영 방식을 안내합니다.",
             "CANONICAL": base + "/about.html",
             "OG_TYPE": "website",
             "UPDATED": "2026-12-07",
@@ -1638,7 +1638,7 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"개인정보처리방침 — {cfg['site_name']}",
-            "DESCRIPTION": "데일리 레이더의 개인정보처리방침입니다. 수집 정보, 쿠키와 제3자 광고, 보유 기간, 이용자의 권리를 안내합니다.",
+            "DESCRIPTION": "요긴데이의 개인정보처리방침입니다. 수집 정보, 쿠키와 제3자 광고, 보유 기간, 이용자의 권리를 안내합니다.",
             "CANONICAL": base + "/privacy.html",
             "OG_TYPE": "website",
             "UPDATED": "2026-12-07",

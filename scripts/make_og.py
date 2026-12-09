@@ -62,7 +62,7 @@ def main() -> int:
     for r in (7, 13, 19):
         d.arc([cx0 - r, cy0 - r, cx0 + r, cy0 + r], start=-90, end=0, fill="#ffffff", width=4)
     d.ellipse([cx0 - 2, cy0 - 2, cx0 + 2, cy0 + 2], fill="#ffffff")
-    d.text((156, 82), "데일리 레이더", font=mid, fill=INK)
+    d.text((156, 82), "요긴데이", font=mid, fill=INK)
 
     # 헤드라인
     d.text((80, 196), "연봉·대출 계산부터", font=bold, fill=INK)

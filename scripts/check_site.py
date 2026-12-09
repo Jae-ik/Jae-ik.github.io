@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""데일리 레이더 - 빌드 결과 자동 검증.
+"""요긴데이 - 빌드 결과 자동 검증.
 
 검사 항목:
 - 모든 페이지의 title/description/canonical/OG 태그 존재와 고유성

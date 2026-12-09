@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""데일리 레이더 - 일일 자동 갱신 순서.
+"""요긴데이 - 일일 자동 갱신 순서.
 
 1) 무료 게임 공식 데이터 수집 (fetch_deals.py)
 2) 혜택 데이터 점검 (fetch_benefits.py)

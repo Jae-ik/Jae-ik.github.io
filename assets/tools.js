@@ -1,4 +1,4 @@
-/* 데일리 레이더 — 계산기·실용 툴 동작
+/* 요긴데이 — 계산기·실용 툴 동작
    모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다. */
 (function () {
   "use strict";
@@ -224,7 +224,7 @@
     }
     var title = document.querySelector("h1");
     var body = [
-      "[데일리 레이더] " + (title ? title.textContent.trim() : "계산 결과"),
+      "[요긴데이] " + (title ? title.textContent.trim() : "계산 결과"),
       "",
       text,
       "",
