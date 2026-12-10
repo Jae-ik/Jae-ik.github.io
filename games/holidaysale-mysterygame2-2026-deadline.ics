@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YoginDay//Free Games//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:요긴데이 무료 게임 마감
+BEGIN:VEVENT
+UID:2cf1440f3aa84e6cb200b0b9cd9f0152@yoginday
+DTSTAMP:20261210T221152Z
+DTSTART:20261218T160000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Mystery Game 2 - Holiday Sale 2026 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame2
+ -2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_
+ game_deadline
+URL:https://jae-ik.github.io/games/holidaysale-mysterygame2-2026.html?utm_s
+ ource=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

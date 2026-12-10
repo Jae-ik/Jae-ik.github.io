@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "epic:strange-antiquities-e37660:20261204",
+    "key": "strange-antiquities-e37660",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "strange-antiquities-e37660",
+    "title": "Strange Antiquities",
+    "title_original": "Strange Antiquities",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-04T01:00:00+09:00",
+    "end_kst": "2026-12-11T01:00:00+09:00",
+    "price_krw": 18400,
+    "price_text": "₩18,400",
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+    "official_url": "https://store.epicgames.com/ko/p/strange-antiquities-e37660",
+    "official_label": "에픽게임즈 스토어",
+    "official_description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+    "publisher": "Iceberg Interactive",
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-10T21:52:13+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "summary_ko": "영국 시골 마을 언더미어를 배경으로 고서와 오컬트 유물을 조사하는 추리 어드벤처입니다. 에픽게임즈 스토어에서 12월 11일 오전 1시(KST)까지 무료로 받을 수 있습니다.",
+    "tags_ko": [
+      "추리",
+      "어드벤처",
+      "에픽게임즈"
+    ],
+    "archived_at": "2026-12-11T07:11:52+09:00"
+  }
+]
