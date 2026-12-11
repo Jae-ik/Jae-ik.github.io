@@ -4,27 +4,48 @@ PRODID:-//YoginDay//Free Games//KO
 CALSCALE:GREGORIAN
 X-WR-CALNAME:요긴데이 무료 게임 마감
 BEGIN:VEVENT
-UID:e3f3be4b2e6aee2334265afbc5e2e967@yoginday
-DTSTAMP:20261210T221152Z
-DTSTART:20261211T010000Z
+UID:c8866a080314ef8125bcdbce033015da@yoginday
+DTSTAMP:20261211T125304Z
+DTSTART:20261212T180000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
-SUMMARY:Call of Juarez: Gunslinger 무료 배포 마감
+SUMMARY:Dying Light: The Beast - Action Hero Essentials 무료 배포 마
+ 감
 DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
- 정과 받는 법: https://jae-ik.github.io/games/call-of-juarez-gunslinge
- r.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game
- _deadline
-URL:https://jae-ik.github.io/games/call-of-juarez-gunslinger.html?utm_sourc
- e=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+ 정과 받는 법: https://jae-ik.github.io/games/dying-light-the-beast-ac
+ tion-hero-essentials.html?utm_source=game_calendar&utm_medium=calendar&utm
+ _campaign=free_game_deadline
+URL:https://jae-ik.github.io/games/dying-light-the-beast-action-hero-essent
+ ials.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_g
+ ame_deadline
 BEGIN:VALARM
-TRIGGER:-PT1H
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f0ceb256c5efaa960a5d1c042a33629f@yoginday
+DTSTAMP:20261211T125304Z
+DTSTART:20261212T180000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Dying Light - Hellraid 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/dying-light-hellraid.htm
+ l?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game_dead
+ line
+URL:https://jae-ik.github.io/games/dying-light-hellraid.html?utm_source=gam
+ e_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-P1D
 ACTION:DISPLAY
 DESCRIPTION:무료 게임 마감이 다가옵니다.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b19c8aea437d8c8bd59731d04c0f00ae@yoginday
-DTSTAMP:20261210T221152Z
+DTSTAMP:20261211T125304Z
 DTSTART:20261216T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -44,7 +65,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:92f1b26b3b097022d643bd17667467d4@yoginday
-DTSTAMP:20261210T221152Z
+DTSTAMP:20261211T125304Z
 DTSTART:20261217T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -64,7 +85,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2cf1440f3aa84e6cb200b0b9cd9f0152@yoginday
-DTSTAMP:20261210T221152Z
+DTSTAMP:20261211T125304Z
 DTSTART:20261218T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT

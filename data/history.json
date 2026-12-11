@@ -1,5 +1,48 @@
 [
   {
+    "id": "steam:204450:20261211",
+    "key": "204450",
+    "source": "steam",
+    "store_name": "스팀",
+    "slug": "call-of-juarez-gunslinger",
+    "title": "Call of Juarez: Gunslinger",
+    "title_original": "Call of Juarez: Gunslinger",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": null,
+    "end_kst": "2026-12-11T10:00:00+09:00",
+    "price_krw": 16000,
+    "price_text": "₩16,000",
+    "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968",
+    "official_url": "https://store.steampowered.com/app/204450/",
+    "official_label": "스팀 스토어",
+    "official_description": "금광에서 술집에 이르기까지, Call of Juarez® Gunslinger는 미국 서부극에 대한 진정한 오마주입니다. 서부에서 가장 악명 높은 무법자들의 흔적을 쫓는 무자비한 현상금 사냥꾼의 장대하고 폭력적인 여정을 경험해 보세요.",
+    "publisher": "Techland Publishing",
+    "developer": "Techland",
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "genres": [
+      "액션"
+    ],
+    "categories": [
+      "싱글 플레이어",
+      "Steam 도전 과제",
+      "컨트롤러 완벽 지원",
+      "Steam 트레이딩 카드",
+      "Steam Cloud",
+      "Steam 순위표",
+      "가족 공유"
+    ],
+    "release_date": "2013년 5월 22일",
+    "short_description": "금광에서 술집에 이르기까지, Call of Juarez® Gunslinger는 미국 서부극에 대한 진정한 오마주입니다. 서부에서 가장 악명 높은 무법자들의 흔적을 쫓는 무자비한 현상금 사냥꾼의 장대하고 폭력적인 여정을 경험해 보세요.",
+    "verified_at": "2026-12-11T07:11:52+09:00",
+    "source_name": "Steam Store search + appdetails (KR)",
+    "archived_at": "2026-12-11T21:53:04+09:00"
+  },
+  {
     "id": "epic:strange-antiquities-e37660:20261204",
     "key": "strange-antiquities-e37660",
     "source": "epic",

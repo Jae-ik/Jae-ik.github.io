@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YoginDay//Free Games//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:요긴데이 무료 게임 마감
+BEGIN:VEVENT
+UID:c8866a080314ef8125bcdbce033015da@yoginday
+DTSTAMP:20261211T125304Z
+DTSTART:20261212T180000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Dying Light: The Beast - Action Hero Essentials 무료 배포 마
+ 감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/dying-light-the-beast-ac
+ tion-hero-essentials.html?utm_source=game_calendar&utm_medium=calendar&utm
+ _campaign=free_game_deadline
+URL:https://jae-ik.github.io/games/dying-light-the-beast-action-hero-essent
+ ials.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_g
+ ame_deadline
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
