@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:요긴데이 무료 게임 마감
 BEGIN:VEVENT
 UID:f0ceb256c5efaa960a5d1c042a33629f@yoginday
-DTSTAMP:20261211T141823Z
+DTSTAMP:20261212T001308Z
 DTSTART:20261212T180000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -17,7 +17,7 @@ DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
 URL:https://jae-ik.github.io/games/dying-light-hellraid.html?utm_source=gam
  e_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
 BEGIN:VALARM
-TRIGGER:-P1D
+TRIGGER:-PT1H
 ACTION:DISPLAY
 DESCRIPTION:무료 게임 마감이 다가옵니다.
 END:VALARM
