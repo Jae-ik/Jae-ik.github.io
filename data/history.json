@@ -1,5 +1,124 @@
 [
   {
+    "id": "steam:4355450:20261213",
+    "key": "4355450",
+    "source": "steam",
+    "store_name": "스팀",
+    "slug": "dying-light-the-beast-action-hero-essentials",
+    "title": "Dying Light: The Beast - Action Hero Essentials",
+    "title_original": "Dying Light: The Beast - Action Hero Essentials",
+    "kind": "dlc",
+    "status": "expired",
+    "start_kst": null,
+    "end_kst": "2026-12-13T03:00:00+09:00",
+    "price_krw": 10900,
+    "price_text": "₩10,900",
+    "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4355450/3cc9c5a35b6b44acae2d5f013eca1a38d37e1a30/header.jpg?t=1795568763",
+    "official_url": "https://store.steampowered.com/app/4355450/",
+    "official_label": "스팀 스토어",
+    "official_description": "강력한 프레데터 라이플에 파이프 폭탄 몇 개와 화염병 칵테일로 할리우드 A급 액션 배우처럼 멋지게 적들을 처치하십시오. 영웅에게 어울리는 '하드보일드' 의상과 일시적인 XP 부스터 및 애프터킬 47 무기 장식도 포함되어 있습니다.",
+    "publisher": "Techland",
+    "developer": "Techland",
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": {
+      "interface": true,
+      "voice": false,
+      "subtitle": true
+    },
+    "base_game": {
+      "name": "Dying Light: The Beast",
+      "url": "https://store.steampowered.com/app/3008130/"
+    },
+    "genres": [
+      "액션",
+      "어드벤처",
+      "RPG"
+    ],
+    "categories": [
+      "싱글 플레이어",
+      "멀티플레이어",
+      "협동",
+      "온라인 협동",
+      "다운로드 가능한 콘텐츠",
+      "Steam 도전 과제",
+      "컨트롤러 완벽 지원",
+      "DUALSHOCK 컨트롤러 지원",
+      "DUALSHOCK 컨트롤러 지원",
+      "DualSense 컨트롤러 지원",
+      "DualSense 컨트롤러 지원",
+      "Steam Cloud",
+      "Remote Play TV",
+      "가족 공유"
+    ],
+    "release_date": "2026년 3월 26일",
+    "short_description": "강력한 프레데터 라이플에 파이프 폭탄 몇 개와 화염병 칵테일로 할리우드 A급 액션 배우처럼 멋지게 적들을 처치하십시오. 영웅에게 어울리는 '하드보일드' 의상과 일시적인 XP 부스터 및 애프터킬 47 무기 장식도 포함되어 있습니다.",
+    "verified_at": "2026-12-12T23:10:56+09:00",
+    "source_name": "Steam Store search + appdetails (KR)",
+    "archived_at": "2026-12-13T09:13:44+09:00"
+  },
+  {
+    "id": "steam:1300710:20261213",
+    "key": "1300710",
+    "source": "steam",
+    "store_name": "스팀",
+    "slug": "dying-light-hellraid",
+    "title": "Dying Light - Hellraid",
+    "title_original": "Dying Light - Hellraid",
+    "kind": "dlc",
+    "status": "expired",
+    "start_kst": null,
+    "end_kst": "2026-12-13T03:00:00+09:00",
+    "price_krw": 11500,
+    "price_text": "₩11,500",
+    "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1300710/header.jpg?t=1795568851",
+    "official_url": "https://store.steampowered.com/app/1300710/",
+    "official_label": "스팀 스토어",
+    "official_description": "최종 Hellraid 업데이트가 던전 관련 다수의 수정 및 개선 사항과 함께 찾아옵니다!",
+    "publisher": "Techland",
+    "developer": "Techland",
+    "platforms": [
+      "PC",
+      "macOS",
+      "Linux"
+    ],
+    "korean_support": {
+      "interface": true,
+      "voice": false,
+      "subtitle": true
+    },
+    "base_game": {
+      "name": "Dying Light",
+      "url": "https://store.steampowered.com/app/239140/"
+    },
+    "genres": [
+      "액션",
+      "RPG"
+    ],
+    "categories": [
+      "싱글 플레이어",
+      "멀티플레이어",
+      "협동",
+      "온라인 협동",
+      "다운로드 가능한 콘텐츠",
+      "Steam 도전 과제",
+      "컨트롤러 완벽 지원",
+      "Steam 트레이딩 카드",
+      "Steam 창작마당",
+      "Steam Cloud",
+      "Valve Anti-Cheat 사용",
+      "레벨 에디터 포함",
+      "Remote Play TV",
+      "가족 공유"
+    ],
+    "release_date": "2020년 8월 13일",
+    "short_description": "최종 Hellraid 업데이트가 던전 관련 다수의 수정 및 개선 사항과 함께 찾아옵니다!",
+    "verified_at": "2026-12-12T23:10:56+09:00",
+    "source_name": "Steam Store search + appdetails (KR)",
+    "archived_at": "2026-12-13T09:13:44+09:00"
+  },
+  {
     "id": "steam:204450:20261211",
     "key": "204450",
     "source": "steam",
