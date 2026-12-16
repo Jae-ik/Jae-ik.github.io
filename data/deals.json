@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T21:13:09+09:00",
+  "generated_at": "2026-12-17T05:53:55+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-16T21:13:09+09:00",
+      "checked_at": "2026-12-17T05:53:55+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,73 +14,12 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-16T21:13:09+09:00",
-      "count": 1,
+      "checked_at": "2026-12-17T05:53:55+09:00",
+      "count": 0,
       "stale": false
     }
   ],
   "deals": [
-    {
-      "id": "steam:3896600:20261217",
-      "key": "3896600",
-      "source": "steam",
-      "store_name": "스팀",
-      "slug": "edge-of-memories-legacy-costume-pack",
-      "title": "Edge of Memories - Legacy Costume Pack",
-      "title_original": "Edge of Memories - Legacy Costume Pack",
-      "kind": "dlc",
-      "status": "active",
-      "start_kst": null,
-      "end_kst": "2026-12-17T01:00:00+09:00",
-      "price_krw": 3300,
-      "price_text": "₩3,300",
-      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3896600/c642f064adfd68ef6fdd21b176738aed9329a4df/header.jpg?t=1796288552",
-      "official_url": "https://store.steampowered.com/app/3896600/",
-      "official_label": "스팀 스토어",
-      "official_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
-      "publisher": "Nacon",
-      "developer": "Midgar Studio",
-      "platforms": [
-        "PC"
-      ],
-      "korean_support": {
-        "interface": true,
-        "voice": false,
-        "subtitle": true
-      },
-      "base_game": {
-        "name": "Edge of Memories",
-        "url": "https://store.steampowered.com/app/2738170/"
-      },
-      "genres": [
-        "RPG"
-      ],
-      "categories": [
-        "싱글 플레이어",
-        "다운로드 가능한 콘텐츠",
-        "Steam 도전 과제",
-        "컨트롤러 완벽 지원",
-        "게임패드 권장",
-        "DUALSHOCK 컨트롤러 지원",
-        "DUALSHOCK 컨트롤러 지원",
-        "DualSense 컨트롤러 지원",
-        "DualSense 컨트롤러 지원",
-        "Steam Cloud",
-        "Remote Play TV",
-        "가족 공유"
-      ],
-      "release_date": "2026년 12월 3일",
-      "short_description": "아스트리안 대륙에서의 모험이 그리우신가요? Ysoris와 믿음직한 Nekaroo를 Edge of Eternity 시절의 모습으로 되돌리세요!",
-      "verified_at": "2026-12-16T21:13:09+09:00",
-      "source_name": "Steam Store search + appdetails (KR)",
-      "summary_ko": "《Edge of Eternity》의 주인공들을 추억의 모습으로 바꾸는 의상 팩입니다. 이용하려면 본편이 필요할 수 있으니 공식 페이지를 확인하세요.",
-      "tags_ko": [
-        "DLC",
-        "의상",
-        "스팀"
-      ],
-      "cover_local": "/assets/covers/steam-edge-of-memories-legacy-costume-pack-b1cfc004.jpg"
-    },
     {
       "id": "epic:holidaysale-mysterygame1-2026:20261211",
       "key": "holidaysale-mysterygame1-2026",
@@ -105,7 +44,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-16T21:13:09+09:00",
+      "verified_at": "2026-12-17T05:53:55+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "summary_ko": "에픽게임즈 2026 홀리데이 세일 미스터리 게임의 정체는 《Skull and Bones》 디럭스 에디션입니다. 12월 11일 오전 1시(KST)에 공개됐고, 12월 18일 오전 1시까지 무료로 받을 수 있습니다.",
       "tags_ko": [
@@ -139,7 +78,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-16T21:13:09+09:00",
+      "verified_at": "2026-12-17T05:53:55+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "cover_local": "/assets/covers/epic-holidaysale-mysterygame2-2026-48d200e1.jpg"
     }
