@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T21:39:37+09:00",
+  "generated_at": "2026-12-18T09:09:57+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-17T21:39:37+09:00",
+      "checked_at": "2026-12-18T09:09:57+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,73 +14,156 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-17T21:39:37+09:00",
-      "count": 0,
+      "checked_at": "2026-12-18T09:09:57+09:00",
+      "count": 2,
       "stale": false
     }
   ],
   "deals": [
-    {
-      "id": "epic:holidaysale-mysterygame1-2026:20261211",
-      "key": "holidaysale-mysterygame1-2026",
-      "source": "epic",
-      "store_name": "에픽게임즈 스토어",
-      "slug": "epic-holiday-mystery-1-2026",
-      "title": "Skull and Bones 디럭스 에디션",
-      "title_original": "Skull and Bones Deluxe Edition",
-      "kind": "game",
-      "status": "active",
-      "start_kst": "2026-12-11T01:00:00+09:00",
-      "end_kst": "2026-12-18T01:00:00+09:00",
-      "price_krw": null,
-      "price_text": null,
-      "cover_url": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
-      "official_url": "https://store.epicgames.com/ko/free-games",
-      "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Skull and Bones Deluxe Edition",
-      "publisher": null,
-      "platforms": [
-        "PC"
-      ],
-      "korean_support": null,
-      "base_game": null,
-      "verified_at": "2026-12-17T21:39:37+09:00",
-      "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "summary_ko": "에픽게임즈 2026 홀리데이 세일 미스터리 게임의 정체는 《Skull and Bones》 디럭스 에디션입니다. 12월 11일 오전 1시(KST)에 공개됐고, 12월 18일 오전 1시까지 무료로 받을 수 있습니다.",
-      "tags_ko": [
-        "해적",
-        "오픈월드",
-        "에픽게임즈"
-      ],
-      "cover_local": "/assets/covers/epic-epic-holiday-mystery-1-2026-16646749.jpg"
-    },
     {
       "id": "epic:holidaysale-mysterygame2-2026:20261218",
       "key": "holidaysale-mysterygame2-2026",
       "source": "epic",
       "store_name": "에픽게임즈 스토어",
       "slug": "holidaysale-mysterygame2-2026",
-      "title": "Mystery Game 2 - Holiday Sale 2026",
-      "title_original": "Mystery Game 2 - Holiday Sale 2026",
-      "kind": "mystery",
-      "status": "upcoming",
+      "title": "My Time at Sandrock",
+      "title_original": "My Time at Sandrock",
+      "kind": "game",
+      "status": "active",
       "start_kst": "2026-12-18T01:00:00+09:00",
       "end_kst": "2026-12-19T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
-      "cover_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "cover_url": "https://cdn1.epicgames.com/offer/e65d8864e0e84d6eb7fe228b2041c15f/EGS_MyTimeatSandrock_PatheaGames_S1_2560x1440-12c91c4639a51adc5d9064f72a35efe5",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Mystery Game 2 - Holiday Sale 2026",
+      "official_description": "My Time at Sandrock",
       "publisher": null,
       "platforms": [
         "PC"
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-17T21:39:37+09:00",
+      "verified_at": "2026-12-18T09:09:57+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "cover_local": "/assets/covers/epic-holidaysale-mysterygame2-2026-48d200e1.jpg"
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame2-2026-5f500d83.jpg"
+    },
+    {
+      "id": "steam:4680240:20270104",
+      "key": "4680240",
+      "source": "steam",
+      "store_name": "스팀",
+      "slug": "train-sim-world-7-metrolink-holiday-train-pack",
+      "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+      "title_original": "Train Sim World® 7: Metrolink Holiday Train Pack",
+      "kind": "dlc",
+      "status": "active",
+      "start_kst": null,
+      "end_kst": "2027-01-04T10:00:00+09:00",
+      "price_krw": 6550,
+      "price_text": "₩6,550",
+      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
+      "official_url": "https://store.steampowered.com/app/4680240/",
+      "official_label": "스팀 스토어",
+      "official_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+      "publisher": "Dovetail Games - TSW",
+      "developer": "Dovetail Games",
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": {
+        "name": "Train Sim World® 7",
+        "url": "https://store.steampowered.com/app/4678800/"
+      },
+      "genres": [
+        "시뮬레이션"
+      ],
+      "categories": [
+        "싱글 플레이어",
+        "다운로드 가능한 콘텐츠",
+        "Steam 도전 과제",
+        "가족 공유"
+      ],
+      "release_date": "2026년 8월 25일",
+      "short_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+      "verified_at": "2026-12-18T09:09:57+09:00",
+      "source_name": "Steam Store search + appdetails (KR)",
+      "cover_local": "/assets/covers/steam-train-sim-world-7-metrolink-holiday-train-pack-7a8c6271.jpg"
+    },
+    {
+      "id": "steam:222621:20270104",
+      "key": "222621",
+      "source": "steam",
+      "store_name": "스팀",
+      "slug": "the-holiday-express",
+      "title": "The Holiday Express",
+      "title_original": "The Holiday Express",
+      "kind": "dlc",
+      "status": "active",
+      "start_kst": null,
+      "end_kst": "2027-01-04T10:00:00+09:00",
+      "price_krw": 7500,
+      "price_text": "₩7,500",
+      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/222621/header.jpg?t=1796406978",
+      "official_url": "https://store.steampowered.com/app/222621/",
+      "official_label": "스팀 스토어",
+      "official_description": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train shot by as fast as a hare!Get yourself the Richie Rails 'Electric' Holiday Express.",
+      "publisher": "Dovetail Games - Trains",
+      "developer": "Dovetail Games",
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": {
+        "name": "Train Simulator Classic",
+        "url": "https://store.steampowered.com/app/24010/"
+      },
+      "genres": [
+        "시뮬레이션"
+      ],
+      "categories": [
+        "싱글 플레이어",
+        "다운로드 가능한 콘텐츠",
+        "Steam 도전 과제",
+        "컨트롤러 완벽 지원",
+        "Steam 트레이딩 카드",
+        "Steam 창작마당",
+        "가족 공유"
+      ],
+      "release_date": "2013년 12월 4일",
+      "short_description": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train shot by as fast as a hare!Get yourself the Richie Rails 'Electric' Holiday Express.",
+      "verified_at": "2026-12-18T09:09:57+09:00",
+      "source_name": "Steam Store search + appdetails (KR)",
+      "cover_local": "/assets/covers/steam-the-holiday-express-2b27a985.jpg"
+    },
+    {
+      "id": "epic:holidaysale-mysterygame3-2026:20261219",
+      "key": "holidaysale-mysterygame3-2026",
+      "source": "epic",
+      "store_name": "에픽게임즈 스토어",
+      "slug": "holidaysale-mysterygame3-2026",
+      "title": "Mystery Game 3 - Holiday Sale 2026",
+      "title_original": "Mystery Game 3 - Holiday Sale 2026",
+      "kind": "mystery",
+      "status": "upcoming",
+      "start_kst": "2026-12-19T01:00:00+09:00",
+      "end_kst": "2026-12-20T01:00:00+09:00",
+      "price_krw": null,
+      "price_text": null,
+      "cover_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
+      "official_url": "https://store.epicgames.com/ko/free-games",
+      "official_label": "에픽게임즈 무료 게임 페이지",
+      "official_description": "Mystery Game 3 - Holiday Sale 2026",
+      "publisher": null,
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": null,
+      "verified_at": "2026-12-18T09:09:57+09:00",
+      "source_name": "Epic Games Store freeGamesPromotions (KR)",
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame3-2026-48d200e1.jpg"
     }
   ]
 }

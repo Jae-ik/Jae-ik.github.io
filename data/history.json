@@ -1,5 +1,39 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame1-2026:20261211",
+    "key": "holidaysale-mysterygame1-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "epic-holiday-mystery-1-2026",
+    "title": "Skull and Bones 디럭스 에디션",
+    "title_original": "Skull and Bones Deluxe Edition",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-11T01:00:00+09:00",
+    "end_kst": "2026-12-18T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/offer/0c05e0889c3e42a4be1d81077d6e653a/EGST_Edition_Thumbnail_1920X1080_1920x1080-2d37d0c820514baa97ee137291b9b4c9",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "Skull and Bones Deluxe Edition",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-17T21:39:37+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "summary_ko": "에픽게임즈 2026 홀리데이 세일 미스터리 게임의 정체는 《Skull and Bones》 디럭스 에디션입니다. 12월 11일 오전 1시(KST)에 공개됐고, 12월 18일 오전 1시까지 무료로 받을 수 있습니다.",
+    "tags_ko": [
+      "해적",
+      "오픈월드",
+      "에픽게임즈"
+    ],
+    "archived_at": "2026-12-18T09:09:57+09:00"
+  },
+  {
     "id": "steam:3896600:20261217",
     "key": "3896600",
     "source": "steam",
