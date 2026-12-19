@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YoginDay//Free Games//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:요긴데이 무료 게임 마감
+BEGIN:VEVENT
+UID:cfffb710c77eff0b9979b5749159a568@yoginday
+DTSTAMP:20261219T001148Z
+DTSTART:20261219T010000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:HITMAN WOA - The Undying Pack 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/hitman-woa-the-undying-p
+ ack.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_ga
+ me_deadline
+URL:https://jae-ik.github.io/games/hitman-woa-the-undying-pack.html?utm_sou
+ rce=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
