@@ -1,5 +1,57 @@
 [
   {
+    "id": "steam:2828470:20261219",
+    "key": "2828470",
+    "source": "steam",
+    "store_name": "스팀",
+    "slug": "hitman-woa-the-undying-pack",
+    "title": "HITMAN WOA - The Undying Pack",
+    "title_original": "HITMAN WOA - The Undying Pack",
+    "kind": "dlc",
+    "status": "expired",
+    "start_kst": null,
+    "end_kst": "2026-12-19T10:00:00+09:00",
+    "price_krw": 5600,
+    "price_text": "₩5,600",
+    "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828470/77b50322bfc89aa830e2088da3b2e19862b21aa5/header.jpg?t=1796407626",
+    "official_url": "https://store.steampowered.com/app/2828470/",
+    "official_label": "스팀 스토어",
+    "official_description": "‘불사자’ 미스터리 목표 분위기의 꾸미기 아이템을 잠금 해제하고, 불사자 미스터리 목표를 포함한 3단계 아케이드 계약 ‘The Oroborous’ 액세스 권한을 획득하세요.",
+    "publisher": "IO Interactive A/S",
+    "developer": "IO Interactive A/S",
+    "platforms": [
+      "PC",
+      "macOS"
+    ],
+    "korean_support": null,
+    "base_game": {
+      "name": "HITMAN World of Assassination",
+      "url": "https://store.steampowered.com/app/1659040/"
+    },
+    "genres": [
+      "액션",
+      "어드벤처"
+    ],
+    "categories": [
+      "싱글 플레이어",
+      "다운로드 가능한 콘텐츠",
+      "Steam 도전 과제",
+      "컨트롤러 완벽 지원",
+      "추적되는 컨트롤러 지원",
+      "DUALSHOCK 컨트롤러 지원",
+      "DUALSHOCK 컨트롤러 지원",
+      "DualSense 컨트롤러 지원",
+      "DualSense 컨트롤러 지원",
+      "Steam Cloud",
+      "가족 공유"
+    ],
+    "release_date": "2024년 3월 22일",
+    "short_description": "‘불사자’ 미스터리 목표 분위기의 꾸미기 아이템을 잠금 해제하고, 불사자 미스터리 목표를 포함한 3단계 아케이드 계약 ‘The Oroborous’ 액세스 권한을 획득하세요.",
+    "verified_at": "2026-12-19T09:11:48+09:00",
+    "source_name": "Steam Store search + appdetails (KR)",
+    "archived_at": "2026-12-19T13:30:46+09:00"
+  },
+  {
     "id": "epic:holidaysale-mysterygame2-2026:20261218",
     "key": "holidaysale-mysterygame2-2026",
     "source": "epic",
