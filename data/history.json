@@ -1,5 +1,33 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame3-2026:20261219",
+    "key": "holidaysale-mysterygame3-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame3-2026",
+    "title": "PlateUp!",
+    "title_original": "PlateUp!",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-19T01:00:00+09:00",
+    "end_kst": "2026-12-20T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/c77b556bacac4a69b76989c30e1731a7/plateup-komv5.png",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "PlateUp!",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-19T20:41:38+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2026-12-20T01:44:40+09:00"
+  },
+  {
     "id": "steam:2828470:20261219",
     "key": "2828470",
     "source": "steam",
