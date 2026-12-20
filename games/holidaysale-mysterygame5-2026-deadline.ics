@@ -5,11 +5,11 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:요긴데이 무료 게임 마감
 BEGIN:VEVENT
 UID:f1d15bba01bfa5eecd98a1bc3f213c93@yoginday
-DTSTAMP:20261220T114912Z
+DTSTAMP:20261220T170143Z
 DTSTART:20261221T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
-SUMMARY:Mystery Game 5 - Holiday Sale 2026 무료 배포 마감
+SUMMARY:Graveyard Keeper 무료 배포 마감
 DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
  정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame5
  -2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_
