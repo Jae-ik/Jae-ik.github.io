@@ -10,7 +10,7 @@
   "timezone": "Asia/Seoul",
   "update_schedule_kst": ["09:00", "15:00", "21:00"],
   "ads": {
-    "adsense_client": "",
-    "enabled": false
+    "adsense_client": "ca-pub-1397203881485042",
+    "enabled": true
   }
 }

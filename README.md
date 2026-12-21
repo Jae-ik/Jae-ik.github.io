@@ -47,4 +47,4 @@ python3 -m http.server 8765 --directory dist
 
 ## 광고(AdSense)
 
-현재 광고 스크립트는 넣지 않았습니다. 승인 후 `site.config.json`의 `ads.enabled`를 `true`로 바꾸고, `templates/base.html`의 `HEAD_EXTRA`에 AdSense 스크립트를 추가한 뒤 `ads.txt`를 배포 루트에 둡니다. 광고를 넣어도 계산 결과·정보의 내용과 순위는 바뀌지 않습니다.
+`site.config.json`의 `ads.enabled`가 `true`이고 `ads.adsense_client`가 `ca-pub-…` 형식이면 `scripts/build.py`가 모든 페이지의 `<head>`(`templates/base.html`의 `{{ADSENSE}}` 자리)에 AdSense 확인 스크립트를 넣고, 배포 루트에 `ads.txt`를 함께 생성합니다(`dist/ads.txt`, `--deploy-root` 시 저장소 루트). 광고를 넣어도 계산 결과·정보의 내용과 순위는 바뀌지 않습니다.

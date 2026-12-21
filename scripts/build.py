@@ -263,6 +263,31 @@ def render(template: str, context: dict) -> str:
     return text
 
 
+ADSENSE_CERT = "f08c47fec0942fa0"
+
+
+def adsense_script(cfg: dict) -> str:
+    """site.config.json의 ads 설정이 켜져 있으면 <head>에 넣을 AdSense 스크립트를 돌려준다."""
+    ads = cfg.get("ads") or {}
+    client = str(ads.get("adsense_client") or "").strip()
+    if not ads.get("enabled") or not re.fullmatch(r"ca-pub-\d+", client):
+        return ""
+    return (
+        "<!-- Google AdSense -->\n"
+        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>'
+    )
+
+
+def ads_txt(cfg: dict) -> str:
+    """ads.txt 내용. ads 설정이 꺼져 있으면 빈 문자열."""
+    ads = cfg.get("ads") or {}
+    client = str(ads.get("adsense_client") or "").strip()
+    if not ads.get("enabled") or not re.fullmatch(r"ca-pub-\d+", client):
+        return ""
+    pub = "pub-" + client[len("ca-pub-") :]
+    return f"google.com, {pub}, DIRECT, {ADSENSE_CERT}\n"
+
+
 def write_page(dist: Path, path: str, text: str) -> None:
     out = dist / path
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -1897,6 +1922,7 @@ def build(dist: Path) -> None:
         "ROBOTS": "index,follow,max-image-preview:large",
         "OG_IMAGE": base_url + "/assets/og.png",
         "HEAD_EXTRA": "",
+        "ADSENSE": adsense_script(cfg),
         "BODY_CLASS": "",
         "ASSET_VERSION": datetime.now(KST).strftime("%Y%m%d%H%M%S"),
         "NAV_HOME": "",
@@ -1984,6 +2010,10 @@ def build(dist: Path) -> None:
 
     robots = "User-agent: *\nAllow: /\n\nSitemap: " + base_url + "/sitemap.xml\n"
     (dist / "robots.txt").write_text(robots, encoding="utf-8")
+
+    ads_txt_body = ads_txt(cfg)
+    if ads_txt_body:
+        (dist / "ads.txt").write_text(ads_txt_body, encoding="utf-8")
 
     pages = len(urls)
     print(
