@@ -1,5 +1,33 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame5-2026:20261221",
+    "key": "holidaysale-mysterygame5-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame5-2026",
+    "title": "Graveyard Keeper",
+    "title_original": "Graveyard Keeper",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-21T01:00:00+09:00",
+    "end_kst": "2026-12-22T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "Graveyard Keeper",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-21T23:38:41+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2026-12-22T09:15:22+09:00"
+  },
+  {
     "id": "steam:5711280:20261220",
     "key": "5711280",
     "source": "steam",

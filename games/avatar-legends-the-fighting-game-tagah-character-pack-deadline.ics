@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YoginDay//Free Games//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:요긴데이 무료 게임 마감
+BEGIN:VEVENT
+UID:e69e61f0926219bd6ffcf2f0655fceaf@yoginday
+DTSTAMP:20261222T001522Z
+DTSTART:20261228T000000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Avatar Legends: The Fighting Game - Tagah Character Pack 무료 배
+ 포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/avatar-legends-the-fight
+ ing-game-tagah-character-pack.html?utm_source=game_calendar&utm_medium=cal
+ endar&utm_campaign=free_game_deadline
+URL:https://jae-ik.github.io/games/avatar-legends-the-fighting-game-tagah-c
+ haracter-pack.html?utm_source=game_calendar&utm_medium=calendar&utm_campai
+ gn=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+END:VCALENDAR
