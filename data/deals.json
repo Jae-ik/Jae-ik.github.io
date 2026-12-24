@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T09:12:38+09:00",
+  "generated_at": "2026-12-24T14:28:50+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-24T09:12:38+09:00",
+      "checked_at": "2026-12-24T14:28:50+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,7 +14,7 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-24T09:12:38+09:00",
+      "checked_at": "2026-12-24T14:28:50+09:00",
       "count": 3,
       "stale": false
     }
@@ -44,7 +44,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-24T09:12:38+09:00",
+      "verified_at": "2026-12-24T14:28:50+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "cover_local": "/assets/covers/epic-holidaysale-mysterygame8-2026-d6e52dc9.jpg"
     },
@@ -93,7 +93,7 @@
       ],
       "release_date": "2026년 12월 21일",
       "short_description": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style.",
-      "verified_at": "2026-12-24T09:12:38+09:00",
+      "verified_at": "2026-12-24T14:28:50+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-avatar-legends-the-fighting-game-tagah-character-p-d0f26d77.jpg"
     },
@@ -139,7 +139,7 @@
       ],
       "release_date": "2013년 12월 4일",
       "short_description": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train shot by as fast as a hare!Get yourself the Richie Rails 'Electric' Holiday Express.",
-      "verified_at": "2026-12-24T09:12:38+09:00",
+      "verified_at": "2026-12-24T14:28:50+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-the-holiday-express-2b27a985.jpg"
     },
@@ -182,7 +182,7 @@
       ],
       "release_date": "2026년 8월 25일",
       "short_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
-      "verified_at": "2026-12-24T09:12:38+09:00",
+      "verified_at": "2026-12-24T14:28:50+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-train-sim-world-7-metrolink-holiday-train-pack-7a8c6271.jpg"
     },
@@ -210,7 +210,7 @@
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-24T09:12:38+09:00",
+      "verified_at": "2026-12-24T14:28:50+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
       "cover_local": "/assets/covers/epic-holidaysale-mysterygame9-2026-48d200e1.jpg"
     }
