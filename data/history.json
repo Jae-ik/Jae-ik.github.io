@@ -1,5 +1,33 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame7-2026:20261223",
+    "key": "holidaysale-mysterygame7-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame7-2026",
+    "title": "Dungeon Clawler",
+    "title_original": "Dungeon Clawler",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-23T01:00:00+09:00",
+    "end_kst": "2026-12-24T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/501429a4254b439b9786564447bf28dc/dungeon-clawler-7sfc6.png",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "Dungeon Clawler",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-23T22:23:01+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2026-12-24T09:12:38+09:00"
+  },
+  {
     "id": "epic:holidaysale-mysterygame5-2026:20261221",
     "key": "holidaysale-mysterygame5-2026",
     "source": "epic",
