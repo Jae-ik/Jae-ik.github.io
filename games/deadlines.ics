@@ -4,17 +4,17 @@ PRODID:-//YoginDay//Free Games//KO
 CALSCALE:GREGORIAN
 X-WR-CALNAME:요긴데이 무료 게임 마감
 BEGIN:VEVENT
-UID:ae345cbb79fd802eb7aa3c7b524222ae@yoginday
-DTSTAMP:20261224T133020Z
-DTSTART:20261224T160000Z
+UID:21a1a8f7c53c978acbd187c1b2539fca@yoginday
+DTSTAMP:20261225T001415Z
+DTSTART:20261225T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
-SUMMARY:Fortune Seller 무료 배포 마감
+SUMMARY:Sea of Stars: Sunset Edition 무료 배포 마감
 DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
- 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame8
+ 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame9
  -2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_
  game_deadline
-URL:https://jae-ik.github.io/games/holidaysale-mysterygame8-2026.html?utm_s
+URL:https://jae-ik.github.io/games/holidaysale-mysterygame9-2026.html?utm_s
  ource=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
 BEGIN:VALARM
 TRIGGER:-PT1H
@@ -24,7 +24,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e69e61f0926219bd6ffcf2f0655fceaf@yoginday
-DTSTAMP:20261224T133020Z
+DTSTAMP:20261225T001415Z
 DTSTART:20261228T000000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -45,7 +45,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e162c59db4a30a20cc40714fae1a9ff0@yoginday
-DTSTAMP:20261224T133020Z
+DTSTAMP:20261225T001415Z
 DTSTART:20270104T010000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -66,7 +66,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:58fa2ea8d89e5c527c61edd41ce334d2@yoginday
-DTSTAMP:20261224T133020Z
+DTSTAMP:20261225T001415Z
 DTSTART:20270104T010000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -84,18 +84,18 @@ DESCRIPTION:무료 게임 마감이 다가옵니다.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:21a1a8f7c53c978acbd187c1b2539fca@yoginday
-DTSTAMP:20261224T133020Z
-DTSTART:20261225T160000Z
+UID:57fcd08ade1dc2c668c86a53dff80014@yoginday
+DTSTAMP:20261225T001415Z
+DTSTART:20261226T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
-SUMMARY:Mystery Game 9 - Holiday Sale 2026 무료 배포 마감
+SUMMARY:Mystery Game 10 - Holiday Sale 2026 무료 배포 마감
 DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
- 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame9
- -2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_
- game_deadline
-URL:https://jae-ik.github.io/games/holidaysale-mysterygame9-2026.html?utm_s
- ource=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+ 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame1
+ 0-2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free
+ _game_deadline
+URL:https://jae-ik.github.io/games/holidaysale-mysterygame10-2026.html?utm_
+ source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
 BEGIN:VALARM
 TRIGGER:-PT1H
 ACTION:DISPLAY
