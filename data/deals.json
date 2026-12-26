@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T22:21:12+09:00",
+  "generated_at": "2026-12-26T09:12:14+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-25T22:21:12+09:00",
+      "checked_at": "2026-12-26T09:12:14+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,39 +14,39 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-25T22:21:12+09:00",
+      "checked_at": "2026-12-26T09:12:14+09:00",
       "count": 3,
       "stale": false
     }
   ],
   "deals": [
     {
-      "id": "epic:holidaysale-mysterygame9-2026:20261225",
-      "key": "holidaysale-mysterygame9-2026",
+      "id": "epic:holidaysale-mysterygame10-2026:20261226",
+      "key": "holidaysale-mysterygame10-2026",
       "source": "epic",
       "store_name": "에픽게임즈 스토어",
-      "slug": "holidaysale-mysterygame9-2026",
-      "title": "Sea of Stars: Sunset Edition",
-      "title_original": "Sea of Stars: Sunset Edition",
+      "slug": "holidaysale-mysterygame10-2026",
+      "title": "DEATHLOOP",
+      "title_original": "DEATHLOOP",
       "kind": "game",
       "status": "active",
-      "start_kst": "2026-12-25T01:00:00+09:00",
-      "end_kst": "2026-12-26T01:00:00+09:00",
+      "start_kst": "2026-12-26T01:00:00+09:00",
+      "end_kst": "2026-12-27T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
-      "cover_url": "https://cdn1.epicgames.com/spt-assets/97b217e3fcfc497b8b465e415e100e91/sea-of-stars-sunset-edition-e1dt5.jpg",
+      "cover_url": "https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Sea of Stars: Sunset Edition",
+      "official_description": "DEATHLOOP",
       "publisher": null,
       "platforms": [
         "PC"
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-25T22:21:12+09:00",
+      "verified_at": "2026-12-26T09:12:14+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "cover_local": "/assets/covers/epic-holidaysale-mysterygame9-2026-3bb0f791.jpg"
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame10-2026-8da5f6e9.jpg"
     },
     {
       "id": "steam:5557680:20261228",
@@ -93,52 +93,9 @@
       ],
       "release_date": "2026년 12월 21일",
       "short_description": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style.",
-      "verified_at": "2026-12-25T22:21:12+09:00",
+      "verified_at": "2026-12-26T09:12:14+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-avatar-legends-the-fighting-game-tagah-character-p-d0f26d77.jpg"
-    },
-    {
-      "id": "steam:4680240:20270104",
-      "key": "4680240",
-      "source": "steam",
-      "store_name": "스팀",
-      "slug": "train-sim-world-7-metrolink-holiday-train-pack",
-      "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
-      "title_original": "Train Sim World® 7: Metrolink Holiday Train Pack",
-      "kind": "dlc",
-      "status": "active",
-      "start_kst": null,
-      "end_kst": "2027-01-04T10:00:00+09:00",
-      "price_krw": 6550,
-      "price_text": "₩6,550",
-      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
-      "official_url": "https://store.steampowered.com/app/4680240/",
-      "official_label": "스팀 스토어",
-      "official_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
-      "publisher": "Dovetail Games - TSW",
-      "developer": "Dovetail Games",
-      "platforms": [
-        "PC"
-      ],
-      "korean_support": null,
-      "base_game": {
-        "name": "Train Sim World® 7",
-        "url": "https://store.steampowered.com/app/4678800/"
-      },
-      "genres": [
-        "시뮬레이션"
-      ],
-      "categories": [
-        "싱글 플레이어",
-        "다운로드 가능한 콘텐츠",
-        "Steam 도전 과제",
-        "가족 공유"
-      ],
-      "release_date": "2026년 8월 25일",
-      "short_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
-      "verified_at": "2026-12-25T22:21:12+09:00",
-      "source_name": "Steam Store search + appdetails (KR)",
-      "cover_local": "/assets/covers/steam-train-sim-world-7-metrolink-holiday-train-pack-7a8c6271.jpg"
     },
     {
       "id": "steam:222621:20270104",
@@ -182,37 +139,80 @@
       ],
       "release_date": "2013년 12월 4일",
       "short_description": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train shot by as fast as a hare!Get yourself the Richie Rails 'Electric' Holiday Express.",
-      "verified_at": "2026-12-25T22:21:12+09:00",
+      "verified_at": "2026-12-26T09:12:14+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-the-holiday-express-2b27a985.jpg"
     },
     {
-      "id": "epic:holidaysale-mysterygame10-2026:20261226",
-      "key": "holidaysale-mysterygame10-2026",
+      "id": "steam:4680240:20270104",
+      "key": "4680240",
+      "source": "steam",
+      "store_name": "스팀",
+      "slug": "train-sim-world-7-metrolink-holiday-train-pack",
+      "title": "Train Sim World® 7: Metrolink Holiday Train Pack",
+      "title_original": "Train Sim World® 7: Metrolink Holiday Train Pack",
+      "kind": "dlc",
+      "status": "active",
+      "start_kst": null,
+      "end_kst": "2027-01-04T10:00:00+09:00",
+      "price_krw": 6550,
+      "price_text": "₩6,550",
+      "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4680240/e932b5f635618128a67cc28aeb85d054eadf0ed4/header.jpg?t=1797532564",
+      "official_url": "https://store.steampowered.com/app/4680240/",
+      "official_label": "스팀 스토어",
+      "official_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+      "publisher": "Dovetail Games - TSW",
+      "developer": "Dovetail Games",
+      "platforms": [
+        "PC"
+      ],
+      "korean_support": null,
+      "base_game": {
+        "name": "Train Sim World® 7",
+        "url": "https://store.steampowered.com/app/4678800/"
+      },
+      "genres": [
+        "시뮬레이션"
+      ],
+      "categories": [
+        "싱글 플레이어",
+        "다운로드 가능한 콘텐츠",
+        "Steam 도전 과제",
+        "가족 공유"
+      ],
+      "release_date": "2026년 8월 25일",
+      "short_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
+      "verified_at": "2026-12-26T09:12:14+09:00",
+      "source_name": "Steam Store search + appdetails (KR)",
+      "cover_local": "/assets/covers/steam-train-sim-world-7-metrolink-holiday-train-pack-7a8c6271.jpg"
+    },
+    {
+      "id": "epic:holidaysale-mysterygame11-2026:20261227",
+      "key": "holidaysale-mysterygame11-2026",
       "source": "epic",
       "store_name": "에픽게임즈 스토어",
-      "slug": "holidaysale-mysterygame10-2026",
-      "title": "Mystery Game 10 - Holiday Sale 2026",
-      "title_original": "Mystery Game 10 - Holiday Sale 2026",
+      "slug": "holidaysale-mysterygame11-2026",
+      "title": "Mystery Game 11 - Holiday Sale 2026",
+      "title_original": "Mystery Game 11 - Holiday Sale 2026",
       "kind": "mystery",
       "status": "upcoming",
-      "start_kst": "2026-12-26T01:00:00+09:00",
-      "end_kst": "2026-12-27T01:00:00+09:00",
+      "start_kst": "2026-12-27T01:00:00+09:00",
+      "end_kst": "2026-12-28T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
       "cover_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Mystery Game 10 - Holiday Sale 2026",
+      "official_description": "Mystery Game 11 - Holiday Sale 2026",
       "publisher": null,
       "platforms": [
         "PC"
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-25T22:21:12+09:00",
+      "verified_at": "2026-12-26T09:12:14+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "cover_local": "/assets/covers/epic-holidaysale-mysterygame10-2026-48d200e1.jpg"
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame11-2026-48d200e1.jpg"
     }
   ]
 }
