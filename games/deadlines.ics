@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:요긴데이 무료 게임 마감
 BEGIN:VEVENT
 UID:9519d734aba75b1f18cdc39e2e94e7a8@yoginday
-DTSTAMP:20261228T121248Z
+DTSTAMP:20261228T155517Z
 DTSTART:20261228T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -17,14 +17,33 @@ DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
 URL:https://jae-ik.github.io/games/holidaysale-mysterygame12-2026.html?utm_
  source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
 BEGIN:VALARM
-TRIGGER:-PT1H
+TRIGGER:-PT10M
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:58fa2ea8d89e5c527c61edd41ce334d2@yoginday
+DTSTAMP:20261228T155517Z
+DTSTART:20270104T010000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:The Holiday Express 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/the-holiday-express.html
+ ?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadl
+ ine
+URL:https://jae-ik.github.io/games/the-holiday-express.html?utm_source=game
+ _calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-P1D
 ACTION:DISPLAY
 DESCRIPTION:무료 게임 마감이 다가옵니다.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e162c59db4a30a20cc40714fae1a9ff0@yoginday
-DTSTAMP:20261228T121248Z
+DTSTAMP:20261228T155517Z
 DTSTART:20270104T010000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
@@ -44,36 +63,36 @@ DESCRIPTION:무료 게임 마감이 다가옵니다.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:58fa2ea8d89e5c527c61edd41ce334d2@yoginday
-DTSTAMP:20261228T121248Z
-DTSTART:20270104T010000Z
-DURATION:PT5M
-TRANSP:TRANSPARENT
-SUMMARY:The Holiday Express 무료 배포 마감
-DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
- 정과 받는 법: https://jae-ik.github.io/games/the-holiday-express.html
- ?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadl
- ine
-URL:https://jae-ik.github.io/games/the-holiday-express.html?utm_source=game
- _calendar&utm_medium=calendar&utm_campaign=free_game_deadline
-BEGIN:VALARM
-TRIGGER:-P1D
-ACTION:DISPLAY
-DESCRIPTION:무료 게임 마감이 다가옵니다.
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:5b87a2805c2c50266a3b8421125a712f@yoginday
-DTSTAMP:20261228T121248Z
+DTSTAMP:20261228T155517Z
 DTSTART:20261229T160000Z
 DURATION:PT5M
 TRANSP:TRANSPARENT
-SUMMARY:Mystery Game 13 - Holiday Sale 2026 무료 배포 마감
+SUMMARY:Alien: Isolation 무료 배포 마감
 DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
  정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame1
  3-2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free
  _game_deadline
 URL:https://jae-ik.github.io/games/holidaysale-mysterygame13-2026.html?utm_
+ source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:무료 게임 마감이 다가옵니다.
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8ab8a2218c9568ef3b7438acbbadd22@yoginday
+DTSTAMP:20261228T155517Z
+DTSTART:20261230T160000Z
+DURATION:PT5M
+TRANSP:TRANSPARENT
+SUMMARY:Mystery Game 14 - Holiday Sale 2026 무료 배포 마감
+DESCRIPTION:마감 전에 공식 스토어에서 받으세요. 최신 일
+ 정과 받는 법: https://jae-ik.github.io/games/holidaysale-mysterygame1
+ 4-2026.html?utm_source=game_calendar&utm_medium=calendar&utm_campaign=free
+ _game_deadline
+URL:https://jae-ik.github.io/games/holidaysale-mysterygame14-2026.html?utm_
  source=game_calendar&utm_medium=calendar&utm_campaign=free_game_deadline
 BEGIN:VALARM
 TRIGGER:-PT1H
