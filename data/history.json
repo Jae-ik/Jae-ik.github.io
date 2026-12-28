@@ -1,5 +1,82 @@
 [
   {
+    "id": "steam:5557680:20261228",
+    "key": "5557680",
+    "source": "steam",
+    "store_name": "스팀",
+    "slug": "avatar-legends-the-fighting-game-tagah-character-pack",
+    "title": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+    "title_original": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+    "kind": "dlc",
+    "status": "expired",
+    "start_kst": null,
+    "end_kst": "2026-12-28T09:00:00+09:00",
+    "price_krw": 8000,
+    "price_text": "₩8,000",
+    "cover_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5557680/347e3ee36dd381a82a52a7e00eadc27d3462d88e/header.jpg?t=1797908661",
+    "official_url": "https://store.steampowered.com/app/5557680/",
+    "official_label": "스팀 스토어",
+    "official_description": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style.",
+    "publisher": "Paramount Games",
+    "developer": "Gameplay Group International",
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": {
+      "name": "Avatar Legends: The Fighting Game",
+      "url": "https://store.steampowered.com/app/2424420/"
+    },
+    "genres": [
+      "액션"
+    ],
+    "categories": [
+      "싱글 플레이어",
+      "멀티플레이어",
+      "PvP",
+      "온라인 PvP",
+      "다운로드 가능한 콘텐츠",
+      "컨트롤러 완벽 지원",
+      "DUALSHOCK 컨트롤러 지원",
+      "DualSense 컨트롤러 지원",
+      "Steam Cloud",
+      "가족 공유"
+    ],
+    "release_date": "2026년 12월 21일",
+    "short_description": "A disciple of Avatar Sonam, Tagah evokes a bygone era with his airbending. Using powerful, long-forgotten techniques, Tagah is a solid powerhouse who commands the skies and dominates on the ground with an agile and precise bending style.",
+    "verified_at": "2026-12-27T21:52:24+09:00",
+    "source_name": "Steam Store search + appdetails (KR)",
+    "archived_at": "2026-12-28T09:18:29+09:00"
+  },
+  {
+    "id": "epic:holidaysale-mysterygame11-2026:20261227",
+    "key": "holidaysale-mysterygame11-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame11-2026",
+    "title": "UNBEATABLE",
+    "title_original": "UNBEATABLE",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-27T01:00:00+09:00",
+    "end_kst": "2026-12-28T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/d87816d1c9bf4a348d604fe9e0eadf4e/unbeatable-1cwd2.jpg",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "UNBEATABLE",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-27T21:52:24+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2026-12-28T09:18:29+09:00"
+  },
+  {
     "id": "epic:holidaysale-mysterygame10-2026:20261226",
     "key": "holidaysale-mysterygame10-2026",
     "source": "epic",
