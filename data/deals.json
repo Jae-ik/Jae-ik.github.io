@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T21:17:42+09:00",
+  "generated_at": "2026-12-30T04:44:58+09:00",
   "generator": "scripts/fetch_deals.py",
   "sources": [
     {
       "name": "epic",
       "url": "https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=ko&country=KR&allowCountries=KR",
       "status": "ok",
-      "checked_at": "2026-12-29T21:17:42+09:00",
+      "checked_at": "2026-12-30T04:44:58+09:00",
       "count": 2,
       "stale": false
     },
@@ -14,39 +14,39 @@
       "name": "steam",
       "url": "https://store.steampowered.com/search/results/?specials=1&maxprice=free&infinite=1&cc=kr&l=koreana",
       "status": "ok",
-      "checked_at": "2026-12-29T21:17:42+09:00",
+      "checked_at": "2026-12-30T04:44:58+09:00",
       "count": 2,
       "stale": false
     }
   ],
   "deals": [
     {
-      "id": "epic:holidaysale-mysterygame13-2026:20261229",
-      "key": "holidaysale-mysterygame13-2026",
+      "id": "epic:holidaysale-mysterygame14-2026:20261230",
+      "key": "holidaysale-mysterygame14-2026",
       "source": "epic",
       "store_name": "에픽게임즈 스토어",
-      "slug": "holidaysale-mysterygame13-2026",
-      "title": "Alien: Isolation",
-      "title_original": "Alien: Isolation",
+      "slug": "holidaysale-mysterygame14-2026",
+      "title": "The Survivalists",
+      "title_original": "The Survivalists",
       "kind": "game",
       "status": "active",
-      "start_kst": "2026-12-29T01:00:00+09:00",
-      "end_kst": "2026-12-30T01:00:00+09:00",
+      "start_kst": "2026-12-30T01:00:00+09:00",
+      "end_kst": "2026-12-31T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
-      "cover_url": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+      "cover_url": "https://cdn1.epicgames.com/spt-assets/461d258b51204df48ff688cd5a1dcf76/the-survivalists-fldzj.png",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Alien: Isolation",
+      "official_description": "The Survivalists",
       "publisher": null,
       "platforms": [
         "PC"
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-29T21:17:42+09:00",
+      "verified_at": "2026-12-30T04:44:58+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "cover_local": "/assets/covers/epic-holidaysale-mysterygame13-2026-7d1737b4.jpg"
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame14-2026-37547e4e.jpg"
     },
     {
       "id": "steam:4680240:20270104",
@@ -87,7 +87,7 @@
       ],
       "release_date": "2026년 8월 25일",
       "short_description": "Light up LA and delight passengers during the holidays with additional services and Scenarios along the San Bernardino Line in Train Sim World®. Climb aboard Metrolink’s F125, all adorned with festive lights to bring holiday spirit through California.",
-      "verified_at": "2026-12-29T21:17:42+09:00",
+      "verified_at": "2026-12-30T04:44:58+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-train-sim-world-7-metrolink-holiday-train-pack-7a8c6271.jpg"
     },
@@ -133,37 +133,37 @@
       ],
       "release_date": "2013년 12월 4일",
       "short_description": "PLEASE NOTE: Train Simulator is not required to play this game.All Aboard the Holiday Express!‘Twas the night before Christmas, when all through the houseNot a creature was stirring, not even a mouse;The stockings were hung by the chimney with careA train shot by as fast as a hare!Get yourself the Richie Rails 'Electric' Holiday Express.",
-      "verified_at": "2026-12-29T21:17:42+09:00",
+      "verified_at": "2026-12-30T04:44:58+09:00",
       "source_name": "Steam Store search + appdetails (KR)",
       "cover_local": "/assets/covers/steam-the-holiday-express-2b27a985.jpg"
     },
     {
-      "id": "epic:holidaysale-mysterygame14-2026:20261230",
-      "key": "holidaysale-mysterygame14-2026",
+      "id": "epic:holidaysale-mysterygame15-2026:20261231",
+      "key": "holidaysale-mysterygame15-2026",
       "source": "epic",
       "store_name": "에픽게임즈 스토어",
-      "slug": "holidaysale-mysterygame14-2026",
-      "title": "Mystery Game 14 - Holiday Sale 2026",
-      "title_original": "Mystery Game 14 - Holiday Sale 2026",
+      "slug": "holidaysale-mysterygame15-2026",
+      "title": "Mystery Game 15 - Holiday Sale 2026",
+      "title_original": "Mystery Game 15 - Holiday Sale 2026",
       "kind": "mystery",
       "status": "upcoming",
-      "start_kst": "2026-12-30T01:00:00+09:00",
-      "end_kst": "2026-12-31T01:00:00+09:00",
+      "start_kst": "2026-12-31T01:00:00+09:00",
+      "end_kst": "2027-01-01T01:00:00+09:00",
       "price_krw": null,
       "price_text": null,
       "cover_url": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
       "official_url": "https://store.epicgames.com/ko/free-games",
       "official_label": "에픽게임즈 무료 게임 페이지",
-      "official_description": "Mystery Game 14 - Holiday Sale 2026",
+      "official_description": "Mystery Game 15 - Holiday Sale 2026",
       "publisher": null,
       "platforms": [
         "PC"
       ],
       "korean_support": null,
       "base_game": null,
-      "verified_at": "2026-12-29T21:17:42+09:00",
+      "verified_at": "2026-12-30T04:44:58+09:00",
       "source_name": "Epic Games Store freeGamesPromotions (KR)",
-      "cover_local": "/assets/covers/epic-holidaysale-mysterygame14-2026-48d200e1.jpg"
+      "cover_local": "/assets/covers/epic-holidaysale-mysterygame15-2026-48d200e1.jpg"
     }
   ]
 }

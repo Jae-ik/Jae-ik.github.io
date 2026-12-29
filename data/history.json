@@ -1,5 +1,33 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame13-2026:20261229",
+    "key": "holidaysale-mysterygame13-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame13-2026",
+    "title": "Alien: Isolation",
+    "title_original": "Alien: Isolation",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-29T01:00:00+09:00",
+    "end_kst": "2026-12-30T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "Alien: Isolation",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-29T21:17:42+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2026-12-30T04:44:58+09:00"
+  },
+  {
     "id": "epic:holidaysale-mysterygame12-2026:20261228",
     "key": "holidaysale-mysterygame12-2026",
     "source": "epic",
