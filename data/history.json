@@ -1,5 +1,33 @@
 [
   {
+    "id": "epic:holidaysale-mysterygame15-2026:20261231",
+    "key": "holidaysale-mysterygame15-2026",
+    "source": "epic",
+    "store_name": "에픽게임즈 스토어",
+    "slug": "holidaysale-mysterygame15-2026",
+    "title": "Another Crab's Treasure",
+    "title_original": "Another Crab's Treasure",
+    "kind": "game",
+    "status": "expired",
+    "start_kst": "2026-12-31T01:00:00+09:00",
+    "end_kst": "2027-01-01T01:00:00+09:00",
+    "price_krw": null,
+    "price_text": null,
+    "cover_url": "https://cdn1.epicgames.com/spt-assets/5511fb078e7a4e948cb979268b3628e3/another-crabs-treasure-18jae.jpg",
+    "official_url": "https://store.epicgames.com/ko/free-games",
+    "official_label": "에픽게임즈 무료 게임 페이지",
+    "official_description": "Another Crab's Treasure",
+    "publisher": null,
+    "platforms": [
+      "PC"
+    ],
+    "korean_support": null,
+    "base_game": null,
+    "verified_at": "2026-12-31T23:06:21+09:00",
+    "source_name": "Epic Games Store freeGamesPromotions (KR)",
+    "archived_at": "2027-01-01T09:14:41+09:00"
+  },
+  {
     "id": "epic:holidaysale-mysterygame14-2026:20261230",
     "key": "holidaysale-mysterygame14-2026",
     "source": "epic",
