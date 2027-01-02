@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "주택 청약가점 계산기 (84점)", "item": "https://jae-ik.github.io/calculators/housing-score.html"}]}, {"@type": "WebApplication", "name": "주택 청약가점 계산기 (84점)", "url": "https://jae-ik.github.io/calculators/housing-score.html", "description": "무주택기간(최대 32점), 부양가족 수(35점), 청약통장 가입기간(17점)을 합산해 민영주택 일반공급 가점 84점 만점을 계산합니다. 배우자 통장 가산점도 반영합니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "청약가점 84점은 어떻게 구성되나요?", "acceptedAnswer": {"@type": "Answer", "text": "무주택기간 32점, 부양가족 수 35점, 청약통장 가입기간 17점을 더한 점수입니다. 세 항목 모두 입주자모집공고일 현재를 기준으로 계산합니다."}}, {"@type": "Question", "name": "30세 미만이면 무주택기간 점수는 0점인가요?", "acceptedAnswer": {"@type": "Answer", "text": "미혼이라면 0점입니다. 다만 30세가 되기 전에 혼인했다면 혼인신고일부터 무주택기간을 세므로 점수를 받을 수 있습니다."}}, {"@type": "Question", "name": "부모님을 부양가족으로 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "본인이 세대주이고, 부모님이 같은 주민등록등본에 공고일 기준 최근 3년 이상 계속 등재되어 함께 거주해야 인정됩니다. 주택을 소유한 부모님은 인정되지 않습니다."}}, {"@type": "Question", "name": "배우자 청약통장 점수는 어떻게 더하나요?", "acceptedAnswer": {"@type": "Answer", "text": "배우자 가입기간의 50%를 점수표에 넣어 나온 점수를 최대 3점까지 더합니다. 본인과 배우자 점수를 합쳐 17점을 넘을 수 없습니다."}}, {"@type": "Question", "name": "가점이 낮으면 청약이 불가능한가요?", "acceptedAnswer": {"@type": "Answer", "text": "가점제 물량에서 떨어져도 같은 단지의 추첨 물량에 자동으로 포함되는 경우가 많습니다. 다만 단지별 공고문의 가점제·추첨제 비율을 확인하세요."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>주택 청약가점 계산기 (84점)</h1>
     <p class="page-lead">세 항목을 고르면 84점 만점 청약가점과 항목별 점수 막대를 바로 보여줍니다. 배우자 통장 가입기간 가산도 반영합니다.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">계산기 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -179,6 +182,35 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>계산 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 무주택 5년 · 부양가족 2명 · 청약통장 8년 · 배우자 가입 2년</h3>
+        <p>사회초년생이 청약통장을 꾸준히 모은 경우입니다.</p>
+        <ol class="steps">
+          <li><strong>무주택기간</strong>5년 이상~6년 미만 → 12점입니다.</li>
+          <li><strong>부양가족 수</strong>2명 → 15점입니다(0명 5점에서 1명마다 5점).</li>
+          <li><strong>청약통장</strong>8년 이상~9년 미만 → 10점, 배우자 가입 2년 이상 → 2점을 더해 12점입니다(상한 17점).</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 12 + 15 + 12 = 39점 / 84점입니다.</p>
+        <h3>예시 2 — 무주택 15년 · 부양가족 4명 · 청약통장 15년 · 배우자 없음</h3>
+        <p>무주택기간과 통장 가입기간이 모두 만점인 경우입니다.</p>
+        <ol class="steps">
+          <li><strong>무주택기간</strong>15년 이상 → 32점(만점)입니다.</li>
+          <li><strong>부양가족 수</strong>4명 → 25점입니다.</li>
+          <li><strong>청약통장</strong>15년 이상 → 17점(만점)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 32 + 25 + 17 = 74점 / 84점입니다.</p>
+        <h3>예시 3 — 유주택 또는 30세 미만 미혼 · 부양가족 0명 · 통장 6개월 미만</h3>
+        <p>청약가점의 최소 구성 예시입니다.</p>
+        <ol class="steps">
+          <li><strong>무주택기간</strong>유주택 또는 30세 미만 미혼 → 0점입니다.</li>
+          <li><strong>부양가족 수</strong>0명 → 5점입니다.</li>
+          <li><strong>청약통장</strong>6개월 미만 → 1점입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 0 + 5 + 1 = 6점 / 84점입니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>가점은 세 항목의 점수를 단순히 더합니다. 아래 점수표는 민영주택 일반공급 기준입니다.</p>
@@ -188,6 +220,17 @@
           <li>③ 청약통장 가입기간(최대 17점): 6개월 미만 1점, 6개월~1년 2점, 이후 1년마다 1점씩 올라 15년 이상 17점.</li>
           <li>④ 배우자 가산: 배우자 가입기간의 50%를 점수표로 환산해 최대 3점까지 더하며, ③과 합쳐 17점을 넘을 수 없습니다.</li>
           <li>⑤ 총점 = ① + ② + min(17, ③ + ④).</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>무주택기간은 만 30세(미혼) 또는 혼인신고일부터 계산합니다. 30세 미만 미혼이거나 유주택이면 0점입니다.</li>
+          <li>부양가족은 본인을 제외하고 0명이면 5점, 1명마다 5점이 늘어 최대 35점(6명 이상)입니다.</li>
+          <li>청약통장 가입기간 점수는 배우자 가입기간을 합산하되 17점이 상한입니다.</li>
+          <li>점수는 입주자모집공고일 기준으로 산정되며, 부양가족 인정 여부는 등본 등재 기간과 실제 거주를 함께 봅니다.</li>
+          <li>청약가점은 민영주택 일반공급 기준입니다. 특별공급·공공주택은 기준이 다릅니다.</li>
         </ul>
       </section>
 
@@ -211,6 +254,16 @@
           <details><summary>배우자 청약통장 점수는 어떻게 더하나요?</summary><p>배우자 가입기간의 50%를 점수표에 넣어 나온 점수를 최대 3점까지 더합니다. 본인과 배우자 점수를 합쳐 17점을 넘을 수 없습니다.</p></details>
           <details><summary>가점이 낮으면 청약이 불가능한가요?</summary><p>가점제 물량에서 떨어져도 같은 단지의 추첨 물량에 자동으로 포함되는 경우가 많습니다. 다만 단지별 공고문의 가점제·추첨제 비율을 확인하세요.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 계산기의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 ↗</a><small>청약가점 계산·산정 기준 확인</small></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 주택공급에 관한 규칙 ↗</a><small>청약가점 항목·배점 확인</small></li>
+          <li><a href="https://www.molit.go.kr" target="_blank" rel="noopener">국토교통부 ↗</a><small>주택청약 제도 안내 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -243,7 +296,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -263,44 +316,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -350,8 +365,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "금융·생활 계산기 8종", "url": "https://jae-ik.github.io/calculators/", "description": "2026년 4대보험·세율 기준 연봉 실수령액, 예금·적금 이자, 대출 상환, 전월세 전환율, 시급·주휴수당, 중개보수·취득세, 청약가점을 계산하는 무료 계산기 8종입니다.", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산기에 입력한 정보가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계산은 브라우저 안에서만 이뤄지며 입력값을 서버로 보내거나 서버에 저장하지 않습니다. 다만 다시 방문했을 때 이어서 쓸 수 있도록 최근 입력값만 이 브라우저에 저장되며, 각 계산기의 초기화 버튼이나 브라우저 설정에서 지울 수 있습니다."}}, {"@type": "Question", "name": "2026년 기준 요율은 어디서 확인했나요?", "acceptedAnswer": {"@type": "Answer", "text": "4대보험은 4대사회보험 정보연계센터와 보건복지부 고시, 최저임금은 고용노동부 고시, 기준금리는 한국은행 공시를 확인했습니다. 각 페이지의 확인 시점과 공식을 함께 표시합니다."}}, {"@type": "Question", "name": "결과와 실제 금액이 다르면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "급여명세서의 과세 대상 급여, 금융기관의 상품설명서, 계약서의 실제 조건을 기준으로 다시 계산해 보세요. 차이가 큰 경우 문의 페이지로 알려 주시면 확인하겠습니다."}}, {"@type": "Question", "name": "부동산 계산기는 어떤 기준을 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "중개보수는 공인중개사법 시행규칙 별표 1의 상한요율(2021년 10월 개정, 2026년 현재 동일)과 시·도 조례를, 취득세는 지방세법 제11조·제13조의2와 지방세특례제한법 제36조의3을 기준으로 계산합니다. 조정대상지역 지정은 수시로 바뀌므로 계약 전 국토교통부 고시를 확인하세요."}}, {"@type": "Question", "name": "모바일에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 화면 크기에 맞춰 입력창과 결과 표가 반응형으로 배치됩니다. 표가 넓으면 좌우로 스크롤할 수 있습니다."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -135,7 +135,25 @@
       <div class="prose">
 <p>계산기는 매달 반복해서 확인하는 돈 문제를 빠르게 정리하기 위해 만들었습니다. 연봉 계약서의 숫자와 통장에 들어오는 금액이 왜 다른지, 예금과 적금 중 어느 쪽 이자가 유리한지, 전세보증금을 월세로 바꾸면 적정선이 어디인지, 집을 사고팔 때 복비와 취득세가 얼마인지 한 화면에서 비교할 수 있습니다.</p>
 <p>모든 계산은 회원가입 없이 브라우저에서 이뤄지며, 입력한 값은 서버로 전송되지 않습니다. 결과는 2026년 4대보험 요율, 최저임금, 기준금리, 현행 세율을 기준으로 하되, 회사·금융기관·계약 조건에 따라 달라질 수 있는 부분은 참고값으로 표시합니다.</p>
-<p>각 계산기 페이지에는 계산 공식과 주의사항, 자주 묻는 질문을 함께 실었습니다. 결과 숫자만 보지 말고 어떤 가정이 들어갔는지 확인하면 실제 급여명세서나 계약서와 비교할 때 도움이 됩니다.</p>
+<p>각 계산기 페이지에는 계산 공식과 주의사항, 자주 묻는 질문을 함께 실었습니다. 결과 숫자만 보지 말고 어떤 가정이 들어갔는지 확인하면 실제 급여명세서나 계약서와 비교할 때 도움이 됩니다.</p><h2>2026년 기준 요율 한눈에 보기</h2><p>계산기들이 쓰는 주요 기준값을 한 표로 모았습니다. 요율과 금액은 각 계산기 페이지에서 2026년 12월 7일 기준으로 확인한 값이며, 페이지마다 공식 출처와 확인 시점을 표시합니다.</p>          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">항목</th><th scope="col">2026년 기준</th><th scope="col">적용 계산기</th></tr></thead>
+              <tbody>
+            <tr><td>국민연금 (직장가입자 본인)</td><td>4.75% (총 9.5%)</td><td>연봉 실수령액</td></tr>
+            <tr><td>건강보험 (직장가입자 본인)</td><td>3.595% (총 7.19%)</td><td>연봉 실수령액</td></tr>
+            <tr><td>장기요양보험</td><td>건강보험료의 13.14% (보수 대비 0.9448%)</td><td>연봉 실수령액</td></tr>
+            <tr><td>고용보험 (근로자)</td><td>0.9% (총 1.8%)</td><td>연봉 실수령액</td></tr>
+            <tr><td>최저임금</td><td>시간당 10,320원</td><td>시급·주휴수당</td></tr>
+            <tr><td>한국은행 기준금리</td><td>연 3.25% (2026-12-07 확인 기준)</td><td>전월세 전환</td></tr>
+            <tr><td>전월세 전환율 법정 상한</td><td>연 5.25% (기준금리 + 2%p)</td><td>전월세 전환</td></tr>
+            <tr><td>이자소득세 (일반과세)</td><td>15.4% (소득세 14% + 지방소득세 1.4%)</td><td>예금·적금 이자</td></tr>
+            <tr><td>중개보수 상한요율 (매매)</td><td>0.4~0.7% (거래금액 구간별, 5천만 원 미만 0.6%·한도 25만 원)</td><td>중개보수</td></tr>
+            <tr><td>중개보수 상한요율 (임대차)</td><td>0.3~0.6% (월세는 환산보증금 기준)</td><td>중개보수</td></tr>
+            <tr><td>취득세 (1주택)</td><td>6억 원 이하 1% · 6~9억 원 구간 1~3% · 9억 원 초과 3%</td><td>취득세</td></tr>
+            <tr><td>청약가점</td><td>84점 만점 (무주택 32 + 부양가족 35 + 통장 17)</td><td>청약가점</td></tr>
+              </tbody>
+            </table>
+          </div><p class="aside-note">기준금리처럼 시장 상황에 따라 바뀌는 값은 한국은행 공시가 바뀌면 전환율 상한도 달라집니다. 세율·요율은 매년 바뀔 수 있으므로 계산 전에 페이지의 확인 시점을 꼭 보세요.</p><h2>어떤 계산기를 언제 쓰나요</h2><ul class="bullets"><li><strong>연봉 협상·이직·급여 확인</strong> — 연봉 실수령액 계산기로 세전 연봉과 통장에 들어오는 월 급여의 차이를 확인합니다. 부양가족 수와 식대 비과세를 넣으면 더 가까운 값이 나옵니다.</li><li><strong>목돈 굴리기·적금 비교</strong> — 예금·적금 이자 계산기로 단리·복리, 일반과세·비과세의 차이를 비교합니다. 우대금리는 조건을 충족했을 때의 최종 금리를 넣으세요.</li><li><strong>대출 비교·상환 계획</strong> — 대출 상환 계산기로 원리금균등·원금균등·만기일시의 월 납입액과 총 이자를 비교합니다.</li><li><strong>전세·월세 협상</strong> — 전월세 전환 계산기로 보증금과 월세를 서로 바꿔 환산보증금과 법정 상한을 확인합니다.</li><li><strong>아르바이트·단기 근로</strong> — 시급·주휴수당 계산기로 주급·월급과 최저임금 위반 여부를 확인합니다.</li><li><strong>집을 사고팔 때</strong> — 중개보수 계산기와 취득세 계산기로 계약 전에 내야 할 비용을 미리 가늠합니다.</li><li><strong>청약 준비</strong> — 청약가점 계산기로 무주택기간·부양가족·청약통장 점수를 합산해 84점 만점 기준 내 위치를 확인합니다.</li></ul><h2>계산 결과를 더 정확하게 쓰려면</h2><p>계산기는 회사·금융기관·계약 조건을 단순화한 공식을 씁니다. 결과 숫자와 함께 어떤 가정이 들어갔는지(예: 상여금 제외, 우대금리 미반영, 연말정산 공제 미반영)를 확인하고, 중요한 계약이나 신고 전에는 담당 기관의 공식 계산기와 안내를 함께 확인하세요. 각 계산기 페이지에는 계산 공식, 입력값에 따른 계산 예시, 자주 틀리는 포인트, 공식 자료 링크를 함께 실었습니다.</p>
       </div>
       <aside class="aside-rail">
 <div class="aside-card"><h2>계산기 바로가기</h2><ul class="aside-links"><li><a href="/calculators/salary.html">연봉 실수령액</a></li>
@@ -179,44 +197,6 @@
   </div>
 </section>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -266,8 +246,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

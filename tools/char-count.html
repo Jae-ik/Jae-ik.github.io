@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "글자수 세기 — 자소서·블로그 글자수·바이트", "item": "https://jae-ik.github.io/tools/char-count.html"}]}, {"@type": "WebApplication", "name": "글자수 세기 — 자소서·블로그 글자수·바이트", "url": "https://jae-ik.github.io/tools/char-count.html", "description": "자소서·블로그 글의 공백 포함·제외 글자수와 UTF-8 바이트, 단어 수, 예상 읽기 시간을 실시간으로 계산합니다. 1,000자 기준 진행률도 확인하세요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공백 포함과 공백 제외 중 어떤 기준을 봐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "지원 공고에 적힌 기준을 따라야 합니다. 대부분 자소서는 공백 포함 글자수를 기준으로 하고, 일부 시스템은 공백 제외 또는 바이트를 사용합니다. 둘 다 확인해 두면 안전합니다."}}, {"@type": "Question", "name": "한글 1,000자는 몇 바이트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "한글만 있으면 글자당 3바이트라 약 3,000바이트입니다. 영문과 숫자가 섞이면 줄어들고, 공백과 줄바꿈도 1바이트씩 더해집니다."}}, {"@type": "Question", "name": "MS워드 글자수와 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "워드는 줄바꿈, 특수문자, 각주 등을 세는 방식이 다릅니다. 제출 사이트의 카운터가 최종 기준이므로 마지막에 그곳에서 확인하세요."}}, {"@type": "Question", "name": "예상 읽기 시간은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "한국어 성인 기준 분당 500자로 나눈 값입니다. 1,000자면 약 2분, 2,000자면 약 4분으로 표시됩니다."}}, {"@type": "Question", "name": "입력한 내용이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 브라우저에서만 동작하며 입력한 글을 서버로 보내지 않습니다. 다시 방문했을 때 이어서 쓸 수 있도록 최근 글만 이 브라우저에 저장되고, 입력 지우기 버튼으로 지울 수 있습니다."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>글자수 세기 — 자소서·블로그 글자수·바이트</h1>
     <p class="page-lead">글을 붙여넣으면 공백 포함·제외 글자수와 바이트, 읽기 시간을 바로 보여줍니다.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">도구 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -114,6 +117,28 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>활용 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 한 문장의 글자 수·바이트 수 세기</h3>
+        <p>“연봉 4,000만 원의 월 실수령액은 약 291만 원입니다.”를 입력했다고 가정합니다.</p>
+        <ol class="steps">
+          <li><strong>공백 포함</strong>33자입니다. 문장부호와 숫자, 띄어쓰기를 모두 포함합니다.</li>
+          <li><strong>공백 제외</strong>26자입니다. 띄어쓰기 7개를 뺀 값입니다.</li>
+          <li><strong>UTF-8 바이트</strong>67바이트입니다. 한글은 한 글자당 3바이트, 영문·숫자·문장부호·공백은 1바이트로 계산됩니다.</li>
+          <li><strong>단어 수·줄 수</strong>단어 8개, 줄 1줄로 표시됩니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 공백 포함 33자 · 공백 제외 26자 · 67바이트 · 단어 8개입니다.</p>
+        <h3>예시 2 — 자기소개서 첫 문장 확인</h3>
+        <p>“안녕하세요. 요긴데이 글자수 세기 예시입니다.”를 입력했다고 가정합니다.</p>
+        <ol class="steps">
+          <li><strong>공백 포함</strong>25자입니다.</li>
+          <li><strong>공백 제외</strong>21자입니다.</li>
+          <li><strong>UTF-8 바이트</strong>63바이트입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 공백 포함 25자, 공백 제외 21자, 63바이트로, 1,000자 기준 진행률 2.5%가 표시됩니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>글자수 계산 기준은 다음과 같습니다. 기관의 공식 기준과 다를 수 있으니 최종 제출 전에 지원 사이트의 카운터로 한 번 더 확인하세요.</p>
@@ -123,6 +148,17 @@
           <li>UTF-8 바이트 = 한글·한자 3바이트, 영문·숫자·공백 1바이트, 줄바꿈 1바이트의 합.</li>
           <li>단어 수 = 공백으로 구분한 어절 수. 줄 수 = 줄바꿈으로 나눈 줄 수.</li>
           <li>예상 읽기 시간 = 공백 제외 글자수 ÷ 500자(분).</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>공백 포함·공백 제외·바이트 수 중 어떤 기준을 보느냐에 따라 결과가 크게 달라집니다. 지원 기관의 기준을 먼저 확인하세요.</li>
+          <li>한글은 UTF-8에서 한 글자당 3바이트, 영문·숫자·공백은 1바이트로 계산됩니다. 기관이 다른 인코딩(한글 2바이트) 기준을 쓰면 결과가 달라집니다.</li>
+          <li>줄바꿈(엔터)과 띄어쓰기도 글자 수·바이트에 포함됩니다.</li>
+          <li>단어 수는 공백으로 나눈 개수라 문장부호가 붙은 단어도 하나로 셉니다.</li>
+          <li>입력한 글은 서버로 전송되지 않습니다. 공용 기기에서는 사용 후 입력 내용을 직접 지우는 편이 안전합니다.</li>
         </ul>
       </section>
 
@@ -146,6 +182,16 @@
           <details><summary>예상 읽기 시간은 어떻게 계산하나요?</summary><p>한국어 성인 기준 분당 500자로 나눈 값입니다. 1,000자면 약 2분, 2,000자면 약 4분으로 표시됩니다.</p></details>
           <details><summary>입력한 내용이 저장되나요?</summary><p>이 도구는 브라우저에서만 동작하며 입력한 글을 서버로 보내지 않습니다. 다시 방문했을 때 이어서 쓸 수 있도록 최근 글만 이 브라우저에 저장되고, 입력 지우기 버튼으로 지울 수 있습니다.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 도구의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener">국립국어원 — 표준국어대사전 ↗</a><small>띄어쓰기·단어 기준 확인</small></li>
+          <li><a href="https://www.unicode.org" target="_blank" rel="noopener">Unicode Consortium — UTF-8 ↗</a><small>UTF-8 바이트 인코딩 방식 확인</small></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 국어기본법 ↗</a><small>공공 문서의 한글 사용 기준 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -184,7 +230,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -203,44 +249,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -290,8 +298,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

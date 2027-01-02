@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "전역일·복무율 계산기", "item": "https://jae-ik.github.io/tools/military-discharge.html"}]}, {"@type": "WebApplication", "name": "전역일·복무율 계산기", "url": "https://jae-ik.github.io/tools/military-discharge.html", "description": "입대일을 넣으면 육군·해병대 18개월, 해군 20개월, 공군 21개월, 사회복무요원 21개월 기준으로 전역일·D-day·복무 진행률과 이병·일병·상병·병장 진급 예정일을 계산합니다.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 12월 7일에 입대하면 전역일은 언제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "육군·해병대는 2028년 6월 6일, 해군은 2028년 8월 6일, 공군과 사회복무요원은 2028년 9월 6일입니다. 입영일이 복무 1일째라 마지막 날을 하루 빼고 계산합니다."}}, {"@type": "Question", "name": "복무율은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "전체 복무기간 중 오늘까지 지난 날의 비율입니다. 입대일부터 전역일까지를 100%로 보고, (오늘 − 입대일) ÷ 전체 복무일 × 100으로 계산합니다."}}, {"@type": "Question", "name": "진급은 언제 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "최저복무기간을 채운 뒤 부대 인사명령에 따라 이뤄집니다. 육군 기준 이병 2개월, 일병 6개월, 상병 6개월을 채우고, 통상 매월 1일자로 발령됩니다."}}, {"@type": "Question", "name": "사회복무요원도 전역일이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "소집해제일이 전역일에 해당합니다. 복무기간은 21개월이고, 계급 진급은 없습니다."}}, {"@type": "Question", "name": "휴가를 다녀오면 전역일이 미뤄지나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반 휴가는 복무기간에 포함되어 전역일이 밀리지 않습니다. 다만 병가·청원휴가·징계로 복무하지 않은 기간은 복무기간에 산입되지 않을 수 있습니다."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>전역일·복무율 계산기</h1>
     <p class="page-lead">입대일과 군별 복무기간을 넣으면 전역일, 남은 날짜, 복무 진행률과 계급별 진급 예정일을 보여줍니다.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">도구 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -132,6 +135,36 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>활용 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 육군(18개월) · 입대일 2026-12-07</h3>
+        <p>도구의 기본 입력값 그대로 계산한 예시입니다.</p>
+        <ol class="steps">
+          <li><strong>전역일</strong>입대일에서 18개월이 지난 같은 날(2028-06-07)의 전날인 2028-06-06입니다.</li>
+          <li><strong>전체 복무일</strong>548일입니다.</li>
+          <li><strong>진급 예정일</strong>일병 2027-02-07, 상병 2027-08-07, 병장 2028-02-07입니다.</li>
+          <li><strong>진행률</strong>2027-01-02 기준 복무 진행률 4.9%, 남은 날짜 521일(D-521)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 전역일 2028년 6월 6일(화), 전체 복무일 548일입니다.</p>
+        <h3>예시 2 — 해군(20개월) · 입대일 2026-03-02</h3>
+        <p>해군은 육군보다 2개월 긴 20개월을 복무합니다.</p>
+        <ol class="steps">
+          <li><strong>전역일</strong>2026-03-02에서 20개월 뒤 같은 날의 전날인 2027-11-01입니다.</li>
+          <li><strong>전체 복무일</strong>610일입니다.</li>
+          <li><strong>진행률</strong>2027-01-02 기준 복무 진행률 50.3%, 남은 날짜 303일(D-303)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 전역일 2027년 11월 1일(월), 전체 복무일 610일입니다.</p>
+        <h3>예시 3 — 공군(21개월) · 입대일 2026-03-02</h3>
+        <p>공군·사회복무요원은 21개월을 복무합니다.</p>
+        <ol class="steps">
+          <li><strong>전역일</strong>2026-03-02에서 21개월 뒤 같은 날의 전날인 2027-12-01입니다.</li>
+          <li><strong>전체 복무일</strong>640일입니다.</li>
+          <li><strong>진행률</strong>2027-01-02 기준 복무 진행률 48.0%, 남은 날짜 333일(D-333)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 전역일 2027년 12월 1일(수), 전체 복무일 640일입니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>전역일과 복무 진행률은 다음 방식으로 계산합니다. 실제 전역일은 소속 부대의 복무 기록이 우선입니다.</p>
@@ -141,6 +174,17 @@
           <li>③ 진급 예정일: 입영일 + 2개월(일병), + 8개월(상병), + 14개월(병장). 부대 인사명령에 따라 매월 1일자로 발령되는 경우가 많습니다.</li>
           <li>④ 군별 복무기간: 육군·해병대 18개월, 해군 20개월, 공군 21개월, 사회복무요원 21개월, 상근예비역 18개월.</li>
           <li>⑤ 남은 복무일 = 전역일 − 오늘. 전역일 당일은 D-Day로 0일입니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>전역일은 입대일에서 복무기간이 지난 같은 날의 전날입니다. 예를 들어 육군 18개월이면 입대일로부터 18개월 뒤 같은 날의 하루 전입니다.</li>
+          <li>입대일은 입영통지서의 입영일을 기준으로 넣어야 합니다. 실제 전역일·진급일은 부대 복무기록과 인사명령에 따라 달라질 수 있습니다.</li>
+          <li>복무기간은 병역법상 기준(육군·해병대 18개월, 해군 20개월, 공군 21개월, 사회복무요원 21개월)이며, 군별·병과별로 다를 수 있습니다.</li>
+          <li>복무 진행률은 입대일부터 오늘까지 지난 날짜로 계산합니다. 날짜가 바뀌면 진행률도 조금씩 달라집니다.</li>
+          <li>사회복무요원은 병 계급이 없어 소집해제일과 진행률만 표시합니다.</li>
         </ul>
       </section>
 
@@ -164,6 +208,16 @@
           <details><summary>사회복무요원도 전역일이 있나요?</summary><p>소집해제일이 전역일에 해당합니다. 복무기간은 21개월이고, 계급 진급은 없습니다.</p></details>
           <details><summary>휴가를 다녀오면 전역일이 미뤄지나요?</summary><p>일반 휴가는 복무기간에 포함되어 전역일이 밀리지 않습니다. 다만 병가·청원휴가·징계로 복무하지 않은 기간은 복무기간에 산입되지 않을 수 있습니다.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 도구의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://www.mma.go.kr" target="_blank" rel="noopener">병무청 — 병역이행 안내 ↗</a><small>군별 복무기간 확인</small></li>
+          <li><a href="https://www.mma.go.kr" target="_blank" rel="noopener">병무청 — 사회복무 안내 ↗</a><small>사회복무요원 복무기간·소집해제 확인</small></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 병역법 ↗</a><small>복무기간 기준 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -196,7 +250,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -215,44 +269,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -302,8 +318,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

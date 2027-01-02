@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "D-day·기념일·날짜 계산기", "item": "https://jae-ik.github.io/tools/dday.html"}]}, {"@type": "WebApplication", "name": "D-day·기념일·날짜 계산기", "url": "https://jae-ik.github.io/tools/dday.html", "description": "목표일까지 남은 일수와 D-day, 100일·200일·1주년 날짜를 계산합니다. 전역일·졸업일·시험일·기념일을 한 번에 정리하세요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "D-day는 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "오늘을 기준으로 목표일까지 남은 날짜를 셉니다. 내일이 목표일이면 D-1, 오늘이 목표일이면 D-day, 어제가 목표일이면 D+1로 표시합니다."}}, {"@type": "Question", "name": "100일째는 언제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "목표일을 1일로 보고 99일을 더한 날입니다. 예를 들어 1월 1일이 시작일이면 100일째는 4월 10일입니다."}}, {"@type": "Question", "name": "전역일 계산에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 전역일을 목표일로 넣으면 남은 날짜와 전역 후 100일, 1주년 날짜를 확인할 수 있습니다. 실제 전역일은 부대·병무청 안내가 우선입니다."}}, {"@type": "Question", "name": "음력 기념일도 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 도구는 양력만 지원합니다. 음력 생일·제사는 음력 달력이나 기념일 앱을 함께 사용하세요."}}, {"@type": "Question", "name": "해외에서 계산하면 하루 차이가 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기기 시간대에 따라 오늘 날짜가 달라질 수 있습니다. 한국 시간 기준으로 계산하려면 기기 시간대를 Asia/Seoul로 맞추세요."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>D-day·기념일·날짜 계산기</h1>
     <p class="page-lead">목표일을 넣으면 D-day와 100일, 1주년, 요일까지 한 번에 계산합니다.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">도구 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -116,6 +119,28 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>활용 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 목표일을 2027년 5월 15일로 잡은 경우</h3>
+        <p>D-day 숫자 자체는 오늘 날짜를 기준으로 계산되므로, 여기서는 날짜가 고정된 기념일을 예시로 듭니다.</p>
+        <ol class="steps">
+          <li><strong>100일째</strong>목표일을 1일로 세어 99일 뒤인 2027년 8월 22일(일)입니다.</li>
+          <li><strong>200일째</strong>목표일 + 199일인 2027년 11월 30일(화)입니다.</li>
+          <li><strong>1주년</strong>다음 해 같은 날짜인 2028년 5월 15일(월)입니다.</li>
+          <li><strong>1,000일째</strong>목표일 + 999일인 2030년 2월 7일(목)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 2027년 5월 15일 기준 100일째는 2027년 8월 22일, 1주년은 2028년 5월 15일, 1,000일째는 2030년 2월 7일입니다.</p>
+        <h3>예시 2 — 목표일을 2027년 2월 27일로 잡은 경우</h3>
+        <p>생일이나 시험일을 목표일로 넣는 상황입니다.</p>
+        <ol class="steps">
+          <li><strong>100일째</strong>목표일 + 99일인 2027년 6월 6일(일)입니다.</li>
+          <li><strong>1주년</strong>2028년 2월 27일(일)입니다.</li>
+          <li><strong>1,000일째</strong>목표일 + 999일인 2029년 11월 22일(목)입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 100일째 2027년 6월 6일, 1주년 2028년 2월 27일, 1,000일째 2029년 11월 22일로 계산됩니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>날짜 계산은 시간대 영향을 받지 않도록 연·월·일만 비교합니다.</p>
@@ -124,6 +149,16 @@
           <li>100일째 = 목표일 + 99일. 첫날을 1일로 세는 방식입니다.</li>
           <li>1주년 = 목표일의 다음 해 같은 월·일. 윤년 2월 29일은 3월 1일로 계산합니다.</li>
           <li>요일은 목표일의 요일을 그대로 표시합니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>100일째는 목표일을 1일로 세는 방식입니다(목표일 + 99일). 목표일을 0일로 세는 방식과는 하루 차이가 납니다.</li>
+          <li>한국 시간 자정 기준 양력 계산입니다. 음력 기념일과 법정 기한은 별도로 확인하세요.</li>
+          <li>윤년이 끼면 1주년·1,000일째 날짜가 달력상 달라질 수 있습니다. 계산기가 윤년을 반영합니다.</li>
+          <li>법정 기한(예: 이의신청 기간)은 시작일 포함 여부에 따라 하루가 달라지므로 기관 안내를 따르세요.</li>
         </ul>
       </section>
 
@@ -147,6 +182,15 @@
           <details><summary>음력 기념일도 계산되나요?</summary><p>아니요. 이 도구는 양력만 지원합니다. 음력 생일·제사는 음력 달력이나 기념일 앱을 함께 사용하세요.</p></details>
           <details><summary>해외에서 계산하면 하루 차이가 나나요?</summary><p>기기 시간대에 따라 오늘 날짜가 달라질 수 있습니다. 한국 시간 기준으로 계산하려면 기기 시간대를 Asia/Seoul로 맞추세요.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 도구의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://www.kasi.re.kr" target="_blank" rel="noopener">우주항공청 — 월력요항 ↗</a><small>음력·양력 날짜 기준 확인</small></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 — 민법 ↗</a><small>기간 계산 원칙 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -179,7 +223,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -198,44 +242,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -285,8 +291,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

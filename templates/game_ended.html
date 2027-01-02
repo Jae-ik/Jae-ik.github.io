@@ -1,0 +1,63 @@
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <a href="/">홈</a><span class="sep">/</span><a href="/games/">무료 게임</a><span class="sep">/</span><span aria-current="page">{{H1}}</span>
+  </nav>
+  <header class="page-head page-head-tool">
+    <div class="badges"><span class="badge is-ended">종료된 무료 배포</span><span class="badge">{{STORE_NAME}}</span></div>
+    <h1>{{H1}}</h1>
+    <p class="page-lead">{{LEAD}}</p>
+    <p class="page-meta">무료 배포 종료 {{ENDED_AT}} · 마지막 확인 {{VERIFIED_AT}}</p>
+  </header>
+
+  <div class="detail-layout">
+    <div>
+      <section class="panel">
+        <h2>이 무료 배포는 종료되었습니다</h2>
+        <p>{{NOTICE}}</p>
+        <p>{{NOTICE2}}</p>
+      </section>
+
+      <section class="panel">
+        <h2>당시 배포 정보</h2>
+        <dl class="fact-list">
+{{FACTS}}
+        </dl>
+        <p class="aside-note">가격과 기간은 그때 공식 스토어 응답을 한국시간(KST)으로 변환한 값입니다. 현재 가격과 판매 여부는 공식 스토어 페이지를 확인하세요.</p>
+      </section>
+
+      <section class="panel">
+        <h2>무료 배포가 다시 열리면</h2>
+        <ol class="steps">
+          <li><strong>무료 게임 페이지 확인</strong>요긴데이는 하루 3회(09·15·21시 KST) 공식 스토어 응답을 확인해 무료 배포를 다시 정리합니다. 같은 게임이 다시 무료로 풀리면 <a href="/games/">무료 게임</a> 페이지에 새로 올라옵니다.</li>
+          <li><strong>지난 기록 살펴보기</strong><a href="/archive.html">지난 기록</a>에서 종료된 무료 배포를 한눈에 볼 수 있습니다. 연말·명절 할인처럼 비슷한 시기에 다시 열리는 경우가 많습니다.</li>
+          <li><strong>캘린더 구독으로 알림 받기</strong>무료 게임 페이지의 캘린더 구독(.ics)을 등록하면 진행 중인 무료 배포의 마감 일정을 캘린더 앱에서 알림으로 받을 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>더 볼거리</h2>
+        <div class="related-links">
+          <a href="/games/">지금 무료인 게임 보기</a>
+          <a href="/archive.html">종료된 무료 배포 전체</a>
+          <a href="/guide.html">사이트 이용 안내</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside-rail">
+      <div class="aside-card">
+        <span class="badge is-ended">종료</span>
+        <p class="aside-note">이 페이지는 기간이 끝난 무료 배포를 기록으로 남긴 페이지입니다. 지금은 무료로 받을 수 없습니다.</p>
+        <a class="btn btn-ghost" href="{{OFFICIAL_URL}}" target="_blank" rel="noopener nofollow">{{OFFICIAL_LABEL}} 열기 ↗</a>
+      </div>
+      <div class="aside-card">
+        <h2>출처</h2>
+        <dl class="fact-list">
+          <div><dt>데이터</dt><dd>{{SOURCE_NAME}}</dd></div>
+          <div><dt>마지막 확인</dt><dd>{{VERIFIED_AT}}</dd></div>
+          <div><dt>기록 보관</dt><dd>{{ARCHIVED_AT}}</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+</div>

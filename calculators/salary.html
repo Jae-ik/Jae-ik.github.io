@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "금융·생활 계산기", "item": "https://jae-ik.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "연봉 실수령액 계산기", "item": "https://jae-ik.github.io/calculators/salary.html"}]}, {"@type": "WebApplication", "name": "연봉 실수령액 계산기", "url": "https://jae-ik.github.io/calculators/salary.html", "description": "2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 고용보험 1.8%)과 근로소득세를 반영해 연봉별 월 실수령액을 계산합니다. 부양가족과 비과세액도 입력할 수 있습니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 4대보험 요율은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "직장가입자 본인 부담 기준으로 국민연금 4.75%, 건강보험 3.595%, 장기요양보험은 건강보험료의 13.14%, 고용보험 0.9%입니다. 국민연금은 2026년부터 총 9.5%로 인상되어 근로자와 사업주가 절반씩 부담합니다."}}, {"@type": "Question", "name": "연봉 4,000만 원이면 월 실수령액은 얼마 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "부양가족 1명(본인), 월 비과세 20만 원을 가정하면 월 실수령액은 약 290만 원 안팎으로 계산됩니다. 실제 금액은 상여금 구성과 공제 항목에 따라 달라집니다."}}, {"@type": "Question", "name": "식대 비과세 20만 원은 어떻게 반영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "비과세액 입력란에 20을 넣으면 됩니다. 비과세액은 과세 대상 급여에서 빠져 소득세와 4대보험료 산정 기준을 낮춥니다. 다만 회사가 실제로 비과세 처리를 해야 적용됩니다."}}, {"@type": "Question", "name": "부양가족이 늘면 실수령액이 얼마나 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본공제 1인당 150만 원이 과세표준에서 빠지므로, 소득 구간에 따라 연간 10만~50만 원 정도 세금이 줄어듭니다. 소득이 높을수록 절감 효과가 커집니다."}}, {"@type": "Question", "name": "계산 결과와 급여명세서가 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>연봉 실수령액 계산기</h1>
     <p class="page-lead">연봉을 입력하면 2026년 기준 4대보험과 근로소득세를 빼고 매달 통장에 들어오는 금액을 계산합니다.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">계산기 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -135,6 +138,28 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>계산 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 연봉 4,000만 원 · 부양가족 1명(본인) · 월 비과세 20만 원</h3>
+        <p>기본 입력값 그대로 계산한 예시입니다. 빠른 입력에서 ‘4,000만’을 누르면 같은 값이 나옵니다.</p>
+        <ol class="steps">
+          <li><strong>월 급여</strong>연봉 4,000만 원 ÷ 12 = 3,333,333원. 여기서 비과세 20만 원을 빼면 과세 대상 월 급여는 3,133,333원입니다.</li>
+          <li><strong>4대보험</strong>국민연금 148,833원(3,133,333원 × 4.75%), 건강보험 112,643원(× 3.595%), 장기요양 14,801원(건강보험료 × 13.14%), 고용보험 28,200원(× 0.9%)으로 합계 304,477원입니다.</li>
+          <li><strong>소득세</strong>근로소득공제·기본공제(1인 150만 원)·보험료 공제를 반영한 과세표준은 약 21,556,276원이고, 산출세액 1,973,441원에서 근로소득세액공제 660,000원과 표준세액공제 70,000원을 빼면 결정세액은 1,243,441원입니다.</li>
+          <li><strong>지방소득세 포함 월 세금</strong>결정세액에 지방소득세 10%를 더한 연 1,367,785원을 12로 나누면 월 소득세는 약 113,982원입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 월 예상 실수령액 2,914,874원(연 약 3,498만 원)입니다.</p>
+        <h3>예시 2 — 연봉 6,000만 원 · 부양가족 2명 · 월 비과세 20만 원</h3>
+        <p>부양가족이 1명 늘면 기본공제가 150만 원 늘어 소득세가 줄어듭니다.</p>
+        <ol class="steps">
+          <li><strong>월 급여</strong>연봉 6,000만 원 ÷ 12 = 5,000,000원, 비과세 20만 원을 빼면 과세 대상 월 급여는 4,800,000원입니다.</li>
+          <li><strong>4대보험</strong>국민연금 228,000원, 건강보험 172,560원, 장기요양 22,674원, 고용보험 43,200원으로 합계 466,434원입니다.</li>
+          <li><strong>소득세</strong>과세표준 약 36,372,792원, 산출세액 4,195,919원에서 근로소득세액공제 660,000원과 표준세액공제 70,000원을 빼면 결정세액은 3,465,919원입니다. 지방소득세를 포함한 월 소득세는 약 317,709원입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 월 예상 실수령액 4,215,857원(연 약 5,059만 원)입니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>계산은 다음 순서로 진행됩니다. 실제 급여명세서와 항목 이름은 회사마다 조금씩 다를 수 있습니다.</p>
@@ -144,6 +169,17 @@
           <li>③ 연간 과세 급여에서 근로소득공제를 뺀 뒤, 기본공제(1인당 150만 원)와 국민연금·건강보험·고용보험 납부액을 소득공제로 반영합니다.</li>
           <li>④ 과세표준에 6~45%의 기본세율을 적용해 산출세액을 구하고, 근로소득세액공제와 표준세액공제 7만 원을 뺍니다.</li>
           <li>⑤ 결정세액에 지방소득세 10%를 더해 12로 나누면 월 소득세가 됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>연봉에 상여금·인센티브가 포함돼 있으면 계약 총액을 넣어야 합니다. 기본급만 넣으면 실제보다 실수령액이 높게 나옵니다.</li>
+          <li>비과세액은 회사가 식대 등을 실제로 비과세 처리했을 때만 넣습니다. 비과세 한도를 넘는 금액은 과세 대상입니다.</li>
+          <li>부양가족은 나이·소득 요건을 충족해야 기본공제 대상이 됩니다. 본인을 포함한 인원수를 고르세요.</li>
+          <li>국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만 원)이 적용되어, 월 급여가 이보다 높아도 연금 보험료가 더 늘지 않습니다.</li>
+          <li>이 계산기는 의료비·교육비·월세·기부금 공제와 연말정산 결과를 반영하지 않습니다. 실제 원천징수액은 급여명세서로 확인하세요.</li>
         </ul>
       </section>
 
@@ -167,6 +203,17 @@
           <details><summary>부양가족이 늘면 실수령액이 얼마나 늘어나나요?</summary><p>기본공제 1인당 150만 원이 과세표준에서 빠지므로, 소득 구간에 따라 연간 10만~50만 원 정도 세금이 줄어듭니다. 소득이 높을수록 절감 효과가 커집니다.</p></details>
           <details><summary>계산 결과와 급여명세서가 다른 이유는 무엇인가요?</summary><p>상여금 지급 시점, 각종 수당의 과세 여부, 회사별 4대보험 신고 기준, 연말정산 중간 정산, 지방소득세 처리 방식이 다르기 때문입니다. 급여명세서의 과세 대상 급여를 기준으로 다시 계산해 보세요.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 계산기의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://www.4insure.or.kr" target="_blank" rel="noopener">4대사회보험 정보연계센터 ↗</a><small>4대보험 요율과 기준소득월액 상한 확인</small></li>
+          <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener">보건복지부 ↗</a><small>2026년 건강보험료율·장기요양보험료율 고시 확인</small></li>
+          <li><a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청 ↗</a><small>근로소득 간이세액표·연말정산 공제 기준 확인</small></li>
+          <li><a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부 ↗</a><small>2026년 최저임금 고시 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -205,7 +252,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>금융·생활 계산기</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -225,44 +272,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -312,8 +321,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>

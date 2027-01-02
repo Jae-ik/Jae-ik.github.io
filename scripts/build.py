@@ -232,6 +232,31 @@ def faq_html(items, indent: str = "          ") -> str:
     )
 
 
+def examples_html(items) -> str:
+    """계산 예시 목록을 h3 + 단계 + 결과 블록으로 렌더링한다."""
+    parts = []
+    for ex in items:
+        lines = [f'        <h3>{esc(ex["title"])}</h3>']
+        if ex.get("setup"):
+            lines.append(f'        <p>{esc(ex["setup"])}</p>')
+        if ex.get("steps"):
+            lines.append('        <ol class="steps">')
+            lines.append(steps_html(ex["steps"]))
+            lines.append("        </ol>")
+        if ex.get("result"):
+            lines.append(f'        <p class="result-note-line"><strong>결과</strong> {esc(ex["result"])}</p>')
+        parts.append("\n".join(lines))
+    return "\n".join(parts)
+
+
+def sources_html(items, indent: str = "          ") -> str:
+    return "\n".join(
+        f'{indent}<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(label)} ↗</a>'
+        f'<small>{esc(desc)}</small></li>'
+        for label, url, desc in items
+    )
+
+
 def table_html(headers, rows, indent: str = "          ") -> str:
     head = "".join(f"<th scope=\"col\">{esc(h)}</th>" for h in headers)
     body = []
@@ -813,6 +838,40 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         ("부동산 계산기는 어떤 기준을 쓰나요?", "중개보수는 공인중개사법 시행규칙 별표 1의 상한요율(2021년 10월 개정, 2026년 현재 동일)과 시·도 조례를, 취득세는 지방세법 제11조·제13조의2와 지방세특례제한법 제36조의3을 기준으로 계산합니다. 조정대상지역 지정은 수시로 바뀌므로 계약 전 국토교통부 고시를 확인하세요."),
         ("모바일에서도 쓸 수 있나요?", "네. 화면 크기에 맞춰 입력창과 결과 표가 반응형으로 배치됩니다. 표가 넓으면 좌우로 스크롤할 수 있습니다."),
     ]
+    calc_extra = (
+        "<h2>2026년 기준 요율 한눈에 보기</h2>"
+        "<p>계산기들이 쓰는 주요 기준값을 한 표로 모았습니다. 요율과 금액은 각 계산기 페이지에서 2026년 12월 7일 기준으로 확인한 값이며, 페이지마다 공식 출처와 확인 시점을 표시합니다.</p>"
+        + table_html(
+            ["항목", "2026년 기준", "적용 계산기"],
+            [
+                ["국민연금 (직장가입자 본인)", "4.75% (총 9.5%)", "연봉 실수령액"],
+                ["건강보험 (직장가입자 본인)", "3.595% (총 7.19%)", "연봉 실수령액"],
+                ["장기요양보험", "건강보험료의 13.14% (보수 대비 0.9448%)", "연봉 실수령액"],
+                ["고용보험 (근로자)", "0.9% (총 1.8%)", "연봉 실수령액"],
+                ["최저임금", "시간당 10,320원", "시급·주휴수당"],
+                ["한국은행 기준금리", "연 3.25% (2026-12-07 확인 기준)", "전월세 전환"],
+                ["전월세 전환율 법정 상한", "연 5.25% (기준금리 + 2%p)", "전월세 전환"],
+                ["이자소득세 (일반과세)", "15.4% (소득세 14% + 지방소득세 1.4%)", "예금·적금 이자"],
+                ["중개보수 상한요율 (매매)", "0.4~0.7% (거래금액 구간별, 5천만 원 미만 0.6%·한도 25만 원)", "중개보수"],
+                ["중개보수 상한요율 (임대차)", "0.3~0.6% (월세는 환산보증금 기준)", "중개보수"],
+                ["취득세 (1주택)", "6억 원 이하 1% · 6~9억 원 구간 1~3% · 9억 원 초과 3%", "취득세"],
+                ["청약가점", "84점 만점 (무주택 32 + 부양가족 35 + 통장 17)", "청약가점"],
+            ],
+        )
+        + '<p class="aside-note">기준금리처럼 시장 상황에 따라 바뀌는 값은 한국은행 공시가 바뀌면 전환율 상한도 달라집니다. 세율·요율은 매년 바뀔 수 있으므로 계산 전에 페이지의 확인 시점을 꼭 보세요.</p>'
+        + '<h2>어떤 계산기를 언제 쓰나요</h2>'
+        + '<ul class="bullets">'
+        + '<li><strong>연봉 협상·이직·급여 확인</strong> — 연봉 실수령액 계산기로 세전 연봉과 통장에 들어오는 월 급여의 차이를 확인합니다. 부양가족 수와 식대 비과세를 넣으면 더 가까운 값이 나옵니다.</li>'
+        + '<li><strong>목돈 굴리기·적금 비교</strong> — 예금·적금 이자 계산기로 단리·복리, 일반과세·비과세의 차이를 비교합니다. 우대금리는 조건을 충족했을 때의 최종 금리를 넣으세요.</li>'
+        + '<li><strong>대출 비교·상환 계획</strong> — 대출 상환 계산기로 원리금균등·원금균등·만기일시의 월 납입액과 총 이자를 비교합니다.</li>'
+        + '<li><strong>전세·월세 협상</strong> — 전월세 전환 계산기로 보증금과 월세를 서로 바꿔 환산보증금과 법정 상한을 확인합니다.</li>'
+        + '<li><strong>아르바이트·단기 근로</strong> — 시급·주휴수당 계산기로 주급·월급과 최저임금 위반 여부를 확인합니다.</li>'
+        + '<li><strong>집을 사고팔 때</strong> — 중개보수 계산기와 취득세 계산기로 계약 전에 내야 할 비용을 미리 가늠합니다.</li>'
+        + '<li><strong>청약 준비</strong> — 청약가점 계산기로 무주택기간·부양가족·청약통장 점수를 합산해 84점 만점 기준 내 위치를 확인합니다.</li>'
+        + "</ul>"
+        + '<h2>계산 결과를 더 정확하게 쓰려면</h2>'
+        + "<p>계산기는 회사·금융기관·계약 조건을 단순화한 공식을 씁니다. 결과 숫자와 함께 어떤 가정이 들어갔는지(예: 상여금 제외, 우대금리 미반영, 연말정산 공제 미반영)를 확인하고, 중요한 계약이나 신고 전에는 담당 기관의 공식 계산기와 안내를 함께 확인하세요. 각 계산기 페이지에는 계산 공식, 입력값에 따른 계산 예시, 자주 틀리는 포인트, 공식 자료 링크를 함께 실었습니다.</p>"
+    )
     build_category(
         dist, cfg, ctx, "calculator",
         f'금융·생활 계산기 {len(content_tools.of_category("calculator"))}종',
@@ -827,6 +886,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         calc_faq,
         ["tool", "support", "benefits"],
         CATEGORY_INFO["calculator"]["description"],
+        extra=calc_extra,
     )
 
     # ---------------------------------------------------------- tools
@@ -842,6 +902,30 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         ("공휴일은 어떤 기준으로 정리했나요?", "관공서의 공휴일에 관한 규정(대통령령 제36290호)과 우주항공청의 2026·2027년 월력요항을 기준으로 정리했습니다. 2026년부터 노동절과 제헌절이 공휴일로 추가되었고, 임시공휴일과 선거일은 정부가 따로 정합니다."),
         ("입력한 글이 저장되나요?", "모든 계산은 브라우저에서만 이뤄지고 서버로 전송되지 않습니다. 다시 방문했을 때 이어서 쓸 수 있도록 최근 입력값만 이 브라우저에 저장되며, 초기화 버튼으로 지울 수 있습니다."),
     ]
+    tools_extra = (
+        "<h2>상황별로 골라 쓰는 도구</h2>"
+        "<ul class=\"bullets\">"
+        "<li><strong>자기소개서·지원서 작성</strong> — 글자수 세기로 공백 포함·제외·바이트 수를 확인하고, 학점 환산·어학 점수 비교로 지원 자격선을 가늠합니다.</li>"
+        "<li><strong>시험·면접·여행 준비</strong> — D-day 계산기로 목표일까지 남은 날짜와 100일·1주년 날짜를 확인합니다.</li>"
+        "<li><strong>휴가 계획</strong> — 공휴일·연차 계산기로 2026·2027년 공휴일, 내 연차 발생일수와 남은 연차를 함께 확인합니다.</li>"
+        "<li><strong>군 복무 중</strong> — 전역일·복무율 계산기로 전역일, 복무 진행률, 진급 예정일을 확인합니다.</li>"
+        "<li><strong>졸업 준비</strong> — 졸업학점 계산기로 남은 학기에 필요한 평균 평점을 계산하고, 학점 환산으로 목표 평점을 확인합니다.</li>"
+        "</ul>"
+        "<h2>도구별 기준과 한계</h2>"
+        + table_html(
+            ["도구", "기준", "결과를 쓸 때 주의할 점"],
+            [
+                ["글자수 세기", "공백 포함·제외 글자, UTF-8 바이트, 단어·줄 수", "지원 기관의 기준(공백 포함/제외, 바이트)을 먼저 확인"],
+                ["학점 환산", "만점을 100으로 놓은 단순 비례 환산", "학교·기업의 공식 환산표가 있으면 그 기준을 우선"],
+                ["어학 점수 비교", "채용 시장에서 통용되는 참고 구간", "공식 환산표가 아니므로 공고의 지정 시험·기준 점수를 우선"],
+                ["D-day", "한국 시간 자정 기준 양력 계산, 100일은 목표일을 1일로 셈", "음력 기념일·법정 기한은 별도로 확인"],
+                ["공휴일·연차", "관공서의 공휴일에 관한 규정, 근로기준법 제60조", "회사가 회계연도 기준으로 연차를 부여하면 일수가 달라짐"],
+                ["전역일·복무율", "병역법상 육군·해병 18개월, 해군 20개월, 공군·사회복무 21개월", "실제 전역일·진급일은 부대 복무기록·인사명령이 우선"],
+                ["졸업 필요학점", "모든 과목의 학점 수가 같다고 가정한 가중평균", "P/NP 과목과 재수강, 학교별 졸업 요건은 별도 확인"],
+            ],
+        )
+        + '<p class="aside-note">모든 도구는 설치 없이 브라우저에서 동작하며 입력값을 서버로 보내지 않습니다. 각 도구 페이지에는 계산 예시, 공식과 기준, 주의할 점, 공식 자료 링크가 함께 있습니다.</p>'
+    )
     build_category(
         dist, cfg, ctx, "tool",
         f'취업·실용 툴 {len(content_tools.of_category("tool"))}종',
@@ -856,6 +940,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         tools_faq,
         ["calculator", "support", "games"],
         CATEGORY_INFO["tool"]["description"],
+        extra=tools_extra,
     )
 
     # ---------------------------------------------------------- games
@@ -914,6 +999,38 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         "</dl></div>"
         + aside_links("바로가기", [("지난 배포 기록", "/archive.html"), ("무료 게임 받는 방법", "/guide.html"), ("홈", "/")])
     )
+    games_extra = (
+        "<h2>무료 게임, 이렇게 받으세요</h2>"
+        '<ol class="steps">'
+        "<li><strong>공식 페이지 접속·로그인</strong>상세 페이지의 공식 스토어 링크를 열고 에픽게임즈 계정 또는 스팀 계정으로 로그인합니다.</li>"
+        "<li><strong>가격이 0원인지 확인</strong>게임 페이지의 가격 표시가 무료(0원)인지 확인합니다. 정가 표시가 그대로라면 기간이 끝났거나 지역·계정 조건이 맞지 않는 것입니다.</li>"
+        "<li><strong>‘받기’를 눌러 라이브러리 추가</strong>무료 소장 배포는 카드 정보를 새로 입력하지 않습니다. 스토어가 결제 수단을 요구하면 가격이 0원인지 다시 확인하고, 이상하면 진행하지 마세요.</li>"
+        "<li><strong>라이브러리에서 확인</strong>받은 뒤 바로 설치하지 않아도 소장 상태는 유지됩니다. 무료 기간이 끝나면 정가로 돌아가므로 마감 전에 받아 두는 것이 안전합니다.</li>"
+        "</ol>"
+        "<h2>에픽게임즈와 스팀, 무엇이 다른가요</h2>"
+        + table_html(
+            ["구분", "에픽게임즈 스토어", "스팀"],
+            [
+                ["주요 무료 배포", "매주 주간 무료 게임(보통 금요일 오전 1시 KST 교체)", "기간 한정 100% 할인 및 무료 배포"],
+                ["소장 방식", "기간 내 받으면 계정에 영구 소장", "기간 내 받으면 계정에 영구 소장"],
+                ["이 사이트 수집 기준", "국가 KR·언어 ko 무료 게임 응답", "cc=kr·한국어 검색 결과 중 100% 할인 항목"],
+                ["제외하는 것", "기간·지역이 확인되지 않은 항목", "무료 주말(기간 플레이만 가능)은 100% 할인과 달라 미게시"],
+                ["확인 시각", "하루 3회 09·15·21시(KST) 갱신", "하루 3회 09·15·21시(KST) 갱신"],
+            ],
+        )
+        + "<h2>무료 소장과 무료 주말은 다릅니다</h2>"
+        + "<p>이 페이지에 올라오는 항목은 기간 안에 받으면 계정에 남는 <strong>무료 소장</strong> 형태입니다. 스팀의 ‘무료 주말’처럼 정해진 기간에만 플레이할 수 있고 기간이 끝나면 다시 구매해야 하는 형태는 무료 소장과 다르므로 따로 구분해 싣지 않습니다. 추가 콘텐츠(DLC)는 본편이 있어야 이용할 수 있는 경우가 많으니 상세 페이지의 요구 사항을 확인하세요.</p>"
+        + "<h2>놓치기 쉬운 주의사항</h2>"
+        + '<ul class="bullets">'
+        + "<li>마감 시각은 한국시간(KST) 기준입니다. 스토어 화면과 다르면 공식 스토어의 표시를 우선하세요.</li>"
+        + "<li>게임별 지역 제한이나 계정 정책에 따라 한국 계정에서 받을 수 없는 경우가 있습니다.</li>"
+        + "<li>게임 이름이 공개되지 않은 ‘미스터리’ 예고는 공개 시각이 지나면 실제 게임 정보로 바뀝니다.</li>"
+        + "<li>가격·기간은 공식 스토어 응답을 바탕으로 하며, 스토어 사정에 따라 예고 없이 바뀔 수 있습니다.</li>"
+        + "</ul>"
+        + "<h2>마감 일정을 놓치지 않는 방법</h2>"
+        + "<p>위의 ‘캘린더 구독’ 버튼을 누르면 앞으로의 무료 게임 마감 일정을 캘린더 앱에 추가할 수 있고, 각 게임 상세 페이지에서는 ‘마감 일정 저장(.ics)’ 링크로 해당 게임의 마감 알림만 따로 저장할 수 있습니다. 이미 끝난 배포는 <a href=\"/archive.html\">지난 기록</a>에서 확인할 수 있고, 같은 게임이 다시 무료로 풀리면 이 페이지에 새로 올라옵니다.</p>"
+    )
+    schedule_html = games_extra + schedule_html
     build_category(
         dist, cfg, ctx, "games",
         f"이번 주 무료 게임 {len(games)}건",
@@ -957,6 +1074,39 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         "</dl></div>"
         + aside_links("바로가기", [("지난 혜택 기록", "/archive.html"), ("청년 지원금 가이드", "/support/"), ("홈", "/")])
     )
+    benefits_extra = (
+        "<h2>상시 생활 혜택, 어디서 무엇을 확인하나요</h2>"
+        "<p>경품 이벤트와 달리 마감 없이 언제든 이용할 수 있는 공식 조회·신청 서비스입니다. 아래 순서로 하나씩 확인하면 놓친 돈을 찾기 쉽습니다.</p>"
+        + table_html(
+            ["확인할 것", "공식 창구", "준비물·포인트"],
+            [
+                ["카드 포인트 통합조회", "카드포인트 통합조회 (여신금융협회)", "카드·본인인증, 1원 이상 포인트를 계좌로 환급"],
+                ["국세 환급금", "국세청 홈택스", "본인인증, 종합소득세·부가세 환급 계좌 확인"],
+                ["건강보험 환급금", "국민건강보험공단", "본인인증, 착오·과오납 보험료 조회 및 신청"],
+                ["복지 서비스", "복지로", "맞춤형 급여·서민금융·주거 지원 안내 확인"],
+                ["취업·고용 지원", "고용24", "구직 등록, 실업급여·직업훈련·취업 지원금 확인"],
+                ["정부 보조금", "정부24 보조금24", "나이·가구·소득 조건으로 받을 수 있는 혜택 조회"],
+            ],
+        )
+        + "<h2>공식 경품 이벤트인지 확인하는 방법</h2>"
+        + '<ul class="bullets">'
+        + "<li><strong>주소가 공식 도메인인지 확인</strong> 주최 기관·기업의 공식 홈페이지 도메인(.go.kr, .or.kr, 공식 기업 도메인)에서 공고가 열리는지 봅니다.</li>"
+        + "<li><strong>공고문에 기간·경품·발표일이 있는지 확인</strong> 기간, 경품 수량, 당첨자 발표 방법이 적혀 있지 않으면 공식 이벤트로 보기 어렵습니다.</li>"
+        + "<li><strong>과도한 개인정보를 요구하지 않는지 확인</strong> 이름·연락처 외에 주민등록번호 전체, 계좌 비밀번호, 카드번호, 인증번호를 요구하면 응모하지 마세요.</li>"
+        + "<li><strong>수수료·송금을 요구하지 않는지 확인</strong> 당첨을 이유로 세금·수수료·배송비를 먼저 내라는 연락은 사칭일 수 있습니다.</li>"
+        + "<li><strong>당첨 발표를 공식 채널에서 확인</strong> 문자나 전화만으로 당첨을 알리고 링크를 누르게 하면 공식 홈페이지 공지를 먼저 확인하세요.</li>"
+        + "</ul>"
+        + "<h2>응모 전 체크리스트</h2>"
+        + '<ol class="steps">'
+        + "<li><strong>자격 확인</strong>연령·거주지·회원 여부 등 응모 자격을 공고에서 확인합니다.</li>"
+        + "<li><strong>마감 시각 확인</strong>마감일의 ‘23:59’ 같은 정확한 시각과 시간대(KST)를 확인합니다.</li>"
+        + "<li><strong>중복 응모 제한 확인</strong>같은 이벤트에 여러 번 응모하면 모두 무효가 될 수 있습니다.</li>"
+        + "<li><strong>개인정보 동의 항목 확인</strong>필수 항목만 동의하고, 광고·마케팅 수신 동의는 원하지 않으면 체크하지 않습니다.</li>"
+        + "<li><strong>공식 페이지에서 직접 응모</strong>요긴데이는 정보만 제공하며 응모를 대행하지 않습니다.</li>"
+        + "</ol>"
+        + "<h2>청년·대학생이라면 함께 챙길 것</h2>"
+        + "<p>경품·환급금 외에 매년 모집하는 정부지원금은 금액이 크고 신청 기간이 짧습니다. <a href=\"/support/\">정부지원금 가이드</a>에서 청년월세지원·청년미래적금·국민취업지원제도·국가장학금·K-패스(모두의 카드)의 2026년 기준 조건과 신청 방법을 확인하세요. 자세한 활용 방법은 <a href=\"/guide.html\">사이트 이용 안내</a>에도 정리해 두었습니다.</p>"
+    )
     build_category(
         dist, cfg, ctx, "benefits",
         f"공공기관 경품과 생활 혜택 {len(ordered)}건",
@@ -970,6 +1120,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         benefits_faq,
         ["support", "games", "calculator"],
         CATEGORY_INFO["benefits"]["description"],
+        extra=benefits_extra,
     )
 
     # ---------------------------------------------------------- support
@@ -995,6 +1146,37 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         "<li>신청은 공식 창구에서만</li>"
         "</ul></div>"
     )
+    support_extra = (
+        "<h2>지원금, 이 순서로 찾으면 놓치지 않습니다</h2>"
+        '<ol class="steps">'
+        "<li><strong>내 조건으로 한 번에 조회</strong>정부24 보조금24에서 나이·가구·소득 조건을 넣으면 받을 수 있는 중앙부처·지자체 혜택이 나옵니다.</li>"
+        "<li><strong>분야별 공식을 확인</strong>주거는 마이홈·기금e든든, 금융은 서민금융진흥원, 취업은 고용24, 장학금은 한국장학재단, 교통은 K-패스 홈페이지를 봅니다.</li>"
+        "<li><strong>모집 기간과 예산 확인</strong>같은 제도라도 해마다 신청 기간과 인원이 바뀝니다. 2026년에 마감된 사업은 다음 모집을 기다려야 합니다.</li>"
+        "<li><strong>서류 미리 준비</strong>주민등록등본·가족관계증명서·소득 증빙·임대차계약서·통장 사본처럼 반복해서 쓰는 서류를 먼저 챙깁니다.</li>"
+        "<li><strong>신청 후 상태 확인</strong>신청만으로 끝나지 않습니다. 심사 결과·보완 요청·지급 일정을 공식 창구에서 확인합니다.</li>"
+        "</ol>"
+        "<h2>공식 신청·확인 창구</h2>"
+        + table_html(
+            ["창구", "확인할 수 있는 것"],
+            [
+                ["정부24 보조금24", "내 조건에 맞는 중앙부처·지자체 지원금 통합 조회"],
+                ["복지로", "청년월세지원·복지 급여 신청 및 진행 상태 확인"],
+                ["마이홈포털·기금e든든", "청년 주거 지원 안내, 버팀목 전세자금대출 한도·금리"],
+                ["고용24", "국민취업지원제도·실업급여·직업훈련 신청"],
+                ["한국장학재단", "국가장학금 신청, 구간·성적 기준 확인"],
+                ["K-패스(모두의 카드)", "대중교통 환급 카드 등록과 환급 조건 확인"],
+            ],
+        )
+        + "<h2>읽을 때 꼭 확인할 것</h2>"
+        + '<ul class="bullets">'
+        + "<li><strong>확인 시점</strong> 각 가이드에는 공식 자료를 확인한 날짜가 표시됩니다. 그 뒤 제도가 바뀌었을 수 있으니 신청 전 공고를 다시 확인하세요.</li>"
+        + "<li><strong>2026년 기준</strong> 금액·소득 기준·모집 일정은 2026년 안내를 기준으로 정리했습니다. 2027년 공고가 나오면 바꿔야 할 수 있습니다.</li>"
+        + "<li><strong>중복 수혜·환수 조건</strong> 비슷한 지원금을 동시에 받으면 환수·제한 대상이 될 수 있습니다. 신청 전에 중복 가능 여부를 확인하세요.</li>"
+        + "<li><strong>사칭·수수료 주의</strong> 정부지원금 신청을 이유로 수수료를 요구하거나 개인정보를 대신 입력해 주는 업체는 공식 창구가 아닙니다.</li>"
+        + "<li><strong>세금·소득 합산</strong> 지원금에 따라 소득으로 합산되거나 과세될 수 있으니 국세청 안내를 확인하세요.</li>"
+        + "</ul>"
+        + '<p class="aside-note">각 가이드 페이지에는 대상·금액·신청 기간을 담은 표, 신청 순서, 준비 서류, 놓치기 쉬운 주의사항, 공식 링크, 자주 묻는 질문이 함께 있습니다.</p>'
+    )
     build_category(
         dist, cfg, ctx, "support",
         f"청년·대학생 지원금 {len(content_support.SUPPORT)}편",
@@ -1008,6 +1190,7 @@ def build_categories(dist: Path, cfg: dict, ctx: dict, deals: list[dict], benefi
         support_faq,
         ["calculator", "benefits", "tool"],
         CATEGORY_INFO["support"]["description"],
+        extra=support_extra,
     )
 
 
@@ -1059,10 +1242,18 @@ def build_tools(dist: Path, cfg: dict, ctx: dict) -> None:
                 "TOOL_UI": tool["ui"],
                 "EXTRA_SECTION": tool.get("extra_section", ""),
                 "TOOL_WORD": tool_word,
+                "EXAMPLE_HEADING": "계산 예시" if cat_key == "calculator" else "활용 예시",
                 "INTRO_PARAS": paras(tool["intro"]),
                 "HOW_STEPS": steps_html(tool["how"]),
                 "FORMULA_INTRO": esc(tool["formula_intro"]),
                 "FORMULA_PARAS": bullets(tool["formula"]),
+                "EXAMPLES_INTRO": esc(
+                    tool.get("examples_intro")
+                    or "아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요."
+                ),
+                "EXAMPLES_HTML": examples_html(tool.get("examples", [])),
+                "PITFALL_ITEMS": bullets(tool.get("pitfalls") or tool["cautions"]),
+                "SOURCE_LINKS": sources_html(tool.get("sources") or []),
                 "CAUTION_ITEMS": bullets(tool["cautions"]),
                 "FAQ_HTML": faq_html(tool["faq"]),
                 "RELATED_CARDS": related_cards,
@@ -1216,6 +1407,101 @@ def build_game_calendars(dist: Path, base: str, deals: list[dict], now: datetime
 
     write("/games/deadlines.ics", events)
     return files
+
+
+def build_ended_games(dist: Path, cfg: dict, ctx: dict, history: list[dict]) -> int:
+    """기간이 끝난 무료 배포를 ‘종료’ 기록 페이지로 다시 만든다.
+
+    예전에 배포됐던 상세 페이지가 ‘무료·D-day’ 표시 그대로 남지 않도록
+    histories를 기반으로 매 빌드마다 덮어쓴다. 검색 색인에서는 제외(noindex)한다.
+    """
+    base = cfg["base_url"].rstrip("/")
+    written = 0
+    for entry in history:
+        slug = re.sub(r"[^a-z0-9\-]+", "-", str(entry.get("slug") or entry.get("key") or "").lower()).strip("-")
+        if not slug:
+            continue
+        if (dist / "games" / f"{slug}.html").exists():
+            continue
+        title = entry.get("title") or slug
+        store = entry.get("store_name") or "공식 스토어"
+        start = fmt_dt(entry.get("start_kst"), year=True) if entry.get("start_kst") else None
+        end = fmt_dt(entry.get("end_kst"), year=True)
+        price = won(entry.get("price_krw")) or "당시 정가 미확인"
+        kind = {"game": "게임", "dlc": "추가 콘텐츠(DLC)", "mystery": "미스터리 무료 배포"}.get(entry.get("kind"), "게임")
+        platforms = " · ".join(entry.get("platforms") or ["PC"])
+        url = f"/games/{slug}.html"
+        period = f"{start}부터 {end}까지" if start else f"{end}까지"
+        lead = f"{title}은(는) {store}에서 {period} 무료로 배포되었던 {kind}입니다. 무료 배포는 종료되었습니다."
+        notice = (
+            f"{title}은(는) {store}에서 {period} 무료로 받을 수 있었던 {kind}입니다. "
+            "무료 기간이 끝나 지금은 정가로 판매되거나 판매가 종료되었을 수 있습니다. "
+            "이 페이지는 당시 배포 정보를 기록으로 남긴 것이며, 현재 무료로 받을 수 있는 항목이 아닙니다."
+        )
+        notice2 = (
+            "무료 배포는 게임별로 다시 열리기도 하고, 한 번 끝나면 다시 오지 않기도 합니다. "
+            "지금 받을 수 있는 항목은 무료 게임 페이지에서, 비슷한 시기에 다시 열렸던 기록은 지난 기록 페이지에서 확인하세요."
+        )
+        facts = (
+            f"<div><dt>스토어</dt><dd>{esc(store)}</dd></div>"
+            f"<div><dt>당시 정가</dt><dd>{esc(price)}</dd></div>"
+            f"<div><dt>시작</dt><dd>{esc(start or '—')}</dd></div>"
+            f"<div><dt>종료</dt><dd>{esc(end)}</dd></div>"
+            f"<div><dt>유형</dt><dd>{esc(kind)}</dd></div>"
+            f"<div><dt>플랫폼</dt><dd>{esc(platforms)}</dd></div>"
+        )
+        if entry.get("publisher"):
+            facts += f"<div><dt>배급</dt><dd>{esc(entry['publisher'])}</dd></div>"
+        if entry.get("genres"):
+            facts += f"<div><dt>장르</dt><dd>{esc(' · '.join(entry['genres']))}</dd></div>"
+        official_url = entry.get("official_url") or base + "/games/"
+        official_label = entry.get("official_label") or "공식 스토어"
+        page_ctx = dict(ctx)
+        page_ctx.update(
+            {
+                "TITLE": f"{title} 무료 배포 종료 — {fmt_date(entry.get('end_kst'), year=True)} 마감 | {cfg['site_name']}",
+                "DESCRIPTION": clip(lead + " 종료 이후 기록과 다시 무료로 풀릴 때 확인하는 방법입니다.", 156),
+                "CANONICAL": base + url,
+                "OG_TYPE": "article",
+                "ROBOTS": "noindex,follow",
+                "NAV_GAMES": ' class="is-active"',
+                "H1": title,
+                "LEAD": lead,
+                "ENDED_AT": fmt_full(entry.get("end_kst")),
+                "VERIFIED_AT": fmt_full(entry.get("verified_at")),
+                "ARCHIVED_AT": fmt_date(entry.get("archived_at"), year=True),
+                "STORE_NAME": esc(store),
+                "NOTICE": esc(notice),
+                "NOTICE2": esc(notice2),
+                "FACTS": facts,
+                "OFFICIAL_URL": esc(official_url),
+                "OFFICIAL_LABEL": esc(official_label),
+                "SOURCE_NAME": esc(entry.get("source_name") or store),
+                "JSONLD": jsonld_script(
+                    {
+                        "@context": "https://schema.org",
+                        "@graph": [
+                            breadcrumb_jsonld(
+                                base,
+                                [("홈", "/"), ("무료 게임", "/games/"), (title, url)],
+                            ),
+                            {
+                                "@type": "WebPage",
+                                "name": f"{title} 무료 배포 종료 기록",
+                                "url": base + url,
+                                "description": lead,
+                                "inLanguage": "ko",
+                                "isPartOf": site_node(cfg),
+                            },
+                        ],
+                    }
+                ),
+            }
+        )
+        page_ctx["CONTENT"] = render("game_ended.html", page_ctx)
+        write_page(dist, url.lstrip("/"), render("base.html", page_ctx))
+        written += 1
+    return written
 
 
 def build_games(dist: Path, cfg: dict, ctx: dict, deals: list[dict]) -> None:
@@ -1481,6 +1767,17 @@ def build_benefits(dist: Path, cfg: dict, ctx: dict, benefits: list[dict]) -> No
                 f'<meta name="twitter:data1" content="{esc(fmt_date(item.get("deadline"), year=True))}">'
             )
 
+        ended_event = is_event and status == "ended"
+        status_banner = ""
+        if ended_event:
+            status_banner = (
+                '<div class="panel">'
+                f'<p><strong>이 이벤트는 {esc(fmt_date(item.get("deadline"), year=True))}에 응모가 마감되었습니다.</strong> '
+                "당시 공고 내용을 기록으로 남긴 페이지이며, 지금은 응모할 수 없습니다. "
+                '다음 모집이나 비슷한 공고는 <a href="/benefits/">혜택 페이지</a>와 주최 기관의 공식 페이지에서 확인하세요.</p>'
+                "</div>"
+            )
+
         page_ctx = dict(ctx)
         page_ctx.update(
             {
@@ -1489,6 +1786,8 @@ def build_benefits(dist: Path, cfg: dict, ctx: dict, benefits: list[dict]) -> No
                 "CANONICAL": base + url,
                 "OG_TYPE": "article",
                 "HEAD_EXTRA": head_extra,
+                "ROBOTS": "noindex,follow" if ended_event else ctx["ROBOTS"],
+                "STATUS_BANNER": status_banner,
                 "NAV_BENEFITS": ' class="is-active"',
                 "H1": item["title"],
                 "BADGES": (
@@ -1707,6 +2006,13 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     base = cfg["base_url"].rstrip("/")
 
     # guide
+    def _guide_list(items, base_path: str) -> str:
+        rows = "".join(
+            f'<li><a href="{base_path}{esc(t["slug"])}.html">{esc(t["title"])}</a> — {esc(t["summary"])}</li>'
+            for t in items
+        )
+        return f'<ul class="bullets">{rows}</ul>'
+
     page_ctx = dict(ctx)
     page_ctx.update(
         {
@@ -1714,7 +2020,13 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
             "DESCRIPTION": "요긴데이의 계산기·툴·무료 게임·혜택·지원금 정보를 이용하는 방법과 정보 확인 원칙을 안내합니다.",
             "CANONICAL": base + "/guide.html",
             "OG_TYPE": "website",
-            "UPDATED": "2026-12-07",
+            "UPDATED": "2027-01-02",
+            "GUIDE_CALC_COUNT": len(content_tools.of_category("calculator")),
+            "GUIDE_TOOL_COUNT": len(content_tools.of_category("tool")),
+            "GUIDE_SUPPORT_COUNT": len(content_support.SUPPORT),
+            "GUIDE_CALC_LIST": _guide_list(content_tools.of_category("calculator"), "/calculators/"),
+            "GUIDE_TOOL_LIST": _guide_list(content_tools.of_category("tool"), "/tools/"),
+            "GUIDE_SUPPORT_LIST": _guide_list(content_support.SUPPORT, "/support/"),
             "JSONLD": jsonld_script(
                 {
                     "@context": "https://schema.org",
@@ -1734,15 +2046,23 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"사이트 소개·편집 원칙 — {cfg['site_name']}",
-            "DESCRIPTION": "요긴데이가 생활 정보를 확인하고 게시하는 편집 원칙과 데이터 출처, 제휴 관계, 운영 방식을 안내합니다.",
+            "DESCRIPTION": "요긴데이의 운영자, 콘텐츠 제작·검증 방식, 데이터 출처, 자동화 범위, 광고·제휴 원칙과 정정 절차를 안내합니다.",
             "CANONICAL": base + "/about.html",
             "OG_TYPE": "website",
-            "UPDATED": "2026-12-07",
+            "UPDATED": "2027-01-02",
             "JSONLD": jsonld_script(
                 {
                     "@context": "https://schema.org",
                     "@graph": [
-                        {"@type": "AboutPage", "name": "사이트 소개", "url": base + "/about.html", "inLanguage": "ko", "isPartOf": site_node(cfg)},
+                        {
+                            "@type": "AboutPage",
+                            "name": "사이트 소개·편집 원칙",
+                            "url": base + "/about.html",
+                            "inLanguage": "ko",
+                            "isPartOf": site_node(cfg),
+                            "author": {"@type": "Person", "name": "김재익"},
+                            "publisher": {"@type": "Organization", "name": cfg["site_name"]},
+                        },
                         breadcrumb_jsonld(base, [("홈", "/"), ("소개", "/about.html")]),
                     ],
                 }
@@ -1757,10 +2077,10 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"개인정보처리방침 — {cfg['site_name']}",
-            "DESCRIPTION": "요긴데이의 개인정보처리방침입니다. 수집 정보, 쿠키와 제3자 광고, 보유 기간, 이용자의 권리를 안내합니다.",
+            "DESCRIPTION": "요긴데이의 개인정보처리방침입니다. 수집 정보, 쿠키와 Google AdSense·애널리틱스, 맞춤형 광고 거부 방법, 보유 기간, 이용자의 권리를 안내합니다.",
             "CANONICAL": base + "/privacy.html",
             "OG_TYPE": "website",
-            "UPDATED": "2026-12-07",
+            "UPDATED": "2027-01-02",
             "CONTACT_EMAIL": cfg["contact_email"],
             "JSONLD": jsonld_script(
                 {
@@ -1781,10 +2101,10 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"문의·정보 수정 요청 — {cfg['site_name']}",
-            "DESCRIPTION": "게임 기간, 경품 마감, 지원금 조건의 오류를 알려 주세요. 이메일로 문의와 정보 수정 요청을 받습니다.",
+            "DESCRIPTION": "게임 기간, 경품 마감, 지원금 조건, 계산기 결과의 오류를 알려 주세요. 이메일 문의·정보 수정 요청과 처리 절차를 안내합니다.",
             "CANONICAL": base + "/contact.html",
             "OG_TYPE": "website",
-            "UPDATED": "2026-12-07",
+            "UPDATED": "2027-01-02",
             "CONTACT_EMAIL": cfg["contact_email"],
             "JSONLD": jsonld_script(
                 {
@@ -1810,7 +2130,7 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     if history:
         rows = "\n".join(
             "        <tr>"
-            f'<td><a href="{esc(d.get("official_url", "#"))}" target="_blank" rel="noopener nofollow">{esc(d.get("title", ""))}</a></td>'
+            f'<td><a href="/games/{esc(d.get("slug", ""))}.html">{esc(d.get("title", ""))}</a></td>'
             f"<td>{esc(d.get('store_name', ''))}</td>"
             f'<td class="num">{esc(fmt_dt(d.get("end_kst"), year=True))}</td>'
             f'<td class="num">{esc(won(d.get("price_krw")) or "—")}</td>'
@@ -1854,7 +2174,7 @@ def build_static(dist: Path, cfg: dict, ctx: dict, deals: list[dict], history: l
     page_ctx.update(
         {
             "TITLE": f"지난 기록 — 종료된 무료 게임·경품 이벤트 | {cfg['site_name']}",
-            "DESCRIPTION": "기간이 끝난 무료 게임 배포와 경품 이벤트를 모아 둡니다. 다음 모집이나 재배포를 준비할 때 참고하세요.",
+            "DESCRIPTION": "기간이 끝난 무료 게임 배포와 경품 이벤트를 모아 둡니다. 당시 정가와 종료 시각, 다시 무료로 풀릴 때 확인하는 방법을 안내합니다.",
             "CANONICAL": base + "/archive.html",
             "OG_TYPE": "website",
             "UPDATED": fmt_full(ctx.get("GENERATED_AT_ISO")),
@@ -1942,6 +2262,7 @@ def build(dist: Path) -> None:
     build_categories(dist, cfg, ctx, deals, benefits)
     build_tools(dist, cfg, ctx)
     build_games(dist, cfg, ctx, deals)
+    build_ended_games(dist, cfg, ctx, history)
     build_benefits(dist, cfg, ctx, benefits)
     build_support(dist, cfg, ctx)
     build_static(dist, cfg, ctx, deals, history, benefits)
@@ -1986,6 +2307,8 @@ def build(dist: Path) -> None:
     for deal in [d for d in deals if d.get("status") in ("active", "upcoming")]:
         urls.append((f"{base_url}/games/{deal['slug']}.html", "0.8", "daily"))
     for item in benefits:
+        if item.get("type") == "event" and item.get("status") == "ended":
+            continue  # 종료된 이벤트는 noindex 기록 페이지로 두고 사이트맵에서 제외한다
         urls.append((f"{base_url}/benefits/{item['slug']}.html", "0.7", "daily" if item.get("type") == "event" else "monthly"))
     for guide in content_support.SUPPORT:
         urls.append((f"{base_url}/support/{guide['slug']}.html", "0.8", "monthly"))

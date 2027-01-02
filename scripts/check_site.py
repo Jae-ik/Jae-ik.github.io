@@ -147,6 +147,7 @@ def main() -> int:
     descriptions: dict[str, str] = {}
     canonicals: dict[str, str] = {}
     sitemap_pages: set[str] = set()
+    noindex_pages: set[str] = set()
 
     for page in html_files:
         rel = page.relative_to(dist).as_posix()
@@ -246,8 +247,15 @@ def main() -> int:
             if target is not None and not target.exists():
                 errors.append(f"{rel}: 이미지 파일 없음 {src}")
 
-        # sitemap 포함 여부
-        if rel != "404.html" and rel != "index.html" and not rel.endswith("/index.html"):
+        # sitemap 포함 여부 (noindex 페이지는 사이트맵에서 제외한다)
+        is_noindex = "noindex" in robots.lower()
+        if is_noindex:
+            noindex_pages.add(
+                base_url + "/" + rel
+                if rel != "index.html" and not rel.endswith("/index.html")
+                else (base_url + "/" if rel == "index.html" else base_url + "/" + rel[: -len("index.html")])
+            )
+        elif rel != "404.html" and rel != "index.html" and not rel.endswith("/index.html"):
             sitemap_pages.add(base_url + "/" + rel)
         elif rel == "index.html":
             sitemap_pages.add(base_url + "/")
@@ -267,6 +275,8 @@ def main() -> int:
             errors.append(f"sitemap: 페이지 누락 {loc}")
         for loc in sorted(extra):
             warnings.append(f"sitemap: 존재하지 않는 URL {loc}")
+        for loc in sorted(sitemap_locs & noindex_pages):
+            errors.append(f"sitemap: noindex 페이지가 포함됨 {loc}")
 
     robots_path = dist / "robots.txt"
     if not robots_path.exists():

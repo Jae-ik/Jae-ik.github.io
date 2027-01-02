@@ -25,7 +25,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=20270102151509">
+<link rel="stylesheet" href="/assets/style.css?v=20270102174807">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://jae-ik.github.io/"}, {"@type": "ListItem", "position": 2, "name": "취업·실용 툴", "item": "https://jae-ik.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "대학교 학점 변환기 — 4.5·4.3·4.0·백분위", "item": "https://jae-ik.github.io/tools/gpa.html"}]}, {"@type": "WebApplication", "name": "대학교 학점 변환기 — 4.5·4.3·4.0·백분위", "url": "https://jae-ik.github.io/tools/gpa.html", "description": "4.5, 4.3, 4.0 만점 학점을 서로 변환하고 100점 만점 백분위로 환산합니다. 대학·기업별 환산 기준이 달라 참고용으로 활용하세요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "요긴데이", "url": "https://jae-ik.github.io/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4.5 만점 4.0은 4.3 만점으로 몇 점인가요?", "acceptedAnswer": {"@type": "Answer", "text": "비례 환산으로 약 3.82점입니다. 4.0÷4.5×4.3으로 계산합니다. 학교별 환산표에 따라 3.8~3.9 사이로 표시될 수 있습니다."}}, {"@type": "Question", "name": "학점 백분위는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "입력 학점을 만점으로 나눠 100을 곱합니다. 4.5 만점 4.05라면 4.05÷4.5×100=90.0점입니다."}}, {"@type": "Question", "name": "우리 학교 환산표와 숫자가 다른데 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 단순 비례 환산이라 학교별 환산표와 차이가 날 수 있습니다. 지원서에는 학교 성적증명서의 환산 기준이나 지원 기관의 기준을 우선하세요."}}, {"@type": "Question", "name": "4.0 만점 3.5는 4.5 만점으로 몇 점인가요?", "acceptedAnswer": {"@type": "Answer", "text": "3.5÷4.0×4.5=3.94점입니다. 백분위로는 87.5점입니다."}}, {"@type": "Question", "name": "석사·박사 지원에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 참고용으로 사용할 수 있습니다. 다만 대학원은 전공 학점, 연구 실적, 마지막 학기 성적을 별도로 보는 경우가 많으니 입학처 안내를 확인하세요."}}]}]}</script>
 <!-- Google tag (gtag.js) — GA4 요긴데이 -->
@@ -69,14 +69,17 @@
   <header class="page-head page-head-tool">
     <h1>대학교 학점 변환기 — 4.5·4.3·4.0·백분위</h1>
     <p class="page-lead">우리 학교는 4.5 만점인데 지원 회사는 4.0 만점을 요구할 때, 학점을 빠르게 환산해 보세요.</p>
-    <p class="page-meta">마지막 확인 2026-12-07 · 공식 요율·공식 자료 기준</p>
+    <p class="page-meta">마지막 확인 2027-01-02 · 공식 요율·공식 자료 기준</p>
   </header>
 
   <nav class="page-jump" aria-label="이 페이지 바로가기">
     <a href="#tool">도구 열기</a>
+    <a href="#examples">계산 예시</a>
     <a href="#formula">공식과 기준</a>
+    <a href="#pitfalls">자주 틀리는 점</a>
     <a href="#cautions">주의할 점</a>
     <a href="#faq">자주 묻는 질문</a>
+    <a href="#sources">공식 자료</a>
     <a href="#related">관련 도구</a>
   </nav>
 
@@ -118,6 +121,27 @@
 
 
 
+      <section class="panel" id="examples">
+        <h2>활용 예시</h2>
+        <p>아래 예시는 이 페이지의 계산 공식과 기준값을 그대로 적용한 결과입니다. 입력값을 바꾸면 결과도 달라지니, 내 상황과 비슷한 예시로 감을 잡은 뒤 직접 계산해 보세요.</p>
+        <h3>예시 1 — 4.5만점 4.00점을 다른 만점으로 환산</h3>
+        <p>4.5 만점에서 4.00점을 받은 경우입니다.</p>
+        <ol class="steps">
+          <li><strong>백분위 환산</strong>4.00 ÷ 4.5 × 100 = 88.89점입니다.</li>
+          <li><strong>4.3 만점</strong>88.89 × 4.3 ÷ 100 ≈ 3.82점입니다.</li>
+          <li><strong>4.0 만점</strong>88.89 × 4.0 ÷ 100 ≈ 3.56점입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 4.5만점 4.00점은 4.3만점 약 3.82점, 4.0만점 약 3.56점, 100점 만점 88.89점으로 환산됩니다.</p>
+        <h3>예시 2 — 4.3만점 3.60점을 다른 만점으로 환산</h3>
+        <p>4.3 만점에서 3.60점을 받은 경우입니다.</p>
+        <ol class="steps">
+          <li><strong>백분위 환산</strong>3.60 ÷ 4.3 × 100 ≈ 83.72점입니다.</li>
+          <li><strong>4.5 만점</strong>83.72 × 4.5 ÷ 100 ≈ 3.77점입니다.</li>
+          <li><strong>4.0 만점</strong>83.72 × 4.0 ÷ 100 ≈ 3.35점입니다.</li>
+        </ol>
+        <p class="result-note-line"><strong>결과</strong> 4.3만점 3.60점은 4.5만점 약 3.77점, 4.0만점 약 3.35점으로 환산됩니다.</p>
+      </section>
+
       <section class="panel" id="formula">
         <h2>계산 공식과 기준</h2>
         <p>이 도구는 학점을 백분위로 정규화한 뒤 다시 각 만점 기준으로 곱하는 방식입니다. 학교별 환산표와는 다를 수 있습니다.</p>
@@ -126,6 +150,16 @@
           <li>4.5 환산 = 백분위 ÷ 100 × 4.5.</li>
           <li>4.3 환산 = 백분위 ÷ 100 × 4.3.</li>
           <li>4.0 환산 = 백분위 ÷ 100 × 4.0.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="pitfalls">
+        <h2>자주 틀리는 포인트</h2>
+        <ul class="bullets">
+          <li>이 도구는 단순 비례 환산입니다. 대학·기업이 공식 환산표를 쓰면 결과가 달라질 수 있습니다.</li>
+          <li>4.3 만점과 4.5 만점은 환산 계수가 달라 같은 성적도 점수가 달라집니다.</li>
+          <li>P/NP 과목, 재수강, 편입 전 학점은 환산에 포함하지 않았습니다.</li>
+          <li>지원서에는 지원 기관이 요구하는 만점 기준으로 적어야 합니다.</li>
         </ul>
       </section>
 
@@ -149,6 +183,15 @@
           <details><summary>4.0 만점 3.5는 4.5 만점으로 몇 점인가요?</summary><p>3.5÷4.0×4.5=3.94점입니다. 백분위로는 87.5점입니다.</p></details>
           <details><summary>석사·박사 지원에도 쓸 수 있나요?</summary><p>네, 참고용으로 사용할 수 있습니다. 다만 대학원은 전공 학점, 연구 실적, 마지막 학기 성적을 별도로 보는 경우가 많으니 입학처 안내를 확인하세요.</p></details>
         </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <h2>공식 기준과 참고 자료</h2>
+        <p>이 도구의 기준이 되는 공식 자료와 확인할 수 있는 원문입니다. 수치는 기관 사정에 따라 바뀔 수 있으므로 중요한 결정 전에는 원문을 다시 확인하세요.</p>
+        <ul class="link-list">
+          <li><a href="https://www.kcue.or.kr" target="_blank" rel="noopener">한국대학교육협의회 ↗</a><small>대학 학사제도·성적 관련 자료 확인</small></li>
+          <li><a href="https://www.cb.or.kr" target="_blank" rel="noopener">국가평생교육진흥원 — 학점은행제 ↗</a><small>학점 인정·환산 기준 확인</small></li>
+        </ul>
       </section>
 
       <section class="panel" id="related">
@@ -187,7 +230,7 @@
       <div class="aside-card">
         <h2>한눈에 보기</h2>
         <dl class="fact-list">
-<div><dt>업데이트</dt><dd>2026-12-07</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
+<div><dt>업데이트</dt><dd>2027-01-02</dd></div><div><dt>분류</dt><dd>취업·실용 툴</dd></div><div><dt>이용</dt><dd>무료·회원가입 없음</dd></div><div><dt>입력값</dt><dd>서버 전송 없음</dd></div>
         </dl>
         <p class="aside-note">계산 결과는 참고용입니다. 공식 기준과 계약 조건을 함께 확인하세요.</p>
       </div>
@@ -206,44 +249,6 @@
   </div>
 </div>
 
-<section class="section section-picks" id="picks">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>자취·데스크 셋업 4종</h2>
-        <p>책상 위 물건은 비싼 것보다 매일 손이 가는 쪽이 낫습니다. 값, 배송, 교환·AS 편의를 기준으로 실속 모델만 추렸습니다. 표시 가격은 2026-12-08 확인 기준이며, 실제 가격·재고는 상품 페이지에서 확인하세요.</p>
-      </div>
-      <span class="section-note">쿠팡 파트너스 제휴</span>
-    </div>
-    <div class="card-grid">
-      <a class="tool-card" href="https://link.coupang.com/a/jiJvElBmuG" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg></span>
-        <h3>로지텍 무선마우스 M170, 블랙</h3>
-        <p>건전지 하나로 오래 쓰는 사무용 무선 마우스. 노트북에 꽂아 두고 쓰는 서브 마우스로 부담 없는 1만원대입니다.</p>
-        <span class="card-foot"><span>10,690원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJykCzctM" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
-        <h3>홈플래닛 3단 높이조절 모니터 받침대</h3>
-        <p>모니터를 올려 두면 고개를 덜 숙이게 됩니다. 높이를 3단으로 바꿀 수 있고 아래 공간에 키보드를 넣어 둘 수 있습니다.</p>
-        <span class="card-foot"><span>9,790원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJBj9GDo4" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></svg></span>
-        <h3>로지텍 무선 일반형 키보드 K270</h3>
-        <p>자소서·보고서를 오래 쳐도 손목이 덜 아픈 멤브레인 키보드. 상품평 2,100개가 넘는 스테디셀러로, 키스킨만 있으면 관리도 쉽습니다.</p>
-        <span class="card-foot"><span>26,900원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-      <a class="tool-card" href="https://link.coupang.com/a/jiJDZRMIs8" target="_blank" rel="sponsored nofollow noopener">
-        <span class="tool-icon" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-3 3 2 7 8-8-7-2Z"></path><path d="m14 5-3 3-3-3 3-3 3 3Z"></path><path d="M9.5 6.5 4 12l3 6"></path><path d="M3 22v-2c0-1.1.9-2 2-2h4a2 2 0 0 1 2 2v2H3Z"></path></svg></span>
-        <h3>홈플래닛 블루라이트 차단 LED 스탠드, 화이트</h3>
-        <p>원룸 형광등만 켜고 공부하면 눈이 쉽게 피로해집니다. 책상 위만 밝히는 접이식 스탠드로, 1만원이 안 되는 가격대입니다.</p>
-        <span class="card-foot"><span>8,590원</span><span>쿠팡에서 보기 →</span></span>
-      </a>
-    </div>
-    <p class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 수수료 여부와 관계없이 추천 기준과 배열은 같으며, 가격·재고는 쿠팡 사정에 따라 수시로 바뀝니다.</p>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -293,8 +298,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=20270102151509" defer></script>
-<script src="/assets/tools.js?v=20270102151509" defer></script>
+<script src="/assets/app.js?v=20270102174807" defer></script>
+<script src="/assets/tools.js?v=20270102174807" defer></script>
 <button type="button" class="to-top" data-to-top aria-label="맨 위로 이동" title="맨 위로">
   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
 </button>
