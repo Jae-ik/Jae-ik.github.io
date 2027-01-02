@@ -1804,6 +1804,13 @@ def build_benefits(dist: Path, cfg: dict, ctx: dict, benefits: list[dict]) -> No
                 "HOW_INTRO": how_intro,
                 "HOW_STEPS": steps_plain(item["how"]),
                 "CAUTIONS": bullets(item["cautions"]),
+                "TIPS_SECTION": (
+                    '<section class="panel">\n        <h2>요긴데이 이용 팁</h2>\n        <ul class="bullets">\n'
+                    + bullets(item["tips"], indent="          ")
+                    + "\n        </ul>\n      </section>\n"
+                    if item.get("tips")
+                    else ""
+                ),
                 "FAQ_HTML": faq_html(benefit_faq(item)),
                 "RELATED": related_html,
                 "STATUS_CLASS": status_class,
